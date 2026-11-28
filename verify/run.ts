@@ -1,11 +1,11 @@
 import { spawnSync } from 'node:child_process';
-import { createHash } from 'node:crypto';
 import { mkdtempSync, readdirSync, readFileSync, rmdirSync, rmSync, writeFileSync } from 'node:fs';
 import { formatGate, formatSummary } from './output.ts';
 import type { GateResult } from './output.ts';
 import { checkGuards } from './guards/registry.ts';
 import { runSabotage } from './sabotage/runner.ts';
-import { updateGoldenHashes } from './goldens.ts';
+import { checkGoldenHashes, updateGoldenHashes } from './goldens.ts';
+import type { GoldenSnapshot } from './goldens.ts';
 
 type Gate = {
   id: string;
@@ -116,8 +116,8 @@ async function main(): Promise<void> {
   }
 
   const started = performance.now();
-  const expectedHash = 'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad';
-  let selfCheckHash: string | undefined;
+  const quick = args.includes('--quick');
+  let goldenHashes: GoldenSnapshot | undefined;
   const gates: Gate[] = [
     { id: 'V1', name: 'typecheck', reproduce: 'pnpm typecheck', check: () => { runPnpm(['typecheck']); } },
     { id: 'V2', name: 'lint', reproduce: 'pnpm lint', check: () => { runPnpm(['lint']); } },
@@ -144,19 +144,11 @@ async function main(): Promise<void> {
     {
       id: 'V4',
       name: 'determinism',
-      reproduce: 'pnpm verify --quick',
+      reproduce: quick ? 'pnpm verify --quick' : 'pnpm verify',
       check() {
-        const hashInput = () => createHash('sha256').update('abc', 'utf8').digest('hex');
-        const hashes = [hashInput(), hashInput(), hashInput()];
-        const [firstHash] = hashes;
-        if (hashes.some((hash) => hash !== firstHash)) {
-          throw new Error('SHA-256 self-check changed over three runs: ' + hashes.join(', '));
-        }
-        selfCheckHash = firstHash;
-        if (selfCheckHash !== expectedHash) {
-          throw new Error('SHA-256 self-check expected ' + expectedHash + ' got ' + selfCheckHash);
-        }
-        return '1 self-check, 3 matching runs';
+        goldenHashes = checkGoldenHashes(quick);
+        const count = Object.keys(goldenHashes).length;
+        return count + (count === 1 ? ' golden' : ' goldens') + ', 3 matching runs';
       },
     },
     { id: 'V5', name: 'invariants', reproduce: 'pnpm verify --quick', check: checkInvariants },
@@ -173,7 +165,7 @@ async function main(): Promise<void> {
   const seconds = elapsed(started);
   const status = results.some((gate) => gate.status === 'FAIL') ? 'FAIL' : 'PASS';
   if (args.includes('--json')) {
-    const report = { status, seconds, selfCheckHash, gates: results };
+    const report = { status, seconds, selfCheckHash: goldenHashes?.toolchain?.sha256, goldenHashes, gates: results };
     writeFileSync(new URL('./last-run.json', import.meta.url), JSON.stringify(report, null, 2) + '\n');
   }
   console.log(formatSummary(results, seconds));

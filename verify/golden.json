@@ -1,1 +1,18 @@
-{}
+{
+  "det-math-table": {
+    "seed": "fixed-table",
+    "sha256": "cb515c1ac1481316f3446d642aec14f01e4c9af5113e5ce8faf65c098d7f4754"
+  },
+  "fork-tree": {
+    "seed": "golden",
+    "sha256": "c8952c6337cdf235d8a555a8854bd2e1c142584c1fae4959c696153ce8fe162e"
+  },
+  "random-sequence": {
+    "seed": "golden",
+    "sha256": "c553acc5cb7a8dd355f1486125f4f0630d1ec3c099af7b4c3fb8baa914e9fe72"
+  },
+  "toolchain": {
+    "seed": "abc",
+    "sha256": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+  }
+}
