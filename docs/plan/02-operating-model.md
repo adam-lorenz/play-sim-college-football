@@ -29,7 +29,7 @@
 An agent stops, parks **that slice only**, and the conductor moves on to the next unblocked one:
 1. A **production deploy** or a live-console change.
 2. **Spending money.**
-3. **A decision that is Adam's**, with its Decision page published.
+3. **A decision that is Adam's**, with its Decision page published. This **always** covers the design list in register D22: a builder never picks a design value, formula or rule, even as a default. A PRD stating it is a draft until Adam approves it in the register.
 4. **A step only a person can do** (login, two-factor code, identity check, payment or tax form, lawyer).
 5. **A missing file or function.** Stop and ask; never invent structure. (Example: the Hoops skills or platform shim are not reachable.)
 6. **The same action failing two or three times.**

@@ -2,6 +2,8 @@
 
 **Status:** draft 1, 2026-11-28. **Phase:** P1 (starts Dec 21). **Decisions:** D1, D2, D6, D18, D21. **Needs:** PRD-02 (random), PRD-03 (packs, rules). **Milestone:** feeds M1.
 
+> **Design not locked (register D22).** The ratings, formulas, playbook and game-plan rules in this PRD are Claude's drafts, not Adam's decisions. They go to Adam as Decision Pack 2 before PRD-04 starts. Until each one is approved in the register, any slice that needs it is parked (labels `blocked` + `design`); builders must not implement the draft values.
+
 **In one sentence:** define a generated player, build a roster for any school, and build the depth chart that says who plays where, all from data files and a seed, so PRD-05's game engine has real teams to play.
 
 ## 1. Why
@@ -75,4 +77,4 @@ v0 slot list: **offense** QB, RB, TE, WR1, WR2, WR3, OT1, OT2, OG1, OG2, C; **de
 - **Two-way players are not supported in v0** (one unit only); the schema allows a second position later without migration.
 
 ## 7. Open questions
-None blocking. Two-way player support is a later design question (PRD-07).
+All design choices in this PRD are open until Decision Pack 2 is answered (D22). Not blocking for engineering-only slices. Two-way player support is a later design question (PRD-07).
