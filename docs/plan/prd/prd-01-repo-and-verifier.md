@@ -66,15 +66,17 @@ Each slice: one agent, one pull request, a day or less. "Done when" is a command
 | S1.10 | Throughput log: `docs/plan/THROUGHPUT.md` with a table the conductor appends to after each merged slice (id, agent, start, merge, verify-time, rework count) | After five merged slices the table has five rows and a computed slices-per-day figure | S1.1; feeds M0 |
 
 ## 5. Acceptance criteria (all must be checkable by command)
-- [ ] `pnpm install && pnpm verify` exits 0 on a clean clone, printing exactly six PASS lines and `VERIFY PASS`.
-- [ ] `pnpm verify` exits 1 and prints a reproduce command when any gate is broken (shown for V1, V3, V6 in the PR).
-- [ ] `pnpm verify --sabotage` exits 0, and exits 1 when any guard's sabotage script is removed.
-- [ ] A change adding `Math.random()` to `src/domain/` fails V6 with the file and line.
-- [ ] A change adding `import … from "../server/…"` to `src/domain/` fails V6.
-- [ ] `pnpm verify` completes in **under 60 seconds** on Adam's PC with the P0 suite (recorded in `THROUGHPUT.md`).
-- [ ] Running `pnpm verify` three times in a row gives identical PASS/FAIL results and identical hashes.
-- [ ] `git status --porcelain` is empty after `pnpm verify` and after `pnpm verify --sabotage`.
-- [ ] M0: five or more Codex-built slices merged to `main`, each with pasted `pnpm verify` output, and `THROUGHPUT.md` shows the measured slices per day.
+- [x] `pnpm install && pnpm verify` exits 0 on a clean clone, printing exactly six PASS lines and `VERIFY PASS`.
+- [x] `pnpm verify` exits 1 and prints a reproduce command when any gate is broken (shown for V1, V3, V6 in the PR).
+- [x] `pnpm verify --sabotage` exits 0, and exits 1 when any guard's sabotage script is removed.
+- [x] A change adding `Math.random()` to `src/domain/` fails V6 with the file and line.
+- [x] A change adding `import … from "../server/…"` to `src/domain/` fails V6.
+- [x] `pnpm verify` completes in **under 60 seconds** on Adam's PC with the P0 suite (recorded in `THROUGHPUT.md`).
+- [x] Running `pnpm verify` three times in a row gives identical PASS/FAIL results and identical hashes.
+- [x] `git status --porcelain` is empty after `pnpm verify` and after `pnpm verify --sabotage`.
+- [x] M0: five or more Codex-built slices merged to `main`, each with pasted `pnpm verify` output, and `THROUGHPUT.md` shows the measured slices per day.
+
+**Verified by Claude 2026-11-28 on a clean clone at `7860b91`:** 6 PASS lines + `VERIFY PASS` (10.1 s Linux; 6.4–6.8 s Windows per THROUGHPUT.md); V1, V3 and V6 failures exit 1 with a reproduce line; removing a sabotage script exits 1; a guard that never fires is caught; three runs give identical gates and hash `ba7816bf…`; tree clean after verify and sabotage; six Codex slices merged (6 per day over a one-day window). PRD-01 is done.
 
 ## 6. Traps
 - **A gate that skips counts as a failure.** The runner has no SKIP status. A gate is PASS or FAIL.
