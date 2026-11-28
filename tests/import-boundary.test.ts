@@ -52,3 +52,16 @@ test('rejects node:assert in domain production files', () => {
   writeFixture('src/domain/model.ts', "import 'node:assert';");
   expect(() => checkImportBoundary(root)).toThrow('model.ts:1:8 cannot import node:assert');
 });
+
+test.each([
+  'import(path)',
+  'require(path)',
+  'import(`./${path}`)',
+  'import(`./model.ts`)',
+  'require()',
+])('rejects an unverifiable module specifier in %s', (call) => {
+  writeFixture('src/domain/load.ts', 'const path = "../server/a";\nvoid ' + call + ';');
+  expect(() => checkImportBoundary(root)).toThrow(
+    'load.ts:2:6 ' + (call.startsWith('import') ? 'import()' : 'require()') + ' requires a string literal module specifier',
+  );
+});

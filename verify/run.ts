@@ -5,6 +5,28 @@ import { formatGate, formatSummary } from './output.ts';
 import type { GateResult } from './output.ts';
 import { checkImportBoundary } from './guards/import-boundary.ts';
 import { sabotageImportBoundary } from './sabotage/import-boundary.ts';
+import { bannedApisLabel, checkBannedApis } from './guards/banned-apis.ts';
+import { bannedMathLabel, checkBannedMath } from './guards/banned-math.ts';
+import { envReadsLabel, checkEnvReads } from './guards/env-reads.ts';
+import { sabotageBannedApis } from './sabotage/banned-apis.ts';
+import { sabotageBannedMath } from './sabotage/banned-math.ts';
+import { sabotageEnvReads } from './sabotage/env-reads.ts';
+
+function checkGuards(): string {
+  const checks = [checkImportBoundary, checkBannedApis, checkBannedMath, checkEnvReads];
+  const failures: string[] = [];
+  for (const check of checks) {
+    try {
+      check();
+    } catch (error) {
+      failures.push(error instanceof Error ? error.message : String(error));
+    }
+  }
+  if (failures.length > 0) {
+    throw new Error(failures.join('; '));
+  }
+  return checks.length + ' guards';
+}
 
 type Gate = {
   id: string;
@@ -84,11 +106,19 @@ async function runGate(gate: Gate): Promise<GateResult> {
 async function main(): Promise<void> {
   const args = process.argv.slice(2);
   if (args.length === 1 && args[0] === '--sabotage') {
-    try {
-      sabotageImportBoundary();
-    } catch (error) {
-      console.error('FAIL G1 import boundary sabotage: ' + String(error));
-      process.exitCode = 1;
+    const sabotageChecks = [
+      { label: 'G1 import boundary', run: sabotageImportBoundary },
+      { label: bannedApisLabel, run: sabotageBannedApis },
+      { label: bannedMathLabel, run: sabotageBannedMath },
+      { label: envReadsLabel, run: sabotageEnvReads },
+    ];
+    for (const { label, run } of sabotageChecks) {
+      try {
+        run();
+      } catch (error) {
+        console.error('FAIL ' + label + ' sabotage: ' + String(error));
+        process.exitCode = 1;
+      }
     }
     return;
   }
@@ -138,7 +168,7 @@ async function main(): Promise<void> {
       },
     },
     { id: 'V5', name: 'invariants', reproduce: 'pnpm verify --quick', check: checkInvariants },
-    { id: 'V6', name: 'guards', reproduce: 'pnpm verify', check: checkImportBoundary },
+    { id: 'V6', name: 'guards', reproduce: 'pnpm verify', check: checkGuards },
   ];
 
   const results: GateResult[] = [];
