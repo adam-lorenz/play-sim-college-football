@@ -1,5 +1,8 @@
+import { cos, exp, ln, sin } from './det-math.ts';
+
 const wordRange = 0x1_0000_0000;
 const doubleWordRange = 1n << 64n;
+const pi = 3.141592653589793;
 // The label alphabet excludes the seed/path separator |.
 const forkLabel = /^[a-z0-9:_-]+$/;
 
@@ -26,6 +29,18 @@ export interface Random {
 
   /** Consumes exactly 12 words, including for zero standard deviation. */
   normal(mean: number, sd: number): number;
+
+  /** Consumes two words. Parameters describe the mean and deviation of the logarithm. */
+  logNormal(logMean: number, logSd: number): number;
+
+  /** Consumes two words. Shape zero is symmetric; shape sign controls skew direction. */
+  skewNormal(location: number, scale: number, shape: number): number;
+
+  /** Consumes one word. The mode may be either endpoint. */
+  triangular(min: number, mode: number, max: number): number;
+
+  /** Consumes one word. Rate is the reciprocal of the distribution mean. */
+  exponential(rate: number): number;
 }
 
 // PRD-02 pins cyrb128 seeding and the sfc32 transition below. Changing either
@@ -70,6 +85,17 @@ function createStream(seed: string, path: string): Random {
 
   function next(): number {
     return nextWord() / wordRange;
+  }
+
+  // Midpoints of the 32-bit uniform buckets keep logarithm inputs strictly positive.
+  function openUniform(): number {
+    return (nextWord() + 0.5) / wordRange;
+  }
+
+  function normalPolar(): { radius: number; angle: number } {
+    const radius = Math.sqrt(-2 * ln(openUniform()));
+    const angle = (2 * openUniform() - 1) * pi;
+    return { radius, angle };
   }
 
   function int(min: number, maxInclusive: number): number {
@@ -130,6 +156,44 @@ function createStream(seed: string, path: string): Random {
         sum += next();
       }
       return mean + sd * (sum - 6);
+    },
+    logNormal(logMean, logSd) {
+      if (!Number.isFinite(logMean) || !Number.isFinite(logSd) || logSd < 0) {
+        throw new RangeError('logNormal requires a finite log mean and finite, nonnegative log deviation');
+      }
+      const { radius, angle } = normalPolar();
+      const standardNormal = radius * cos(angle);
+      return exp(logMean + logSd * standardNormal);
+    },
+    skewNormal(location, scale, shape) {
+      if (!Number.isFinite(location) || !Number.isFinite(scale) || scale <= 0 || !Number.isFinite(shape)) {
+        throw new RangeError('skewNormal requires a finite location, positive finite scale and finite shape');
+      }
+      const { radius, angle } = normalPolar();
+      const adjustment = Math.max(1, Math.abs(shape));
+      const skew = shape / adjustment;
+      const symmetric = 1 / adjustment;
+      const normalization = Math.sqrt(skew * skew + symmetric * symmetric);
+      const standardSkewNormal = radius
+        * ((skew / normalization) * Math.abs(cos(angle)) + (symmetric / normalization) * sin(angle));
+      return location + scale * standardSkewNormal;
+    },
+    triangular(min, mode, max) {
+      const width = max - min;
+      if (!Number.isFinite(width) || width <= 0 || !(min <= mode && mode <= max)) {
+        throw new RangeError('triangular requires finite bounds with min < max and a mode within them');
+      }
+      const split = (mode - min) / width;
+      const draw = openUniform();
+      return draw < split
+        ? min + width * Math.sqrt(draw * split)
+        : max - width * Math.sqrt((1 - draw) * (1 - split));
+    },
+    exponential(rate) {
+      if (!Number.isFinite(rate) || rate <= 0) {
+        throw new RangeError('exponential requires a positive finite rate');
+      }
+      return -ln(openUniform()) / rate;
     },
     weighted<T>(items: readonly { item: T; weight: number }[]): T {
       let total = 0;
