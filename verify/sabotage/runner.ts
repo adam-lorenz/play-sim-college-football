@@ -1,6 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import { readdirSync } from 'node:fs';
 import { guards } from '../guards/registry.ts';
+import { proveForkIndependence } from './fork-independence.ts';
 import { repositoryRoot } from '../guards/source-scan.ts';
 import { proveGuard } from '../guards/prove-guard.ts';
 import type { SabotageFixture } from '../guards/prove-guard.ts';
@@ -41,6 +42,9 @@ export async function runSabotage(): Promise<void> {
       }
       console.log('PASS ' + label + ' sabotage (guard restored, worktree clean)');
     }
+    proveForkIndependence();
+    requireCleanWorktree('after fork sabotage');
+    console.log('PASS fork independence sabotage (source restored, worktree clean)');
   } finally {
     requireCleanWorktree('after sabotage');
   }
