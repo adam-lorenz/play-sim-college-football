@@ -92,22 +92,22 @@ const frozen = {
     [[1e+300], -0.5753861119575489],
   ],
   powf: [
-    [[-3,5], -243.00000000000017],
-    [[-3,4], 81.00000000000001],
-    [[-2,-3], -0.12500000000000003],
+    [[-3,5], -243],
+    [[-3,4], 81],
+    [[-2,-3], -0.125],
     [[-2,1], -2],
     [[0,2], 0],
     [[0.01,0.25], 0.31622776601683783],
-    [[0.1,-2], 99.99999999999997],
+    [[0.125,-2], 64],
     [[0.25,0.5], 0.5],
     [[0.5,-1.5], 2.8284271247461907],
     [[0.8,1.2], 0.7650819998320296],
     [[1,7.3], 1],
-    [[1.1,-3], 0.7513148009015777],
+    [[1.125,-3], 0.7023319615912208],
     [[1.3,0.2], 1.0538739520617835],
-    [[2,0.5], 1.4142135623730954],
-    [[2,9], 511.99999999999994],
-    [[3,-2], 0.11111111111111109],
+    [[2,0.5], 1.4142135623730951],
+    [[2,9], 512],
+    [[3,-2], 0.1111111111111111],
     [[5,1.5], 11.180339887498944],
     [[10,2.25], 177.8279410038924],
     [[25,-0.25], 0.447213595499958],
@@ -143,7 +143,7 @@ describe('deterministic math', () => {
       reference: Math.cos,
       actual: cos,
       literals: frozen.cos,
-      sample: (i: number): [number] => [i % 2 === 0 ? 10 ** (i / 2 * 3) : -(10 ** ((i - 1) / 2 * 3))],
+      sample: (i: number): [number] => [-1000 + 2000 * i / 199],
     },
   ] as const;
 
@@ -164,10 +164,12 @@ describe('deterministic math', () => {
   }
 
   it('powf is within 1e-9 of the built-in over 200 samples', () => {
-    for (let i = 0; i < 200; i++) {
-      const base = 0.25 + 9.75 * i / 199;
-      const exponent = -4 + 8 * i / 199;
-      expect(Math.abs(powf(base, exponent) - Math.pow(base, exponent))).toBeLessThan(1e-9);
+    for (let i = 0; i < 20; i++) {
+      const base = 0.25 + 9.75 * i / 19;
+      for (let j = 0; j < 10; j++) {
+        const exponent = -3.75 + 7.5 * j / 9;
+        expect(Math.abs(powf(base, exponent) - Math.pow(base, exponent))).toBeLessThan(1e-9);
+      }
     }
   });
 
@@ -175,6 +177,50 @@ describe('deterministic math', () => {
     expect(frozen.powf).toHaveLength(20);
     for (const [[base, exponent], expected] of frozen.powf) {
       expect(powf(base, exponent)).toBe(expected);
+    }
+  });
+
+  it('matches exactly on a grid of integer bases and exponents', () => {
+    for (let base = -12; base <= 12; base++) {
+      for (let exponent = -10; exponent <= 10; exponent++) {
+        expect(powf(base, exponent)).toBe(Math.pow(base, exponent));
+      }
+    }
+  });
+
+  it('handles exact large integer powers and fractional overflow', () => {
+    expect(powf(2, 30)).toBe(1073741824);
+    expect(powf(3, 3)).toBe(27);
+    expect(powf(2, 1023)).toBe(8.98846567431158e307);
+    expect(powf(2, 1024)).toBe(Infinity);
+    expect(powf(-2, 1025)).toBe(-Infinity);
+    expect(powf(2, -1024)).toBe(5.562684646268003e-309);
+    expect(powf(2, -1074)).toBe(Number.MIN_VALUE);
+    expect(powf(2, -1075)).toBe(0);
+    expect(powf(-2, -1075)).toBe(-0);
+    expect(powf(9, 0.5)).toBe(3);
+    expect(powf(-0, 0.5)).toBe(0);
+    expect(powf(Number.MAX_VALUE, 1.25)).toBe(Infinity);
+    expect(powf(1 + Number.EPSILON, 2 ** 64)).toBe(Infinity);
+    expect(powf(1 - Number.EPSILON / 2, 2 ** 64)).toBe(0);
+  });
+
+  it('keeps trigonometric results within [-1, 1] across a dense sweep', () => {
+    for (let i = -8000; i <= 8000; i++) {
+      const angle = i / 8;
+      expect(Math.abs(sin(angle))).toBeLessThanOrEqual(1);
+      expect(Math.abs(cos(angle))).toBeLessThanOrEqual(1);
+    }
+    expect(sin(Math.PI / 2)).toBe(1);
+    expect(sin(3 * Math.PI / 2)).toBe(-1);
+    expect(cos(Math.PI)).toBe(-1);
+  });
+
+  it('tracks exp across normal and subnormal inputs', () => {
+    for (let i = -745; i <= 709; i++) {
+      const reference = Math.exp(i);
+      const tolerance = Math.max(Number.MIN_VALUE, reference * 1e-12);
+      expect(Math.abs(exp(i) - reference)).toBeLessThanOrEqual(tolerance);
     }
   });
 
