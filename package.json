@@ -7,7 +7,8 @@
     "typecheck": "tsc --noEmit",
     "lint": "eslint . --max-warnings 0",
     "test": "vitest run --reporter=dot",
-    "wt": "node scripts/worktree.mjs"
+    "wt": "node scripts/worktree.mjs",
+    "verify": "node verify/run.ts"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
