@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto';
 import { appendFileSync, readFileSync, writeFileSync } from 'node:fs';
+import { formatGoldenLogEntry, goldenReasonLength } from './golden-log.ts';
 
 export type Golden = {
   readonly name: string;
@@ -56,8 +57,8 @@ export function updateGoldenHashes(
   files = defaultFiles,
 ): string[] {
   const explanation = reason?.trim() ?? '';
-  if (explanation.length < 20) {
-    throw new Error('--update-golden requires --reason with at least 20 characters');
+  if (goldenReasonLength(explanation) < 20) {
+    throw new Error('--update-golden requires --reason with at least 20 non-whitespace characters');
   }
   const original = readFileSync(files.snapshot, 'utf8');
   const before = parseSnapshot(original);
@@ -74,8 +75,9 @@ export function updateGoldenHashes(
     throw new Error('GOLDEN-LOG.md must end with a newline before appending');
   }
   const date = new Date().toISOString().slice(0, 10);
-  const entries = changed.map((name) =>
-    `- ${date} | ${name} | ${before[name]?.sha256 ?? '(none)'} → ${after[name]?.sha256 ?? '(none)'} | ${JSON.stringify(explanation)}\n`);
+  const entries = changed.map((name) => formatGoldenLogEntry(
+    date, name, before[name]?.sha256, after[name]?.sha256, explanation,
+  ));
   writeFileSync(files.snapshot, JSON.stringify(after, null, 2) + '\n');
   try {
     appendFileSync(files.log, entries.join(''));
