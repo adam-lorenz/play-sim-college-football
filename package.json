@@ -8,7 +8,8 @@
     "lint": "eslint . --max-warnings 0",
     "test": "vitest run --reporter=dot",
     "wt": "node scripts/worktree.mjs",
-    "verify": "node verify/run.ts"
+    "verify": "node verify/run.ts",
+    "hooks:install": "node scripts/install-hooks.mjs"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
