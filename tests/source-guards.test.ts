@@ -44,7 +44,7 @@ test('G2 reports every banned API with a source location', () => {
   ].join('\n'));
 
   expect(() => checkBannedApis(root)).toThrow(
-    /uses-apis\.ts:1:1 cannot use Math\.random.*:2:1 cannot use Date\.now.*:3:1 cannot use new Date.*:4:1 cannot use performance\.now.*:5:1 cannot use crypto\.randomUUID.*:6:1 cannot use setTimeout.*:7:1 cannot use setInterval/,
+    /uses-apis\.ts:1:1 cannot use Math\.random.*:2:1 cannot use Date.*:3:5 cannot use Date.*:4:1 cannot use performance.*:5:1 cannot use crypto.*:6:1 cannot use setTimeout.*:7:1 cannot use setInterval/,
   );
 });
 
@@ -76,4 +76,36 @@ test('G4 allows environment access only in the exact config file', () => {
   expect(() => checkEnvReads(root)).toThrow(
     /scripts\/env\.mjs:1:1 cannot access process\.env.*src\/server\/config\.ts:1:7 cannot access process\.env/,
   );
+});
+
+test.each([
+  ['aliasing', 'const M = Math; export const r = M.random();'],
+  ['destructuring', 'const { random } = Math; export const r = random();'],
+  ['passing as a value', 'consume(Math);'],
+  ['spreading', 'const copy = { ...Math };'],
+  ['global property aliasing', 'const M = globalThis["Math"];'],
+])('G2 rejects %s of Math', (_case, contents) => {
+  writeSource('src/domain/uses-math.ts', contents);
+  expect(() => checkBannedApis(root)).toThrow(/uses-math\.ts:1:\d+ cannot use Math as a value/);
+});
+
+test('G2 accepts direct, statically named Math properties and the det-math exception', () => {
+  writeSource('src/domain/uses-math.ts', 'Math.abs(-2); Math["floor"](3.7);');
+  writeSource('src/domain/det-math.ts', 'const M = Math;');
+  expect(() => checkBannedApis(root)).not.toThrow();
+});
+
+test('G2 rejects computed Math properties without a static name', () => {
+  writeSource('src/domain/uses-math.ts', 'const key = "random"; Math[key]();');
+  expect(() => checkBannedApis(root)).toThrow('uses-math.ts:1:23 cannot use Math as a value');
+});
+
+test.each(['Date', 'crypto', 'performance'])('G2 rejects %s as an identifier', (name) => {
+  writeSource('src/domain/uses-global.ts', 'const copy = ' + name + ';');
+  expect(() => checkBannedApis(root)).toThrow('uses-global.ts:1:14 cannot use ' + name);
+});
+
+test('G3 rejects extracting banned Math methods or a Math.pow with no statically known exponent', () => {
+  writeSource('src/domain/powers.ts', 'const exp = Math.exp; const pow = Math.pow;');
+  expect(() => checkBannedMath(root)).toThrow(/cannot use Math\.exp.*cannot use Math\.pow/);
 });

@@ -2,6 +2,7 @@ import { isBuiltin } from 'node:module';
 import { dirname, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import ts from 'typescript';
+import { globalName } from './source-scan.ts';
 import { assertTestImports, infrastructurePackages, testFilePattern } from './import-policy.ts';
 
 const sourceExtensions = ['.ts', '.tsx', '.mts', '.cts', '.js', '.jsx', '.mjs', '.cjs'];
@@ -20,11 +21,14 @@ function moduleSpecifier(node: ts.Node): ts.Node | undefined {
   if (ts.isImportTypeNode(node) && ts.isLiteralTypeNode(node.argument)) {
     return node.argument.literal;
   }
-  if (ts.isCallExpression(node) && (
-    node.expression.kind === ts.SyntaxKind.ImportKeyword
-    || (ts.isIdentifier(node.expression) && node.expression.text === 'require')
-  )) {
-    return node.arguments[0];
+}
+
+function runtimeModuleLoader(node: ts.CallExpression): 'import()' | 'require()' | undefined {
+  if (node.expression.kind === ts.SyntaxKind.ImportKeyword) {
+    return 'import()';
+  }
+  if (globalName(node.expression) === 'require') {
+    return 'require()';
   }
 }
 
@@ -71,11 +75,25 @@ export function checkImportBoundary(root = fileURLToPath(new URL('../../', impor
       throw new Error('G1 cannot read ' + displayPath(file));
     }
     const source = ts.createSourceFile(file, contents, ts.ScriptTarget.Latest, true);
+    function report(node: ts.Node, message: string): void {
+      const { line, character } = source.getLineAndCharacterOfPosition(node.getStart(source));
+      violations.push(`${displayPath(file)}:${line + 1}:${character + 1} ${message}`);
+    }
     function visit(node: ts.Node): void {
-      const specifier = moduleSpecifier(node);
+      let specifier = moduleSpecifier(node);
+      if (ts.isCallExpression(node)) {
+        const loader = runtimeModuleLoader(node);
+        if (loader) {
+          const argument = node.arguments[0];
+          if (argument && ts.isStringLiteral(argument)) {
+            specifier = argument;
+          } else {
+            report(node, loader + ' requires a string literal module specifier');
+          }
+        }
+      }
       if (specifier && ts.isStringLiteralLike(specifier) && forbidden(file, specifier.text)) {
-        const { line, character } = source.getLineAndCharacterOfPosition(specifier.getStart(source));
-        violations.push(`${displayPath(file)}:${line + 1}:${character + 1} cannot import ${specifier.text}`);
+        report(specifier, 'cannot import ' + specifier.text);
       }
       ts.forEachChild(node, visit);
     }

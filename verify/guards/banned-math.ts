@@ -30,18 +30,25 @@ export function checkBannedMath(root = repositoryRoot): void {
       && !isIntegerExponent(node.right)) {
       return 'cannot use exponentiation without a literal integer exponent';
     }
-    if (!ts.isCallExpression(node)) {
+    if (!ts.isPropertyAccessExpression(node) && !ts.isElementAccessExpression(node)) {
       return;
     }
-    const member = propertyAccess(unwrapExpression(node.expression));
+    const member = propertyAccess(node);
     if (!member || globalName(member.owner) !== 'Math') {
       return;
     }
     if (bannedMethods.has(member.name) || member.name.startsWith('log')) {
       return 'cannot use Math.' + member.name;
     }
-    if (member.name === 'pow' && !isIntegerExponent(node.arguments[1])) {
-      return 'cannot use Math.pow without a literal integer exponent';
+    if (member.name === 'pow') {
+      let target: ts.Expression = node;
+      while (ts.isExpression(target.parent) && unwrapExpression(target.parent) === node) {
+        target = target.parent;
+      }
+      const call = target.parent;
+      if (!ts.isCallExpression(call) || call.expression !== target || !isIntegerExponent(call.arguments[1])) {
+        return 'cannot use Math.pow without a literal integer exponent';
+      }
     }
   });
 }
