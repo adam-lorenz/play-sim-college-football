@@ -3,6 +3,8 @@ import { createHash } from 'node:crypto';
 import { mkdtempSync, readdirSync, readFileSync, rmdirSync, rmSync, writeFileSync } from 'node:fs';
 import { formatGate, formatSummary } from './output.ts';
 import type { GateResult } from './output.ts';
+import { checkImportBoundary } from './guards/import-boundary.ts';
+import { sabotageImportBoundary } from './sabotage/import-boundary.ts';
 
 type Gate = {
   id: string;
@@ -81,9 +83,18 @@ async function runGate(gate: Gate): Promise<GateResult> {
 
 async function main(): Promise<void> {
   const args = process.argv.slice(2);
+  if (args.length === 1 && args[0] === '--sabotage') {
+    try {
+      sabotageImportBoundary();
+    } catch (error) {
+      console.error('FAIL G1 import boundary sabotage: ' + String(error));
+      process.exitCode = 1;
+    }
+    return;
+  }
   const unknown = args.find((arg) => !['--quick', '--json'].includes(arg));
   if (unknown) {
-    console.error('Unknown verifier option ' + unknown + '. Usage: pnpm verify [--quick] [--json]');
+    console.error('Unknown verifier option ' + unknown + '. Usage: pnpm verify [--quick] [--json] or pnpm verify --sabotage');
     process.exitCode = 1;
     return;
   }
@@ -127,6 +138,7 @@ async function main(): Promise<void> {
       },
     },
     { id: 'V5', name: 'invariants', reproduce: 'pnpm verify --quick', check: checkInvariants },
+    { id: 'V6', name: 'guards', reproduce: 'pnpm verify', check: checkImportBoundary },
   ];
 
   const results: GateResult[] = [];

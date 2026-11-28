@@ -1,0 +1,88 @@
+import { isBuiltin } from 'node:module';
+import { dirname, relative, resolve, sep } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import ts from 'typescript';
+import { assertTestImports, infrastructurePackages, testFilePattern } from './import-policy.ts';
+
+const sourceExtensions = ['.ts', '.tsx', '.mts', '.cts', '.js', '.jsx', '.mjs', '.cjs'];
+
+function isServerOrUi(path: string): boolean {
+  return /^src\/(?:server|ui)(?:\/|$)/.test(path);
+}
+
+function moduleSpecifier(node: ts.Node): ts.Node | undefined {
+  if (ts.isImportDeclaration(node) || ts.isExportDeclaration(node)) {
+    return node.moduleSpecifier;
+  }
+  if (ts.isExternalModuleReference(node)) {
+    return node.expression;
+  }
+  if (ts.isImportTypeNode(node) && ts.isLiteralTypeNode(node.argument)) {
+    return node.argument.literal;
+  }
+  if (ts.isCallExpression(node) && (
+    node.expression.kind === ts.SyntaxKind.ImportKeyword
+    || (ts.isIdentifier(node.expression) && node.expression.text === 'require')
+  )) {
+    return node.arguments[0];
+  }
+}
+
+export function checkImportBoundary(root = fileURLToPath(new URL('../../', import.meta.url))): string {
+  const domain = resolve(root, 'src/domain');
+  const config = ts.getParsedCommandLineOfConfigFile(resolve(root, 'tsconfig.json'), {}, {
+    ...ts.sys,
+    onUnRecoverableConfigFileDiagnostic: (diagnostic) => {
+      throw new Error(ts.flattenDiagnosticMessageText(diagnostic.messageText, '\n'));
+    },
+  });
+  if (!config) {
+    throw new Error('Cannot load TypeScript configuration for G1');
+  }
+
+  const { options } = config;
+  const displayPath = (file: string) => relative(root, file).split(sep).join('/');
+  const cache = ts.createModuleResolutionCache(root, (path) =>
+    ts.sys.useCaseSensitiveFileNames ? path : path.toLowerCase(), options);
+
+  function forbidden(source: string, name: string): boolean {
+    if (name.startsWith('node:') || isBuiltin(name)) {
+      return !(testFilePattern.test(source) && assertTestImports.includes(name));
+    }
+
+    const packageName = name.split('/').slice(0, name.startsWith('@') ? 2 : 1).join('/');
+    if (infrastructurePackages.includes(packageName) || isServerOrUi(name)) {
+      return true;
+    }
+    if ((name.startsWith('.') || name.startsWith('/'))
+      && isServerOrUi(displayPath(resolve(dirname(source), name)))) {
+      return true;
+    }
+
+    const resolved = ts.resolveModuleName(name, source, options, ts.sys, cache).resolvedModule;
+    return resolved !== undefined && isServerOrUi(displayPath(resolved.resolvedFileName));
+  }
+
+  const violations: string[] = [];
+  const files = ts.sys.readDirectory(domain, sourceExtensions, ['**/node_modules/**']).sort();
+  for (const file of files) {
+    const contents = ts.sys.readFile(file);
+    if (contents === undefined) {
+      throw new Error('G1 cannot read ' + displayPath(file));
+    }
+    const source = ts.createSourceFile(file, contents, ts.ScriptTarget.Latest, true);
+    function visit(node: ts.Node): void {
+      const specifier = moduleSpecifier(node);
+      if (specifier && ts.isStringLiteralLike(specifier) && forbidden(file, specifier.text)) {
+        const { line, character } = source.getLineAndCharacterOfPosition(specifier.getStart(source));
+        violations.push(`${displayPath(file)}:${line + 1}:${character + 1} cannot import ${specifier.text}`);
+      }
+      ts.forEachChild(node, visit);
+    }
+    visit(source);
+  }
+  if (violations.length > 0) {
+    throw new Error('G1 import boundary: ' + violations.join('; '));
+  }
+  return '1 guard';
+}
