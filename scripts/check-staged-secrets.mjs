@@ -8,6 +8,8 @@ const secretPatterns = [
   ['Stripe live secret key', /\b(?:sk|rk)_live_[A-Za-z0-9]{16,}\b/],
   ['Slack token', /\bxox[baprs]-[A-Za-z0-9-]{10,}\b/],
   ['OpenAI project or service key', /\bsk-(?:proj|svcacct)-[A-Za-z0-9_-]{20,}/],
+  ['Anthropic API key', /\bsk-ant-[A-Za-z0-9_-]{20,}/],
+  ['database URL with inline credentials', /\b(?:postgres(?:ql)?|mysql|mongodb(?:\+srv)?|redis):\/\/[^\s:/@?#]+:[^\s/@?#]+@/i],
 ];
 
 function git(args) {

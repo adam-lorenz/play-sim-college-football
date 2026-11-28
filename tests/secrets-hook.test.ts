@@ -1,4 +1,5 @@
 import { execFileSync, spawnSync } from 'node:child_process';
+import type { SpawnSyncReturns } from 'node:child_process';
 import { existsSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -6,8 +7,13 @@ import { fileURLToPath } from 'node:url';
 import { expect, test } from 'vitest';
 
 const installer = fileURLToPath(new URL('../scripts/install-hooks.mjs', import.meta.url));
+const gitTestTimeoutMs = 20_000;
 
-test('installing the hook refuses staged .env files and credential patterns', () => {
+function withInstalledHook(check: (fixture: {
+  repository: string;
+  git: (...args: string[]) => string;
+  commit: () => SpawnSyncReturns<string>;
+}) => void): void {
   const repository = mkdtempSync(join(tmpdir(), 'gridiron-hook-'));
   const git = (...args: string[]) => execFileSync('git', args, { cwd: repository, encoding: 'utf8' });
   const commit = () => spawnSync('git', [
@@ -23,7 +29,14 @@ test('installing the hook refuses staged .env files and credential patterns', ()
     expect(existsSync(hook)).toBe(false);
     execFileSync('node', [installer], { cwd: repository });
     expect(existsSync(hook)).toBe(true);
+    check({ repository, git, commit });
+  } finally {
+    rmSync(repository, { recursive: true, force: true });
+  }
+}
 
+test('installing the hook refuses staged .env files and credential patterns', () => {
+  withInstalledHook(({ repository, git, commit }) => {
     writeFileSync(join(repository, '.env.local'), 'PLACEHOLDER=fixture\n');
     git('add', '--', '.env.local');
     const envResult = commit();
@@ -42,7 +55,30 @@ test('installing the hook refuses staged .env files and credential patterns', ()
     git('add', '--', 'example.txt');
     expect(commit().status).toBe(0);
     expect(git('rev-list', '--count', 'HEAD').trim()).toBe('1');
-  } finally {
-    rmSync(repository, { recursive: true, force: true });
-  }
-});
+  });
+}, gitTestTimeoutMs);
+
+test.each([
+  ['Anthropic API key', ['sk', 'ant', 'api03', '0'.repeat(24)].join('-')],
+  ['database URL with inline credentials', 'DATABASE_URL=postgres://fixture:' + 'synthetic@db.example.invalid/x'],
+])('the hook refuses a staged %s', (label, content) => {
+  withInstalledHook(({ repository, git, commit }) => {
+    writeFileSync(join(repository, 'example.txt'), content + '\n');
+    git('add', '--', 'example.txt');
+    const result = commit();
+    expect(result.status).toBe(1);
+    expect(result.stdout + result.stderr).toContain('Blocked "example.txt": possible ' + label + ' in staged content.');
+  });
+}, gitTestTimeoutMs);
+
+test.each(['postgres://localhost/x', 'postgres://localhost:5432/x@y'])(
+  'the hook accepts the staged passwordless URL %s',
+  (url) => {
+    withInstalledHook(({ repository, git, commit }) => {
+      writeFileSync(join(repository, 'example.txt'), 'DATABASE_URL=' + url + '\n');
+      git('add', '--', 'example.txt');
+      expect(commit().status).toBe(0);
+    });
+  },
+  gitTestTimeoutMs,
+);
