@@ -1,5 +1,6 @@
 const wordRange = 0x1_0000_0000;
 const doubleWordRange = 1n << 64n;
+// The label alphabet excludes the seed/path separator |.
 const forkLabel = /^[a-z0-9:_-]+$/;
 
 export interface Random {
@@ -97,10 +98,11 @@ function createStream(seed: string, path: string): Random {
   return {
     path,
     fork(label) {
-      if (!forkLabel.test(label)) {
+      if (typeof label !== 'string' || !forkLabel.test(label)) {
         throw new RangeError('fork requires a label matching ^[a-z0-9:_-]+$');
       }
-      return createStream(seed, path + '/' + label);
+      const childPath = path === '' ? label : path + '/' + label;
+      return createStream(seed, childPath);
     },
     next,
     int,

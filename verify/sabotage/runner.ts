@@ -1,10 +1,11 @@
 import { execFileSync } from 'node:child_process';
 import { readdirSync } from 'node:fs';
 import { guards } from '../guards/registry.ts';
-import { proveForkIndependence } from './fork-independence.ts';
 import { repositoryRoot } from '../guards/source-scan.ts';
 import { proveGuard } from '../guards/prove-guard.ts';
 import type { SabotageFixture } from '../guards/prove-guard.ts';
+
+const propertyScripts = ['fork-independence.property.ts'];
 
 function requireCleanWorktree(when: string): void {
   const status = execFileSync('git', ['status', '--porcelain', '--untracked-files=all'], {
@@ -20,10 +21,14 @@ export async function runSabotage(): Promise<void> {
   const directory = new URL('./', import.meta.url);
   const files = new Set(readdirSync(directory, { withFileTypes: true })
     .filter((file) => file.isFile()).map((file) => file.name));
-  const missing = guards.filter(({ script }) => !files.has(script));
-  if (missing.length > 0) {
-    throw new Error(missing.map(({ label, script }) =>
-      label + ' missing sabotage script verify/sabotage/' + script).join('\n'));
+  const registered = [...guards, ...propertyScripts.map((script) => ({ label: 'property sabotage', script }))];
+  const missing = registered.filter(({ script }) => !files.has(script))
+    .map(({ label, script }) => label + ' missing sabotage script verify/sabotage/' + script);
+  const unregistered = [...files].filter((file) => file.endsWith('.property.ts') && !propertyScripts.includes(file))
+    .map((file) => 'unregistered property sabotage script verify/sabotage/' + file);
+  const registrationErrors = [...missing, ...unregistered];
+  if (registrationErrors.length > 0) {
+    throw new Error(registrationErrors.join('\n'));
   }
 
   requireCleanWorktree('before sabotage');
@@ -42,9 +47,14 @@ export async function runSabotage(): Promise<void> {
       }
       console.log('PASS ' + label + ' sabotage (guard restored, worktree clean)');
     }
-    proveForkIndependence();
-    requireCleanWorktree('after fork sabotage');
-    console.log('PASS fork independence sabotage (source restored, worktree clean)');
+    for (const script of propertyScripts) {
+      const { default: prove } = await import(new URL(encodeURIComponent(script), directory).href);
+      if (typeof prove !== 'function') {
+        throw new Error(script + ' must export a property sabotage function');
+      }
+      await prove();
+      requireCleanWorktree('after ' + script);
+    }
   } finally {
     requireCleanWorktree('after sabotage');
   }

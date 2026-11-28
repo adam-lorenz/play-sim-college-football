@@ -25,13 +25,22 @@ test('fork sequence is independent of parent and sibling draws', () => {
 
 test('the same seed and path reproduce exactly without advancing the parent', () => {
   const root = createRandom('test');
-  const child = root.fork('season-2027').fork('game:0042');
-  const replay = createRandom('test').fork('season-2027').fork('game:0042');
+  function offense(stream: Random): Random {
+    return stream.fork('world-7').fork('season-2027').fork('game-0042').fork('offense');
+  }
+  const child = offense(root);
+  const replay = offense(createRandom('test'));
 
   expect(root.path).toBe('');
-  expect(child.path).toBe('/season-2027/game:0042');
+  expect(child.path).toBe('world-7/season-2027/game-0042/offense');
   expect(draws(child, 8)).toEqual(draws(replay, 8));
   expect(root.next()).toBe(createRandom('test').next());
+});
+
+test('fork rejects non-string labels rather than coercing them', () => {
+  const root = createRandom('test');
+  expect(() => root.fork(undefined as never)).toThrow(RangeError);
+  expect(() => root.fork(123 as never)).toThrow(RangeError);
 });
 
 test('fork rejects labels outside the allowed alphabet', () => {
@@ -39,5 +48,5 @@ test('fork rejects labels outside the allowed alphabet', () => {
   for (const label of ['', 'Offense', 'a/b', 'a|b', 'a.b', 'a b', 'a\n']) {
     expect(() => root.fork(label)).toThrow(RangeError);
   }
-  expect(root.fork('a0:_-').path).toBe('/a0:_-');
+  expect(root.fork('a0:_-').path).toBe('a0:_-');
 });
