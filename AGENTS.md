@@ -5,6 +5,13 @@ Shared rules for every coding agent in this repo. Claude Code reads them through
 ## Codex
 Follow `.claude/skills/conduct/SKILL.md` and `.claude/skills/ship/SKILL.md` as your workflow. Take **only slices that need no browser to prove**: docs, tests, build tooling, and pure domain code that no server route or screen calls yet. Leave anything with a reachable runtime path (server wiring, UI) to Claude. You work unattended: when a **stop** applies (see `docs/plan/02-operating-model.md` §2), park that slice with a draft PR labelled `blocked` and move on; never wait, never guess.
 
+### Design decisions are Adam's (register D22)
+You build; you do not design. Before writing code, check whether the slice touches any topic on the **D22 design list** in `docs/plan/01-decisions.md` (ratings and attributes, play resolution, gameplay randomness, schemes and coordinators, game plan, depth/fatigue/injuries, recruiting/NIL/portal, progression, AI behaviour, season and playoff structure, coach careers, anything on screen, economy, and any league-level number a player would notice).
+- If it does, every value, formula, constant and rule you need must already be in the register as a ✅ decision marked *(Adam)*. A PRD that states it is **not enough**: PRDs are drafts.
+- If anything is missing, **stop that slice**: open a draft PR labelled `blocked` and `design`, title `BLOCKED (design): <question>`, and put a Decision page in the body: the question in one line, 3 options, one ★, and the cost, time and risk of each. Then take the next unblocked slice.
+- Never fill a design gap with a "reasonable default", a placeholder constant, or a value "to be tuned later". If you are unsure whether something is design, treat it as design.
+- Every PR body has a **"Choices I made"** section listing anything the PRD did not spell out. Write "None" if there were none.
+
 ## What this is
 A college football dynasty simulation. You coach a school (FBS or FCS, about 260 per world) in a persistent, server-authoritative world shared with other human coaches; AI coaches run the rest. Play-by-play engine. Part of the PlaySim platform with College Hoops Dynasty and Play Sim Baseball (Historical). Currently in **planning and Phase 0** (see `docs/plan/00-master-roadmap.md`).
 

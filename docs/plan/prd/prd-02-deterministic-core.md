@@ -56,6 +56,7 @@ createRandom(seed: string): Random
 | S2.5 | `EventLog`: `append` enforces `seq`; `canonicalLines`; `replayLines(seed, fn)` helper | Tests: out-of-order `seq` throws; same inputs give identical lines | S2.4 |
 | S2.6 | Golden tooling: `goldens.ts`, `golden.json`, `--update-golden --reason`, `GOLDEN-LOG.md`, append-only test | Updating without a reason fails; a hand-edit to the log fails the unit test | S2.5 |
 | S2.7 | V4 made real: register goldens `random-sequence` (first 10,000 `next()` of seed `"golden"`), `fork-tree` (a 3-level fork tree, 1,000 draws per leaf), `det-math-table`; remove the PRD-01 self-check or keep it as golden `toolchain` | `pnpm verify` shows `PASS V4 determinism (4 goldens)`; changing one `sfc32` constant turns it red (sabotage script added) | S2.2, S2.3, S2.6 |
+| S2.3b | Distribution toolbox, no gameplay choice: add `logNormal`, `skewNormal`, `triangular` and `exponential` alongside `normal`, each deterministic and built on `det-math`. Which shape gameplay uses is a D22 design decision and is **not** made here | Tests: frozen literal outputs per function; 100,000-draw mean and spread within ±1% of the closed-form value for two parameter sets each | S2.3 |
 | S2.8 | **Cross-OS proof** | The same `pnpm verify` golden hashes on Linux and on Adam's Windows PC; the PR shows both outputs side by side | **Claude** (needs the Windows machine; if it cannot be reached, STOP: person-only step) |
 
 ## 5. Acceptance criteria

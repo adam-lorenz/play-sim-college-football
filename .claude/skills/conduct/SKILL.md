@@ -25,7 +25,7 @@ If both "nothing unblocked" and "deadline passed" are true, print `ALL-BLOCKED`.
 3. `pnpm wt list`. A slot marked BUSY with no live agent, no commit and no file change for 30 minutes is orphaned: commit it as `WIP(<slice>): restart recovery — unfinished, do not merge`, push, and re-dispatch to a fresh agent with the line "Resume: read `git log origin/main..HEAD` and `git diff origin/main` first; re-run every gate."
 
 ## 1. Pick the next slice
-Take the highest-priority slice that is **not blocked**: the current milestone's slices in PRD order first, then open PRs needing review. Parked slices are open PRs labelled `blocked` (`gh pr list --label blocked`); that label, not chat memory, is the parked list. Skip them until the block is answered. Don't ask which slice: pick it and say so in one line. Nothing unblocked → § 5.
+Take the highest-priority slice that is **not blocked**: the current milestone's slices in PRD order first, then open PRs needing review. Before dispatching, check the slice against the D22 design list; if its design choices are not approved in the register, park it now without building. Parked slices are open PRs labelled `blocked` (`gh pr list --label blocked`); that label, not chat memory, is the parked list. Skip them until the block is answered. Don't ask which slice: pick it and say so in one line. Nothing unblocked → § 5.
 
 **Who takes what:** Codex takes only slices that need no browser to prove (docs, tests, build tooling, pure domain code nothing calls yet). Slices with server wiring or UI belong to Claude.
 
@@ -43,7 +43,7 @@ Then back to § 1.
 ## 4. Stops — the ONLY reasons to wait for Adam
 1. Production deploy or any change to a live console.
 2. Spending money.
-3. A decision that is Adam's (anything that changes what a feature *is*) → Decision page, 3 options, one ★.
+3. A decision that is Adam's → Decision page, 3 options, one ★. **This always includes the D22 design list** in `docs/plan/01-decisions.md`: a slice touching any of those topics needs every value, formula and rule it uses already approved by Adam in the register. A PRD saying it is not enough. Missing → park with labels `blocked` + `design`. Never fill a design gap with a default.
 4. A step only a person can do (login, 2FA, legal acceptance, payment).
 5. A file or function the PRD relies on is missing — don't improvise.
 6. The same action or the same red gate fails 2–3 times.

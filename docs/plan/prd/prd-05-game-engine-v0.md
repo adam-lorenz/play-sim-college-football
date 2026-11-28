@@ -2,6 +2,8 @@
 
 **Status:** draft 1, 2026-11-28. **Phase:** P1 (Jan 4 – Feb 12). **Decisions:** D2, D11, D13. **Needs:** PRD-02, PRD-03, PRD-04. **Milestone:** feeds M1 (calibration is PRD-06).
 
+> **Design not locked (register D22).** The ratings, formulas, playbook and game-plan rules in this PRD are Claude's drafts, not Adam's decisions. They go to Adam as Decision Pack 2 before PRD-04 starts. Until each one is approved in the register, any slice that needs it is parked (labels `blocked` + `design`); builders must not implement the draft values.
+
 **In one sentence:** simulate one college football game, snap by snap, from a seed and two teams, producing an event log that replays exactly and a box score built only from that log, with the three pillar hooks (scheme, game plan, depth) present but simple so later PRDs deepen them instead of reshaping the engine.
 
 ## 1. Why
@@ -97,4 +99,4 @@ GamePlan { tempo: 0..1, runBias: 0..1, fourthDownAggression: 0..1, blitzRate: 0.
 - **Penalties, injuries, fatigue and timeouts are not forgotten, only later.** Their event types are reserved (`PENALTY`, `INJURY`, `TIMEOUT`) so adding them is additive.
 
 ## 7. Open questions
-None blocking. The playoff format (Q5) does not affect a single game.
+All design choices in this PRD are open until Decision Pack 2 is answered (D22). Not blocking for engineering-only slices. The playoff format (Q5) does not affect a single game.
