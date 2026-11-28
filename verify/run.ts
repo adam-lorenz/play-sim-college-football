@@ -3,30 +3,8 @@ import { createHash } from 'node:crypto';
 import { mkdtempSync, readdirSync, readFileSync, rmdirSync, rmSync, writeFileSync } from 'node:fs';
 import { formatGate, formatSummary } from './output.ts';
 import type { GateResult } from './output.ts';
-import { checkImportBoundary } from './guards/import-boundary.ts';
-import { sabotageImportBoundary } from './sabotage/import-boundary.ts';
-import { bannedApisLabel, checkBannedApis } from './guards/banned-apis.ts';
-import { bannedMathLabel, checkBannedMath } from './guards/banned-math.ts';
-import { envReadsLabel, checkEnvReads } from './guards/env-reads.ts';
-import { sabotageBannedApis } from './sabotage/banned-apis.ts';
-import { sabotageBannedMath } from './sabotage/banned-math.ts';
-import { sabotageEnvReads } from './sabotage/env-reads.ts';
-
-function checkGuards(): string {
-  const checks = [checkImportBoundary, checkBannedApis, checkBannedMath, checkEnvReads];
-  const failures: string[] = [];
-  for (const check of checks) {
-    try {
-      check();
-    } catch (error) {
-      failures.push(error instanceof Error ? error.message : String(error));
-    }
-  }
-  if (failures.length > 0) {
-    throw new Error(failures.join('; '));
-  }
-  return checks.length + ' guards';
-}
+import { checkGuards } from './guards/registry.ts';
+import { runSabotage } from './sabotage/runner.ts';
 
 type Gate = {
   id: string;
@@ -106,19 +84,12 @@ async function runGate(gate: Gate): Promise<GateResult> {
 async function main(): Promise<void> {
   const args = process.argv.slice(2);
   if (args.length === 1 && args[0] === '--sabotage') {
-    const sabotageChecks = [
-      { label: 'G1 import boundary', run: sabotageImportBoundary },
-      { label: bannedApisLabel, run: sabotageBannedApis },
-      { label: bannedMathLabel, run: sabotageBannedMath },
-      { label: envReadsLabel, run: sabotageEnvReads },
-    ];
-    for (const { label, run } of sabotageChecks) {
-      try {
-        run();
-      } catch (error) {
-        console.error('FAIL ' + label + ' sabotage: ' + String(error));
-        process.exitCode = 1;
-      }
+    try {
+      await runSabotage();
+    } catch (error) {
+      const problem = error instanceof Error ? error.message : String(error);
+      console.error('FAIL sabotage: ' + problem);
+      process.exitCode = 1;
     }
     return;
   }
@@ -160,11 +131,17 @@ async function main(): Promise<void> {
       name: 'determinism',
       reproduce: 'pnpm verify --quick',
       check() {
-        selfCheckHash = createHash('sha256').update('abc', 'utf8').digest('hex');
+        const hashInput = () => createHash('sha256').update('abc', 'utf8').digest('hex');
+        const hashes = [hashInput(), hashInput(), hashInput()];
+        const [firstHash] = hashes;
+        if (hashes.some((hash) => hash !== firstHash)) {
+          throw new Error('SHA-256 self-check changed over three runs: ' + hashes.join(', '));
+        }
+        selfCheckHash = firstHash;
         if (selfCheckHash !== expectedHash) {
           throw new Error('SHA-256 self-check expected ' + expectedHash + ' got ' + selfCheckHash);
         }
-        return '1 self-check';
+        return '1 self-check, 3 matching runs';
       },
     },
     { id: 'V5', name: 'invariants', reproduce: 'pnpm verify --quick', check: checkInvariants },

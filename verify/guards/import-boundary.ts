@@ -5,6 +5,8 @@ import ts from 'typescript';
 import { globalName } from './source-scan.ts';
 import { assertTestImports, infrastructurePackages, testFilePattern } from './import-policy.ts';
 
+export const importBoundaryLabel = 'G1 import boundary';
+
 const sourceExtensions = ['.ts', '.tsx', '.mts', '.cts', '.js', '.jsx', '.mjs', '.cjs'];
 
 function isServerOrUi(path: string): boolean {
@@ -100,7 +102,7 @@ export function checkImportBoundary(root = fileURLToPath(new URL('../../', impor
     visit(source);
   }
   if (violations.length > 0) {
-    throw new Error('G1 import boundary: ' + violations.join('; '));
+    throw new Error(importBoundaryLabel + ': ' + violations.join('; '));
   }
   return '1 guard';
 }
