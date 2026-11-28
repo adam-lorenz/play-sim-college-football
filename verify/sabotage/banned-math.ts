@@ -1,7 +1,8 @@
-import { bannedMathLabel, checkBannedMath } from '../guards/banned-math.ts';
-import { proveGuard } from '../guards/prove-guard.ts';
+import type { SabotageFixture } from '../guards/prove-guard.ts';
 
-export function sabotageBannedMath(): void {
-  proveGuard(bannedMathLabel, checkBannedMath, 'src/domain', 'uses-exp.ts',
-    'Math.exp(2);\n', '1:1 cannot use Math.exp');
-}
+export default [{
+  directory: 'src/domain',
+  name: 'uses-exp.ts',
+  contents: 'Math.exp(2);\n',
+  diagnostic: '1:1 cannot use Math.exp',
+}] satisfies SabotageFixture[];
