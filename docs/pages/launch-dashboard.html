@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gridiron Launch Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a scoreboard. Big summary row first, then the season timeline, then what only Adam can decide. */
+:root{
+  --bg:#f4f3ee; --card:#ffffff; --ink:#1b2320; --muted:#5b655f; --line:#d9d8cf;
+  --field:#1f5a3a; --field-soft:#e3efe7;
+  --warn:#9a5b00; --warn-soft:#f8ecd6; --bad:#a3302a; --good:#1f6b3d;
+  --display:"Barlow Condensed","Arial Narrow",sans-serif; --body:"IBM Plex Sans",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){--bg:#121a16;--card:#1a2420;--ink:#e8ece9;--muted:#9aa7a0;--line:#2c3a33;--field:#6fc08f;--field-soft:#1d3327;--warn:#e3a24a;--warn-soft:#33281a;--bad:#ef8a82;--good:#6fc08f;color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#121a16;--card:#1a2420;--ink:#e8ece9;--muted:#9aa7a0;--line:#2c3a33;--field:#6fc08f;--field-soft:#1d3327;--warn:#e3a24a;--warn-soft:#33281a;--bad:#ef8a82;--good:#6fc08f;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 var(--body)}
+.wrap{max-width:980px;margin:0 auto;padding:28px 16px 64px}
+h1{font:700 40px/1.05 var(--display);margin:0 0 4px}
+.sub{color:var(--muted);margin:0 0 22px}
+h2{font:700 24px/1.1 var(--display);letter-spacing:.02em;margin:32px 0 10px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-width:0}
+.tile .n{font:700 34px/1 var(--display);font-variant-numeric:tabular-nums}
+.tile .l{font-size:14px;color:var(--muted);margin-top:4px}
+.pill{display:inline-block;font:700 12px var(--display);letter-spacing:.1em;text-transform:uppercase;padding:2px 8px;border-radius:999px;border:1px solid currentColor;white-space:nowrap}
+.pill.done{color:var(--good)} .pill.next{color:var(--field)} .pill.wait{color:var(--warn)} .pill.todo{color:var(--muted)}
+.tl{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 14px 6px;overflow-x:auto}
+.tl table{border-collapse:collapse;width:100%;min-width:560px;font-size:15px;font-variant-numeric:tabular-nums}
+.tl th{font:700 12px var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-align:left;padding:4px 8px 8px}
+.tl td{padding:8px;border-top:1px solid var(--line);vertical-align:top}
+.tl td.d{white-space:nowrap;font-weight:600}
+.bar{height:8px;border-radius:4px;background:var(--line);position:relative;min-width:120px}
+.bar i{position:absolute;top:0;bottom:0;border-radius:4px;background:var(--field)}
+.adam{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--warn);border-radius:10px;padding:6px 16px}
+.adam ol{margin:8px 0 8px;padding-left:20px}
+.adam li{margin:8px 0}
+.adam small{color:var(--muted);display:block}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px}
+.card h3{font:700 18px var(--display);letter-spacing:.04em;margin:0 0 6px}
+.card ul{margin:0;padding-left:18px;font-size:15px}
+.card li{margin:4px 0}
+code{font-size:13px;background:var(--field-soft);padding:1px 5px;border-radius:4px}
+footer{color:var(--muted);font-size:14px;margin-top:28px}
+@media (max-width:560px){h1{font-size:34px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Gridiron Launch Dashboard</h1>
+<p class="sub">College Gridiron Sim · status as of Sat Nov 28, 2026 · launch target: season kickoff, Thu Aug 26, 2027 <em>(inferred; to confirm)</em></p>
+
+<div class="tiles">
+<div class="tile"><div class="n">271</div><div class="l">days to kickoff</div></div>
+<div class="tile"><div class="n">0 / 9</div><div class="l">milestones reached (M0–M8)</div></div>
+<div class="tile"><div class="n">5 / 16</div><div class="l">PRDs written; 01–05 are ready for Codex</div></div>
+<div class="tile"><div class="n">7</div><div class="l">open questions, each with a ★ default</div></div>
+<div class="tile"><div class="n">3</div><div class="l">go/no-go gates (Mar 5, May 14, Jun 25)</div></div>
+</div>
+
+<h2>What only you can decide next</h2>
+<div class="adam">
+<ol>
+<li><b>Paste the Hoops school-name decision and counsel's note (Q8).</b> <small>Needed by Fri Dec 11. It sets the exact rules for the real-names and plain-names packs so football matches Hoops.</small></li>
+<li><b>Create the repo and give access to the Hoops and Baseball skills.</b> <small>Before Dec 1 build start. Needs a GitHub repo named <code>play-sim-college-football</code> (you create it), plus a way for Claude to copy the <code>conduct</code>, <code>ship</code> and other skills and the platform shim. If those files are unreachable, that slice stops.</small></li>
+<li><b>Answer Q5, the playoff format (★ 12-team with automatic bids as a setting).</b> <small>Needed by Fri Feb 5. Everything else waits on the ★ default.</small></li>
+</ol>
+<small style="padding:0 0 10px">Your queue for football is capped at 3. Later: Q1 by Mar 5, Q2 and Q3 by Mar 15, Q6 and Q7 by Jun 1, Q4 by Jun 25. All are in the Decision Pack.</small>
+</div>
+
+<h2>The nine months</h2>
+<div class="tl">
+<table>
+<thead><tr><th>Milestone</th><th>Date</th><th style="width:34%">Season position</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td><b>M0</b> Foundations green</td><td class="d">Fri Dec 18</td><td><div class="bar"><i style="left:0;width:5%"></i></div></td><td><span class="pill next">Next</span></td></tr>
+<tr><td><b>M1</b> One game, replayable and calibrated</td><td class="d">Fri Feb 26</td><td><div class="bar"><i style="left:5%;width:26%"></i></div></td><td><span class="pill todo">Planned</span></td></tr>
+<tr><td><b>M2</b> Headless season</td><td class="d">Wed Mar 31</td><td><div class="bar"><i style="left:22%;width:20%"></i></div></td><td><span class="pill todo">Planned</span></td></tr>
+<tr><td><b>M3</b> Headless dynasty</td><td class="d">Fri May 14</td><td><div class="bar"><i style="left:37%;width:30%"></i></div></td><td><span class="pill todo">Planned</span></td></tr>
+<tr><td><b>M4</b> Server world</td><td class="d">Fri May 28</td><td><div class="bar"><i style="left:42%;width:28%"></i></div></td><td><span class="pill todo">Planned</span></td></tr>
+<tr><td><b>M5</b> First playable</td><td class="d">Fri Jun 25</td><td><div class="bar"><i style="left:55%;width:20%"></i></div></td><td><span class="pill todo">Planned</span></td></tr>
+<tr><td><b>M6</b> Closed alpha</td><td class="d">Jun 28 – Jul 23</td><td><div class="bar"><i style="left:76%;width:10%"></i></div></td><td><span class="pill todo">Planned</span></td></tr>
+<tr><td><b>M7</b> Free beta opens</td><td class="d">Mon Jul 26</td><td><div class="bar"><i style="left:87%;width:10%"></i></div></td><td><span class="pill todo">Planned</span></td></tr>
+<tr><td><b>M8</b> Launch at kickoff</td><td class="d">Thu Aug 26</td><td><div class="bar"><i style="left:97%;width:3%"></i></div></td><td><span class="pill todo">Planned</span></td></tr>
+</tbody></table>
+<p style="font-size:13px;color:var(--muted);margin:8px 0 6px">Bars span each milestone's build window across Dec 1 to Aug 26.</p>
+</div>
+
+<h2>Where things stand</h2>
+<div class="cols">
+<div class="card"><h3>Done this session</h3><ul>
+<li>Interview: fantasy, worlds, scope, data, differentiation, dates, platform, engine, universe</li>
+<li>Competitor research saved</li>
+<li>Register (D1–D21), roadmap, operating model, glossary, <code>AGENTS.md</code></li>
+<li>PRDs 01–05 for the opening phase</li>
+<li>Decision Pack with Q1–Q7</li>
+</ul></div>
+<div class="card"><h3>Top risks</h3><ul>
+<li><b>Scope vs nine months.</b> Gate 1 on Mar 5 tests it with measured throughput.</li>
+<li><b>Unattended Codex drifting.</b> Verifier, separate reviewer, sabotage checks.</li>
+<li><b>Real school names.</b> Name-pack switch, names only, counsel.</li>
+<li><b>Name overlap</b> with "Gridiron Dynasty" (Q6).</li>
+</ul></div>
+<div class="card"><h3>Starts Dec 1</h3><ul>
+<li>PRD-01 repo and verifier, with <code>pnpm verify</code></li>
+<li>PRD-02 seeded random core</li>
+<li>PRD-03 data packs and name switch</li>
+<li>M0 also measures real Codex throughput, which re-forecasts the roadmap</li>
+</ul></div>
+</div>
+<footer>Source of truth: <code>docs/plan/01-decisions.md</code>. Full schedule: <code>docs/plan/00-master-roadmap.md</code>. The kickoff date is inferred from the NCAA 14-week rule and needs confirming against 2027 schedules.</footer>
+</div>
+</body>
+</html>

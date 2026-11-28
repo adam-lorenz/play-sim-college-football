@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gridiron Decision Pack</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a coach's clipboard. One decision per card, three option rows, the star pick marked on the left edge. */
+:root{
+  --bg:#f4f3ee; --card:#ffffff; --ink:#1b2320; --muted:#5b655f; --line:#d9d8cf;
+  --field:#1f5a3a; --field-soft:#e3efe7; --star:#b3741a; --star-soft:#f8ecd6;
+  --display:"Barlow Condensed","Arial Narrow",sans-serif; --body:"IBM Plex Sans",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){--bg:#121a16;--card:#1a2420;--ink:#e8ece9;--muted:#9aa7a0;--line:#2c3a33;--field:#6fc08f;--field-soft:#1d3327;--star:#e3a24a;--star-soft:#33281a;color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#121a16;--card:#1a2420;--ink:#e8ece9;--muted:#9aa7a0;--line:#2c3a33;--field:#6fc08f;--field-soft:#1d3327;--star:#e3a24a;--star-soft:#33281a;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 var(--body)}
+.wrap{max-width:860px;margin:0 auto;padding:28px 16px 64px}
+h1{font:700 40px/1.05 var(--display);letter-spacing:.01em;margin:0 0 8px;text-wrap:balance}
+.lede{color:var(--muted);margin:0 0 20px;max-width:65ch}
+.how{border-left:4px solid var(--field);background:var(--field-soft);padding:12px 14px;border-radius:0 8px 8px 0;margin:0 0 28px;font-size:15px}
+.how b{font-weight:600}
+nav.jump{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px}
+nav.jump a{font:600 15px var(--display);letter-spacing:.04em;text-decoration:none;color:var(--ink);border:1px solid var(--line);background:var(--card);padding:5px 12px;border-radius:999px}
+nav.jump a:hover,nav.jump a:focus-visible{border-color:var(--field);outline:2px solid var(--field);outline-offset:1px}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 20px 8px;margin:0 0 24px}
+.qid{font:700 14px var(--display);letter-spacing:.12em;color:var(--field);text-transform:uppercase}
+h2{font:700 28px/1.1 var(--display);margin:2px 0 8px;text-wrap:balance}
+.ask{margin:0 0 6px}
+.why{color:var(--muted);font-size:15px;margin:0 0 16px;max-width:65ch}
+.opt{display:grid;grid-template-columns:34px 1fr;gap:4px 12px;padding:14px 0;border-top:1px solid var(--line)}
+.opt .tag{font:700 22px var(--display);color:var(--muted);align-self:start}
+.opt.pick{background:var(--star-soft);margin:0 -20px;padding:14px 20px;border-top-color:var(--star)}
+.opt.pick .tag{color:var(--star)}
+.opt h3{font:600 17px/1.3 var(--body);margin:0}
+.opt h3 .star{display:inline-block;font:700 13px var(--display);letter-spacing:.1em;background:var(--star);color:#fff;border-radius:4px;padding:1px 7px;margin-left:8px;vertical-align:1px}
+.opt p{margin:4px 0 8px;font-size:15px}
+.meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0}
+.meta div{min-width:0;font-size:14px}
+.meta dt{font:700 12px var(--display);letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
+.meta dd{margin:0}
+.grid-end{grid-column:2}
+.needby{font-size:14px;color:var(--muted);margin:6px 0 14px}
+.needby b{color:var(--ink)}
+footer{color:var(--muted);font-size:14px;margin-top:8px}
+@media (max-width:560px){h1{font-size:34px}.meta{grid-template-columns:1fr}.opt.pick{margin:0 -16px;padding:14px 16px}article{padding:16px 16px 4px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Gridiron Decision Pack</h1>
+<p class="lede">Seven open questions for College Gridiron Sim. Each has three options, a cost, a time and a risk, and one ★ pick. Until you answer, the plan builds to the ★, so nothing waits on you.</p>
+<div class="how"><b>How to answer:</b> reply with the question number and a letter, for example "Q1 A, Q2 A, Q3 B". Say "all ★" to take every recommendation. Your answer is logged in <code>01-decisions.md</code> as a locked decision.</div>
+<nav class="jump" aria-label="Questions">
+<a href="#q1">Q1 Cut line</a><a href="#q2">Q2 World speed</a><a href="#q3">Q3 World size</a><a href="#q4">Q4 Price</a><a href="#q5">Q5 Playoff</a><a href="#q6">Q6 Name</a><a href="#q7">Q7 App</a>
+</nav>
+
+<article id="q1">
+<div class="qid">Q1 · Needed by Fri Mar 5, 2027 (Gate 1)</div>
+<h2>If it won't all fit, what gives?</h2>
+<p class="ask">You expect the full scope in nine months, and the plan schedules all of it. If the measured numbers say it won't fit, what is protected?</p>
+<p class="why">Full dynasty, multiplayer, about 260 schools and play-by-play together is the largest scope on the table. Deciding the cut line now means nobody argues about it under deadline pressure.</p>
+<div class="opt pick"><span class="tag">A</span><div><h3>Protect the date and multiplayer; ship depth as in-season drops <span class="star">★</span></h3>
+<p>Kickoff launch and shared worlds hold. Deeper systems (finer NIL, coordinator depth, extra game-plan options) arrive as weekly or monthly drops through the fall.</p>
+<dl class="meta"><div><dt>Cost</dt><dd>Lowest. Same team, same spend.</dd></div><div><dt>Time</dt><dd>Launch holds at Aug 26.</dd></div><div><dt>Risk</dt><dd>Medium. Launch depth may feel thinner than EA's.</dd></div></dl></div></div>
+<div class="opt"><span class="tag">B</span><div><h3>Protect depth and multiplayer; slip the date</h3>
+<p>Everything ships together. Launch moves to late September or October.</p>
+<dl class="meta"><div><dt>Cost</dt><dd>Moderate. Extra weeks of build time.</dd></div><div><dt>Time</dt><dd>4 to 8 weeks later.</dd></div><div><dt>Risk</dt><dd>Medium. Loses the kickoff hype, which is the marketing plan.</dd></div></dl></div></div>
+<div class="opt"><span class="tag">C</span><div><h3>Protect date and depth; open multiplayer later</h3>
+<p>Launch on time with full depth in single-human worlds, then open shared multiplayer in October.</p>
+<dl class="meta"><div><dt>Cost</dt><dd>Moderate. Server work moves later.</dd></div><div><dt>Time</dt><dd>Date holds; multiplayer 5 to 8 weeks late.</dd></div><div><dt>Risk</dt><dd>Medium-high. Drops the main differentiator from launch.</dd></div></dl></div></div>
+</article>
+
+<article id="q2">
+<div class="qid">Q2 · Needed by Mon Mar 15, 2027</div>
+<h2>How fast does a world advance?</h2>
+<p class="ask">How long does one game week take in real time?</p>
+<p class="why">EA's online dynasties run on 48-hour sim windows set by hand. A fixed rhythm is part of our pitch, and it decides how long a season, and a whole career, takes. The speed is stored as a setting either way, so changing it later costs little.</p>
+<div class="opt pick"><span class="tag">A</span><div><h3>One game week per day <span class="star">★</span></h3>
+<p>A 14-week season plus conference titles, playoff and bowls takes about three weeks; the offseason about one more. A coach sees several seasons over a beta summer.</p>
+<dl class="meta"><div><dt>Cost</dt><dd>Low. One setting, one schedule.</dd></div><div><dt>Time</dt><dd>Full year of play in about 4 weeks.</dd></div><div><dt>Risk</dt><dd>Low-medium. Daily check-ins suit some players, not all.</dd></div></dl></div></div>
+<div class="opt"><span class="tag">B</span><div><h3>One game week per real week, on the real calendar</h3>
+<p>Games play Saturdays in step with real college football, so the world feels tied to the real season.</p>
+<dl class="meta"><div><dt>Cost</dt><dd>Low build cost.</dd></div><div><dt>Time</dt><dd>One season takes about four months.</dd></div><div><dt>Risk</dt><dd>High. Slow dynasty progress; poor fit for a summer beta.</dd></div></dl></div></div>
+<div class="opt"><span class="tag">C</span><div><h3>Two speeds at launch: daily and weekly</h3>
+<p>Offer both a daily world and a real-calendar world from day one.</p>
+<dl class="meta"><div><dt>Cost</dt><dd>Moderate. Two schedules to test.</dd></div><div><dt>Time</dt><dd>About 1 to 2 extra weeks of server work.</dd></div><div><dt>Risk</dt><dd>Medium. Splits a small player base across worlds.</dd></div></dl></div></div>
+</article>
+
+<article id="q3">
+<div class="qid">Q3 · Needed by Mon Mar 15, 2027</div>
+<h2>How many humans per world, and how do worlds fill?</h2>
+<p class="ask">Pick a world size and a start rule.</p>
+<p class="why">A world has about 260 schools. Humans claim some; AI coaches run the rest, so a world is never empty. EA's online dynasty caps at 32 users. Too few humans per world feels lonely; too many makes a small beta spread thin.</p>
+<div class="opt pick"><span class="tag">A</span><div><h3>Curated worlds of up to 32 humans <span class="star">★</span></h3>
+<p>Starts when half full or on a set date, whichever comes first. AI coaches run the other schools.</p>
+<dl class="meta"><div><dt>Cost</dt><dd>Low. Matches the Hoops curated-world model.</dd></div><div><dt>Time</dt><dd>Fits the Jun alpha and Jul beta.</dd></div><div><dt>Risk</dt><dd>Low-medium. Needs about 16 people per world to start.</dd></div></dl></div></div>
+<div class="opt"><span class="tag">B</span><div><h3>Large worlds of up to 130 humans</h3>
+<p>Closer to a real conference landscape, with many rivals.</p>
+<dl class="meta"><div><dt>Cost</dt><dd>Higher. More load, more admin, more moderation.</dd></div><div><dt>Time</dt><dd>Adds 2 to 3 weeks to server and load testing.</dd></div><div><dt>Risk</dt><dd>High. Beta may not fill even one.</dd></div></dl></div></div>
+<div class="opt"><span class="tag">C</span><div><h3>Small worlds of up to 16 humans</h3>
+<p>Easier to fill and moderate; friends-and-community feel.</p>
+<dl class="meta"><div><dt>Cost</dt><dd>Lowest.</dd></div><div><dt>Time</dt><dd>No added time.</dd></div><div><dt>Risk</dt><dd>Medium. Weaker "persistent shared world" story versus EA's 32.</dd></div></dl></div></div>
+</article>
+
+<article id="q4">
+<div class="qid">Q4 · Needed by Fri Jun 25, 2027</div>
+<h2>What do players pay?</h2>
+<p class="ask">Choose the business model for launch.</p>
+<p class="why">EA's mobile game is free with in-app purchases; EA's console game is a boxed price. The other PlaySim games charge per team per full season. This is your call because it is revenue and a promise to players.</p>
+<div class="opt pick"><span class="tag">A</span><div><h3>The one PlaySim price, per team per full season <span class="star">★</span></h3>
+<p>Same price as Hoops and Baseball, with a free trial world, free short formats, and a free first paid season for beta players.</p>
+<dl class="meta"><div><dt>Cost</dt><dd>Low. Reuses the shared store setup.</dd></div><div><dt>Time</dt><dd>No added build time.</dd></div><div><dt>Risk</dt><dd>Low. Matches how the other games are sold.</dd></div></dl></div></div>
+<div class="opt"><span class="tag">B</span><div><h3>Free to play, paid cosmetics and conveniences</h3>
+<p>No price to enter. Revenue from optional extras.</p>
+<dl class="meta"><div><dt>Cost</dt><dd>Higher. New store items and balance rules.</dd></div><div><dt>Time</dt><dd>2 to 3 extra weeks.</dd></div><div><dt>Risk</dt><dd>High. Pay-for-advantage fears; EA removed paid progression from online dynasty in July 2026.</dd></div></dl></div></div>
+<div class="opt"><span class="tag">C</span><div><h3>Free through the first fall, charge from the 2028 offseason</h3>
+<p>Build the audience first and set the price once there is real data.</p>
+<dl class="meta"><div><dt>Cost</dt><dd>Zero revenue for about 6 months.</dd></div><div><dt>Time</dt><dd>No added build time.</dd></div><div><dt>Risk</dt><dd>Medium. Hard to introduce a price later.</dd></div></dl></div></div>
+</article>
+
+<article id="q5">
+<div class="qid">Q5 · Needed by Fri Feb 5, 2027</div>
+<h2>Which playoff format do we model?</h2>
+<p class="ask">What does the season end with?</p>
+<p class="why">The playoff is 12 teams as of 2026, but its shape beyond that is reported as under discussion. The format changes the schedule, the rankings and the stakes of every game.</p>
+<div class="opt pick"><span class="tag">A</span><div><h3>12-team field with automatic bids as a world setting <span class="star">★</span></h3>
+<p>Ship the current 12-team field. The number of automatic conference bids is a setting, so the real 2027 format is a data change, not a rebuild.</p>
+<dl class="meta"><div><dt>Cost</dt><dd>Low.</dd></div><div><dt>Time</dt><dd>No added time.</dd></div><div><dt>Risk</dt><dd>Low. Needs R3 to confirm the real 2027 format.</dd></div></dl></div></div>
+<div class="opt"><span class="tag">B</span><div><h3>Wait for the announced 2027 format</h3>
+<p>Hold the playoff PRD until the format is final.</p>
+<dl class="meta"><div><dt>Cost</dt><dd>Low.</dd></div><div><dt>Time</dt><dd>Could stall the season phase past Feb 19.</dd></div><div><dt>Risk</dt><dd>Medium. Date is outside our control.</dd></div></dl></div></div>
+<div class="opt"><span class="tag">C</span><div><h3>Our own fixed format, independent of the real one</h3>
+<p>Choose a format that suits the game, such as 8 or 16 teams.</p>
+<dl class="meta"><div><dt>Cost</dt><dd>Low.</dd></div><div><dt>Time</dt><dd>No added time.</dd></div><div><dt>Risk</dt><dd>Medium-high. Diverges from the real sport that the launch hype leans on.</dd></div></dl></div></div>
+</article>
+
+<article id="q6">
+<div class="qid">Q6 · Needed by Tue Jun 1, 2027</div>
+<h2>Do we keep the name "College Gridiron Sim"?</h2>
+<p class="ask">WhatIfSports sells "Gridiron Dynasty", and a Steam title of the same name is listed as upcoming.</p>
+<p class="why">"Gridiron" is a common word, so the overlap may be fine, but it is a legal question, and a marketing plan built on a name that must change is expensive. The repo code name stays <code>play-sim-college-football</code> either way, so a rename touches display text only.</p>
+<div class="opt pick"><span class="tag">A</span><div><h3>Keep the working name; ask counsel; decide by Jun 1 <span class="star">★</span></h3>
+<p>Add the name to the counsel list alongside the school-name questions. Rename only if counsel says so.</p>
+<dl class="meta"><div><dt>Cost</dt><dd>Counsel time, small.</dd></div><div><dt>Time</dt><dd>No added build time.</dd></div><div><dt>Risk</dt><dd>Low-medium. A late rename would hit marketing assets.</dd></div></dl></div></div>
+<div class="opt"><span class="tag">B</span><div><h3>Pick a different name now</h3>
+<p>Choose a clearly distinct name before any public asset exists.</p>
+<dl class="meta"><div><dt>Cost</dt><dd>A naming pass plus a quick trademark search.</dd></div><div><dt>Time</dt><dd>1 to 2 weeks of attention.</dd></div><div><dt>Risk</dt><dd>Low. Cheapest moment to change.</dd></div></dl></div></div>
+<div class="opt"><span class="tag">C</span><div><h3>Keep it and ignore the overlap</h3>
+<p>Treat "Gridiron" as generic and move on.</p>
+<dl class="meta"><div><dt>Cost</dt><dd>None up front.</dd></div><div><dt>Time</dt><dd>None.</dd></div><div><dt>Risk</dt><dd>High. A takedown or confusion complaint after launch costs far more.</dd></div></dl></div></div>
+</article>
+
+<article id="q7">
+<div class="qid">Q7 · Needed by Tue Jun 1, 2027</div>
+<h2>When does football appear in the PlaySim Sports phone app?</h2>
+<p class="ask">Choose the phone strategy for launch.</p>
+<p class="why">EA already has a college football mobile app. Baseball's plan puts its tab into the one PlaySim app through a March update. Football needs a phone-first web layout either way.</p>
+<div class="opt pick"><span class="tag">A</span><div><h3>Web at launch, phone-first; a football tab in the first fall app update <span class="star">★</span></h3>
+<p>Launch on the web with a layout designed for a phone screen. Add football to the app after launch.</p>
+<dl class="meta"><div><dt>Cost</dt><dd>Low.</dd></div><div><dt>Time</dt><dd>No store review before kickoff.</dd></div><div><dt>Risk</dt><dd>Low. Players still reach it from a phone browser.</dd></div></dl></div></div>
+<div class="opt"><span class="tag">B</span><div><h3>Football tab in the app at launch</h3>
+<p>Submit an app update in July so it is live on Aug 26.</p>
+<dl class="meta"><div><dt>Cost</dt><dd>Moderate. Store review and shell work.</dd></div><div><dt>Time</dt><dd>2 to 3 weeks of added work in July.</dd></div><div><dt>Risk</dt><dd>Medium-high. Review delays could land on launch week.</dd></div></dl></div></div>
+<div class="opt"><span class="tag">C</span><div><h3>Web only for the first season</h3>
+<p>Skip the app until after the first season.</p>
+<dl class="meta"><div><dt>Cost</dt><dd>Lowest.</dd></div><div><dt>Time</dt><dd>None.</dd></div><div><dt>Risk</dt><dd>Medium. Weaker against EA's mobile presence.</dd></div></dl></div></div>
+</article>
+<footer>Source facts and dates: <code>docs/research/competitors-2026-11-28.md</code>. Register: <code>docs/plan/01-decisions.md</code>.</footer>
+</div>
+</body>
+</html>
