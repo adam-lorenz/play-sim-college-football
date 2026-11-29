@@ -120,6 +120,15 @@ describe('validator rules on a scratch copy of the valid fixture', () => {
     expect(problems()).toEqual([]);
   });
 
+  test('a leading UTF-8 byte order mark is ignored', () => {
+    for (const file of ['manifest.json', 'schools.json']) {
+      const text = readFileSync(path('universe-fixture', file), 'utf8');
+      writeFileSync(path('universe-fixture', file), '\uFEFF' + text);
+    }
+    expect(readFileSync(path('universe-fixture', 'schools.json'))[0]).toBe(0xef);
+    expect(problems()).toEqual([]);
+  });
+
   test('a manifest id must equal its directory name', () => {
     editManifest('names-fixture', (manifest) => { manifest.id = 'names-other'; });
     expect(problems()).toEqual([

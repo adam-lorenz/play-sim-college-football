@@ -71,7 +71,8 @@ function isCalendarDate(value: string): boolean {
 }
 
 function readJson(path: string, label: string, problems: string[]): { ok: true; value: unknown } | { ok: false } {
-  const text = readFileSync(path, 'utf8');
+  // Strip a UTF-8 byte order mark: some Windows editors add one, and JSON.parse rejects it.
+  const text = readFileSync(path, 'utf8').replace(/^\uFEFF/, '');
   let value: unknown;
   try {
     value = JSON.parse(text);

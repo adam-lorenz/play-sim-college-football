@@ -22,6 +22,7 @@ data/packs/names-plain/names.json
 data/packs/rules-2027/rules.json
 ```
 `kind` is one of `universe`, `names`, `rules`, `engine`, `calibration`, `people-names`. `pnpm data:validate` validates every pack against its schema and cross-checks them.
+`checksum` is `sha256:` + the SHA-256 of the sorted-key canonical JSON (no whitespace) of `{ <file name>: <parsed content> }` over the pack's content files, excluding `manifest.json`.
 
 ### 3.2 Schemas (illustrative; the validator is the authority)
 ```ts

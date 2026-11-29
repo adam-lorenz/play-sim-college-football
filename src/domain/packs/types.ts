@@ -54,6 +54,7 @@ export interface School {
 export interface Conference {
   id: ConferenceId;
   level: Level;
+  /** Whether the real conference plays a title game in 2027-28; sourced and dated (register D24). */
   hasTitleGame: boolean;
 }
 
