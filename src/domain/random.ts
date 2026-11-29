@@ -27,19 +27,25 @@ export interface Random {
   /** Consumes one word for finite, nonnegative weights with a finite positive sum. */
   weighted<T>(items: readonly { item: T; weight: number }[]): T;
 
-  /** Consumes exactly 12 words, including for zero standard deviation. */
+  /** Consumes exactly 12 words, including for zero standard deviation. Overflow can return ±Infinity. */
   normal(mean: number, sd: number): number;
 
-  /** Consumes two words. Parameters describe the mean and deviation of the logarithm. */
+  /**
+   * Consumes two words, even for zero spread. Parameters describe the mean and
+   * deviation of the logarithm. Overflow returns Infinity and underflow can return zero.
+   */
   logNormal(logMean: number, logSd: number): number;
 
-  /** Consumes two words. Shape zero is symmetric; shape sign controls skew direction. */
+  /**
+   * Consumes two words, even for zero scale. Shape zero is symmetric and the
+   * sign controls skew direction. Overflow can return ±Infinity.
+   */
   skewNormal(location: number, scale: number, shape: number): number;
 
-  /** Consumes one word. The mode may be either endpoint. */
+  /** Consumes one word, even for coincident bounds. The mode may be either endpoint. */
   triangular(min: number, mode: number, max: number): number;
 
-  /** Consumes one word. Rate is the reciprocal of the distribution mean. */
+  /** Consumes one word. Rate is the reciprocal of the distribution mean. Overflow returns Infinity. */
   exponential(rate: number): number;
 }
 
@@ -92,6 +98,10 @@ function createStream(seed: string, path: string): Random {
     return (nextWord() + 0.5) / wordRange;
   }
 
+  // Box–Muller provides the normal pair needed for skewNormal with two words.
+  // logNormal uses the same transform because exponentiating the bounded
+  // 12-uniform approximation changes its upper tail and closed-form moments.
+  // Keep normal() on its existing 12-word sequence and draw contract.
   function normalPolar(): { radius: number; angle: number } {
     const radius = Math.sqrt(-2 * ln(openUniform()));
     const angle = (2 * openUniform() - 1) * pi;
@@ -166,8 +176,8 @@ function createStream(seed: string, path: string): Random {
       return exp(logMean + logSd * standardNormal);
     },
     skewNormal(location, scale, shape) {
-      if (!Number.isFinite(location) || !Number.isFinite(scale) || scale <= 0 || !Number.isFinite(shape)) {
-        throw new RangeError('skewNormal requires a finite location, positive finite scale and finite shape');
+      if (!Number.isFinite(location) || !Number.isFinite(scale) || scale < 0 || !Number.isFinite(shape)) {
+        throw new RangeError('skewNormal requires a finite location, finite nonnegative scale and finite shape');
       }
       const { radius, angle } = normalPolar();
       const adjustment = Math.max(1, Math.abs(shape));
@@ -180,11 +190,12 @@ function createStream(seed: string, path: string): Random {
     },
     triangular(min, mode, max) {
       const width = max - min;
-      if (!Number.isFinite(width) || width <= 0 || !(min <= mode && mode <= max)) {
-        throw new RangeError('triangular requires finite bounds with min < max and a mode within them');
+      if (!Number.isFinite(width) || !(min <= mode && mode <= max)) {
+        throw new RangeError('triangular requires finite bounds with min <= max and a mode within them');
       }
-      const split = (mode - min) / width;
       const draw = openUniform();
+      if (width === 0) return min;
+      const split = (mode - min) / width;
       return draw < split
         ? min + width * Math.sqrt(draw * split)
         : max - width * Math.sqrt((1 - draw) * (1 - split));

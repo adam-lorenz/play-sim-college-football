@@ -78,24 +78,48 @@ describe('distribution moments', () => {
   });
 });
 
-it('consumes the documented number of words for valid samples', () => {
+const drawCounts: [string, Sample, number][] = [
+  ['normal', (rng) => rng.normal(4, 2), 12],
+  ['logNormal', (rng) => rng.logNormal(0.35, 0.25), 2],
+  ['skewNormal', (rng) => rng.skewNormal(4, 2, -3), 2],
+  ['triangular', (rng) => rng.triangular(-2, 1, 7), 1],
+  ['exponential', (rng) => rng.exponential(0.75), 1],
+  ['normal with zero spread', (rng) => rng.normal(4, 0), 12],
+  ['logNormal with zero spread', (rng) => rng.logNormal(0, 0), 2],
+  ['skewNormal with zero spread', (rng) => rng.skewNormal(4, 0, -3), 2],
+  ['triangular with zero spread', (rng) => rng.triangular(4, 4, 4), 1],
+];
+
+it.each(drawCounts)('%s consumes the documented number of words', (_name, sample, words) => {
   const rng = createRandom('draw-count');
   const reference = createRandom('draw-count');
-  expect(rng.logNormal(0, 0)).toBe(1);
-  rng.skewNormal(0, 1, 0);
-  rng.triangular(0, 0, 3);
-  rng.exponential(1);
-  for (let i = 0; i < 6; i++) reference.next();
+  sample(rng);
+  for (let i = 0; i < words; i++) reference.next();
   expect(rng.next()).toBe(reference.next());
+});
+
+it('returns the location of zero-spread distributions', () => {
+  const rng = createRandom('zero-spread');
+  expect(rng.normal(4, 0)).toBe(4);
+  expect(rng.logNormal(0, 0)).toBe(1);
+  expect(rng.skewNormal(4, 0, -3)).toBe(4);
+  expect(rng.triangular(4, 4, 4)).toBe(4);
+});
+
+it('documents and preserves floating point overflow and underflow', () => {
+  const rng = createRandom('floating-point-range');
+  expect(rng.logNormal(800, 0)).toBe(Infinity);
+  expect(rng.logNormal(-800, 0)).toBe(0);
+  expect(rng.exponential(Number.MIN_VALUE)).toBe(Infinity);
 });
 
 it('rejects invalid parameters without consuming a word', () => {
   const rng = createRandom('invalid-distributions');
   expect(() => rng.logNormal(0, -1)).toThrow(RangeError);
-  expect(() => rng.skewNormal(0, 0, 1)).toThrow(RangeError);
+  expect(() => rng.skewNormal(0, -1, 1)).toThrow(RangeError);
   expect(() => rng.skewNormal(0, 1, Infinity)).toThrow(RangeError);
   expect(() => rng.triangular(0, 3, 2)).toThrow(RangeError);
-  expect(() => rng.triangular(1, 1, 1)).toThrow(RangeError);
+  expect(() => rng.triangular(1, 1, 0)).toThrow(RangeError);
   expect(() => rng.exponential(0)).toThrow(RangeError);
   expect(rng.next()).toBe(createRandom('invalid-distributions').next());
 });
