@@ -1,8 +1,13 @@
 const wordRange = 0x1_0000_0000;
 const doubleWordRange = 1n << 64n;
+// The label alphabet excludes the seed/path separator |.
+const forkLabel = /^[a-z0-9:_-]+$/;
 
 export interface Random {
   readonly path: string;
+
+  /** Starts a named substream without consuming any words. */
+  fork(label: string): Random;
 
   /** Consumes one 32-bit word. */
   next(): number;
@@ -45,7 +50,10 @@ function cyrb128(input: string): [number, number, number, number] {
 }
 
 export function createRandom(seed: string): Random {
-  const path = '';
+  return createStream(seed, '');
+}
+
+function createStream(seed: string, path: string): Random {
   let [a, b, c, counter] = cyrb128(seed + '|' + path);
 
   function nextWord(): number {
@@ -89,6 +97,13 @@ export function createRandom(seed: string): Random {
 
   return {
     path,
+    fork(label) {
+      if (typeof label !== 'string' || !forkLabel.test(label)) {
+        throw new RangeError('fork requires a label matching ^[a-z0-9:_-]+$');
+      }
+      const childPath = path === '' ? label : path + '/' + label;
+      return createStream(seed, childPath);
+    },
     next,
     int,
     chance(p) {
