@@ -25,14 +25,14 @@ data/packs/rules-2027/rules.json
 
 ### 3.2 Schemas (illustrative; the validator is the authority)
 ```ts
-School      { id: "sch_0001", level: "FBS" | "FCS", conferenceId: "con_001", regionId: string, tier: 1|2|3|4|5 }
+School      { id: "sch_0001", level: "FBS" | "FCS", conferenceId: "con_001", regionId: string }
 Conference  { id: "con_001", level: "FBS" | "FCS", hasTitleGame: boolean }
 NameEntry   { display: string, short: string, nickname: null | string, mascot: null | string, stadium: null | string }
 NamePack    { schools: Record<SchoolId, NameEntry>, conferences: Record<ConferenceId, {display, short}> }
 RulesPack   { seasonWeeks, regularSeasonGames, byesPerTeam, rosterLimit, … ; playoff: { field, autoBids } }
 ```
 - **Ids are stable and never reused or renumbered.** A school's id is its identity for ever, even if it changes conference or name. Ids match `^sch_[0-9]{4}$` and `^con_[0-9]{3}$`.
-- `tier` is a **game balance input** (starting program strength, 1 = elite), not a factual claim. Defined by Claude from a documented rule in `docs/research/`, reviewed before the beta.
+- No `tier` or other starting-strength field (register D23). Starting strength is a separate design decision, keyed by school id when it is made.
 - Optional fields (`nickname`, `mascot`, `stadium`) are `null` by default and **must stay `null` until counsel clears them** (D20); a validator rule fails if any is non-null in the shipped pack unless the manifest has `"cleared": true` with a note and date.
 - **Rules pack values are sourced.** Each value carries its source and retrieval date. Values not yet sourced are `null`, and the validator fails any `null` when run with `--release`, so nothing ships on a guess. Verified facts so far: the FBS season is 14 weeks with 12 games and two byes starting 2027 (NCAA, June 2026); playoff size is 12 as of 2026; the 2027 format is **to be confirmed** (R3, Q5).
 
@@ -52,7 +52,7 @@ Fictional but plausible school names (for example "North Ridge State"), built by
 | S3.5 | Plain-name tool and committed `names-plain` pack for the fixture universe, with collision check against the real pack | Tool is deterministic (same seed, same output); a planted collision is rejected | S3.3 |
 | S3.6 | **Name-invariance test:** a stub simulation that hashes only ids; run under both name packs | Hash identical under `real` and `plain`; sabotage: make the stub read a display name and the test goes red | S3.5 |
 | S3.7 | Rules pack skeleton with `null` for every unsourced value and a `--release` flag that fails on any `null` | `pnpm data:validate` PASS without `--release`; fails with it until Claude fills the values | S3.1 |
-| S3.8 | **Real universe:** compile about 260 FBS and FCS schools and their conferences, as aligned for 2026-27, with sources and retrieval dates in the manifest; assign `tier` by the documented rule; add `names-real` | `pnpm data:validate --release` PASS; counts match; a spot check of 20 schools against the cited sources is attached | **Claude** (research; counsel reviews names per Q8) |
+| S3.8 | **Real universe:** compile about 260 FBS and FCS schools and their conferences, as aligned for 2026-27, with sources and retrieval dates in the manifest; add `names-real` | `pnpm data:validate --release` PASS; counts match; a spot check of 20 schools against the cited sources is attached | **Claude** (research; counsel reviews names per Q8) |
 | S3.9 | **Rules pack values** sourced and dated (R1): roster limits, scholarship or roster-cap rules, overtime format, playoff size and automatic bids, season structure | No `null` remains; every value has a source and a date | **Claude** (research) |
 | S3.10 | Plain-name pack for the real universe | Validator PASS; no collision with `names-real` | S3.5, S3.8 |
 
@@ -68,7 +68,7 @@ Fictional but plausible school names (for example "North Ridge State"), built by
 - **Do not store a display name anywhere that a result depends on.** Not in the event log, not in a hash, not as a map key.
 - **Do not renumber ids** when a conference realigns. Realignment is a change to `conferenceId` on the school, with a dated note.
 - **Do not paste conference lists from memory.** Alignments change; every list needs a source and a date (S3.8).
-- **`tier` is not a rating of the real school** and must never be described as one in any text a player sees.
+- Any future starting-strength value (D23) is not a rating of the real school and must never be described as one in any text a player sees.
 - **A missing file stops the slice.** If `names-real` is not ready, the plain pack still builds and tests on the fixture universe.
 
 ## 7. Open questions
