@@ -1,0 +1,16 @@
+{
+  "schools": {
+    "sch_0001": { "display": "Fixture School One", "short": "FS1", "nickname": null, "mascot": null, "stadium": null },
+    "sch_0002": { "display": "Fixture School Two", "short": "FS2", "nickname": null, "mascot": null, "stadium": null },
+    "sch_0003": { "display": "Fixture School Three", "short": "FS3", "nickname": null, "mascot": null, "stadium": null },
+    "sch_0004": { "display": "Fixture School Four", "short": "FS4", "nickname": null, "mascot": null, "stadium": null },
+    "sch_0005": { "display": "Fixture School Five", "short": "FS5", "nickname": null, "mascot": null, "stadium": null },
+    "sch_0006": { "display": "Fixture School Six", "short": "FS6", "nickname": null, "mascot": null, "stadium": null },
+    "sch_0007": { "display": "Fixture School Seven", "short": "FS7", "nickname": null, "mascot": null, "stadium": null },
+    "sch_0008": { "display": "Fixture School Eight", "short": "FS8", "nickname": null, "mascot": null, "stadium": null }
+  },
+  "conferences": {
+    "con_001": { "display": "Fixture Upper Conference", "short": "FUC" },
+    "con_002": { "display": "Fixture Lower Conference", "short": "FLC" }
+  }
+}

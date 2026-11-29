@@ -1,0 +1,10 @@
+[
+  { "id": "sch_0001", "level": "FBS", "conferenceId": "con_001", "regionId": "region-a" },
+  { "id": "sch_0002", "level": "FBS", "conferenceId": "con_001", "regionId": "region-a" },
+  { "id": "sch_03", "level": "FBS", "conferenceId": "con_001", "regionId": "region-b" },
+  { "id": "sch_0004", "level": "FBS", "conferenceId": "con_001", "regionId": "region-b" },
+  { "id": "sch_0005", "level": "FCS", "conferenceId": "con_002", "regionId": "region-a" },
+  { "id": "sch_0006", "level": "FCS", "conferenceId": "con_002", "regionId": "region-a" },
+  { "id": "sch_0007", "level": "FCS", "conferenceId": "con_002", "regionId": "region-b" },
+  { "id": "sch_0008", "level": "FCS", "conferenceId": "con_002", "regionId": "region-b" }
+]

@@ -1,0 +1,4 @@
+[
+  { "id": "con_001", "level": "FBS", "hasTitleGame": true },
+  { "id": "con_002", "level": "FCS", "hasTitleGame": false }
+]

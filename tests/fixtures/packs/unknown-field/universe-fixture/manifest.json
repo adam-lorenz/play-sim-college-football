@@ -1,0 +1,8 @@
+{
+  "id": "universe-fixture",
+  "kind": "universe",
+  "version": 1,
+  "builtOn": "2026-11-29",
+  "sources": [],
+  "checksum": "sha256:9e6620a6850fa4831f32b8b891c3ff2aa2c5d3a5c241ed850bf2c13b5cd4af5e"
+}
