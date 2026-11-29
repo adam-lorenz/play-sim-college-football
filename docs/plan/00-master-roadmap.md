@@ -102,4 +102,4 @@ A PRD must be merged **before** any slice of that phase is built. Dates are when
 | 16 | Beta and launch (needs Q4, Q6, Q7) | Jun 11 | P7 |
 
 ## 8. What this plan does not decide yet
-World speed (Q2), world size (Q3), price (Q4), playoff format (Q5), the name check (Q6), app timing (Q7), and the exact name-pack rules (Q8). Each has a Decision page and a ★; the plan builds to the ★ until Adam answers.
+World speed (Q2), world size (Q3), price (Q4), the name check (Q6), app timing (Q7), and the exact name-pack rules (Q8). Each has a Decision page and a ★; the plan builds to the ★ until Adam answers.
