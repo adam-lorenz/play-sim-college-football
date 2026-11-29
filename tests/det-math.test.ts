@@ -183,7 +183,11 @@ describe('deterministic math', () => {
   it('matches exactly on a grid of integer bases and exponents', () => {
     for (let base = -12; base <= 12; base++) {
       for (let exponent = -10; exponent <= 10; exponent++) {
-        expect(powf(base, exponent)).toBe(Math.pow(base, exponent));
+        // The grid's integer terms are at most 12^10 and convert to binary64 exactly.
+        // IEEE division then rounds the reciprocal once, independently of V8's Math.pow.
+        const exact = Number(BigInt(base) ** BigInt(Math.abs(exponent)));
+        const expected = exponent < 0 ? 1 / exact : exact;
+        expect(powf(base, exponent)).toBe(expected);
       }
     }
   });

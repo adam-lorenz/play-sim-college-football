@@ -12,15 +12,25 @@ const angleScale = 0x1_0000000000000000_0000000000000000_0000000000000000_000000
 const twoTo192 = 0x1_0000000000000000_0000000000000000_0000000000000000n;
 const twoTo960 = 9.7453140114e288;
 
+function nearestLn2Multiple(value: number): number {
+  const sign = value < 0 ? -1 : 1;
+  const magnitude = sign * value;
+  let exponent = 0;
+  // Build the exponent from high to low bits using the same half-step threshold.
+  for (let step = 1024; step >= 1; step /= 2) {
+    const candidate = exponent + step;
+    if (magnitude > (candidate - 0.5) * ln2) exponent = candidate;
+  }
+  return sign * exponent;
+}
+
 export function exp(value: number): number {
   if (value > expOverflowLimit) return Infinity;
   if (value < -745.1332191019411) return 0;
   if (Number.isNaN(value)) return NaN;
 
   // Reduce to roughly [-ln(2)/2, ln(2)/2], retaining the low bits of ln(2).
-  let exponent = 0;
-  while (value > (exponent + 0.5) * ln2) exponent++;
-  while (value < (exponent - 0.5) * ln2) exponent--;
+  let exponent = nearestLn2Multiple(value);
   const reduced = (value - exponent * ln2High) - exponent * ln2Low;
 
   let term = 1;
@@ -31,7 +41,6 @@ export function exp(value: number): number {
   }
 
   // Accumulate the binary scale separately to round only once for subnormals.
-  let scale = 1;
   if (exponent === 1024) {
     sum *= 2;
     exponent--;
@@ -39,16 +48,18 @@ export function exp(value: number): number {
     sum /= 2;
     exponent++;
   }
-  while (exponent > 0) {
-    scale *= 2;
-    exponent--;
-  }
-  while (exponent < 0) {
-    scale /= 2;
-    exponent++;
-  }
+  const scale = exponent < 0 ? squarePower(0.5, -exponent) : squarePower(2, exponent);
   return sum * scale;
 }
+
+const lnUpperBound = 1.4142135623730951;
+const lnLowerBound = lnUpperBound / 2;
+const logarithmScaleSteps = [
+  { bits: 512, factor: 1.3407807929942597e154 },
+  { bits: 64, factor: 18446744073709551616 },
+  { bits: 8, factor: 256 },
+  { bits: 1, factor: 2 },
+];
 
 export function ln(value: number): number {
   if (value === 0) return -Infinity;
@@ -56,14 +67,18 @@ export function ln(value: number): number {
   if (value === Infinity) return Infinity;
 
   // Scale to [1/sqrt(2), sqrt(2)], where the atanh series converges rapidly.
+  // Larger powers of two skip most steps for extreme exponents, without
+  // crossing the opposite bound.
   let exponent = 0;
-  while (value > 1.4142135623730951) {
-    value /= 2;
-    exponent++;
-  }
-  while (value < 0.7071067811865476) {
-    value *= 2;
-    exponent--;
+  for (const { bits, factor } of logarithmScaleSteps) {
+    while (value > lnLowerBound * factor) {
+      value /= factor;
+      exponent += bits;
+    }
+    while (value < lnUpperBound / factor) {
+      value *= factor;
+      exponent -= bits;
+    }
   }
 
   const ratio = (value - 1) / (value + 1);
@@ -150,6 +165,8 @@ function integerPower(base: number, exponent: number): number {
     // or underflow. Avoid decomposing the entire binary64 exponent range.
     return (base > 1) === (exponent > 0) ? Infinity : 0;
   }
+  // Keep multiplication for large powers so exact powers of two and overflow
+  // boundaries stay exact. Other large powers can accumulate rounding error.
   if (exponent > 0) return squarePower(base, exponent);
 
   const denominator = squarePower(base, -exponent);
