@@ -5,6 +5,7 @@ import { formatGate, formatSummary } from './output.ts';
 import type { GateResult } from './output.ts';
 import { checkGuards } from './guards/registry.ts';
 import { runSabotage } from './sabotage/runner.ts';
+import { updateGoldenHashes } from './goldens.ts';
 
 type Gate = {
   id: string;
@@ -83,6 +84,20 @@ async function runGate(gate: Gate): Promise<GateResult> {
 
 async function main(): Promise<void> {
   const args = process.argv.slice(2);
+  if (args.includes('--update-golden')) {
+    try {
+      if (args[0] !== '--update-golden' || args.length > 3 || (args.length > 1 && args[1] !== '--reason')) {
+        throw new Error('Usage: pnpm verify --update-golden --reason "<why>"');
+      }
+      const changed = updateGoldenHashes(args[2]);
+      console.log(changed.length ? 'Updated goldens: ' + changed.join(', ') : 'No golden hashes changed');
+    } catch (error) {
+      const problem = error instanceof Error ? error.message : String(error);
+      console.error('FAIL golden update: ' + problem);
+      process.exitCode = 1;
+    }
+    return;
+  }
   if (args.length === 1 && args[0] === '--sabotage') {
     try {
       await runSabotage();
