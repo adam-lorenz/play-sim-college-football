@@ -36,7 +36,7 @@ An agent stops, parks **that slice only**, and the conductor moves on to the nex
 5. **A missing file or function.** Stop and ask; never invent structure. (Example: the Hoops skills or platform shim are not reachable.)
 6. **The same action failing two or three times.**
 
-**How a stop is recorded:** the agent opens a **draft pull request labelled `blocked`**, writes the reason and what it needs into `HANDOFF.md`, and, for decisions, publishes the Decision page. The conductor sends one push notification (a headless run skips it, and the scheduled dashboard task alerts Adam instead). The run ends only when everything left is waiting on Adam.
+**How a stop is recorded:** the agent opens a **draft pull request labelled `blocked`**, writes the reason and what it needs into `HANDOFF.md`, and, for decisions, publishes the Decision page. A headless run cannot publish, so its Decision page goes in the draft PR's body (`/conduct` § 6). The conductor sends one push notification (a headless run skips it, and the scheduled dashboard task alerts Adam instead). The run ends only when everything left is waiting on Adam.
 
 Anything Claude or Codex owns is **done, not offered**: no "want me to…?" endings.
 
