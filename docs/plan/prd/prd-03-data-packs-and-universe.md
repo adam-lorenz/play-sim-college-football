@@ -26,7 +26,7 @@ data/packs/rules-2027/rules.json
 ### 3.2 Schemas (illustrative; the validator is the authority)
 ```ts
 School      { id: "sch_0001", level: "FBS" | "FCS", conferenceId: "con_001", regionId: string }
-Conference  { id: "con_001", level: "FBS" | "FCS", hasTitleGame: boolean }
+Conference  { id: "con_001", level: "FBS" | "FCS", hasTitleGame: boolean }   // hasTitleGame: does the real conference play a title game in 2027-28 (D24), sourced
 NameEntry   { display: string, short: string, nickname: null | string, mascot: null | string, stadium: null | string }
 NamePack    { schools: Record<SchoolId, NameEntry>, conferences: Record<ConferenceId, {display, short}> }
 RulesPack   { seasonWeeks, regularSeasonGames, byesPerTeam, rosterLimit, … ; playoff: { field, autoBids } }

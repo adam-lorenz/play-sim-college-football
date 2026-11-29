@@ -92,7 +92,7 @@ A PRD must be merged **before** any slice of that phase is built. Dates are when
 | 06 | Calibration: sourced targets, bands, the scorecard | Dec 18 | P1 |
 | 07 | Schemes, coordinators and the situational game plan | Jan 15 | P1 |
 | 08 | Season: schedule generation, standings, rankings, tie-breaks | Feb 5 | P2 |
-| 09 | Playoff and bowls (needs Q5) | Feb 19 | P2 |
+| 09 | Playoff and bowls (24-team CFP, D24) | Feb 19 | P2 |
 | 10 | Progression, recruiting | Mar 5 | P3 |
 | 11 | Transfer portal and NIL | Mar 19 | P3 |
 | 12 | Staff, expectations and job security, offseason calendar | Apr 2 | P3 |
