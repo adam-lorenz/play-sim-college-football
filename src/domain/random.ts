@@ -23,6 +23,9 @@ export interface Random {
 
   /** Consumes one word for finite, nonnegative weights with a finite positive sum. */
   weighted<T>(items: readonly { item: T; weight: number }[]): T;
+
+  /** Consumes exactly 12 words, including for zero standard deviation. */
+  normal(mean: number, sd: number): number;
 }
 
 // PRD-02 pins cyrb128 seeding and the sfc32 transition below. Changing either
@@ -117,6 +120,16 @@ function createStream(seed: string, path: string): Random {
         throw new RangeError('pick requires at least one item');
       }
       return items[int(0, items.length - 1)]!;
+    },
+    normal(mean, sd) {
+      if (!Number.isFinite(mean) || !Number.isFinite(sd) || sd < 0) {
+        throw new RangeError('normal requires a finite mean and finite, nonnegative standard deviation');
+      }
+      let sum = 0;
+      for (let i = 0; i < 12; i++) {
+        sum += next();
+      }
+      return mean + sd * (sum - 6);
     },
     weighted<T>(items: readonly { item: T; weight: number }[]): T {
       let total = 0;
