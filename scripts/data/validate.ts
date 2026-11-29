@@ -127,9 +127,10 @@ function isSourcedValue(value: object): value is { value: unknown; source: unkno
 /**
  * Checks on a schema-valid `rules.json` that JSON Schema cannot express: a value
  * and its source are both set or both `null`; a source's retrieval date is a real
- * date; and, in release mode, nothing at all is `null`.
+ * date no later than the manifest's `builtOn` (when the manifest is valid); and,
+ * in release mode, nothing at all is `null`.
  */
-function rulesProblems(rules: unknown, release: boolean, at = ''): string[] {
+function rulesProblems(rules: unknown, release: boolean, builtOn: string | undefined, at = ''): string[] {
   if (rules === null) {
     return release ? [at + ' is null (--release needs every rules value sourced)'] : [];
   }
@@ -137,7 +138,7 @@ function rulesProblems(rules: unknown, release: boolean, at = ''): string[] {
     return [];
   }
   if (!isSourcedValue(rules)) {
-    return Object.entries(rules).flatMap(([key, child]) => rulesProblems(child, release, at + '/' + key));
+    return Object.entries(rules).flatMap(([key, child]) => rulesProblems(child, release, builtOn, at + '/' + key));
   }
   const { value, source } = rules as SourcedValue;
   if (value === null && source === null) {
@@ -149,9 +150,15 @@ function rulesProblems(rules: unknown, release: boolean, at = ''): string[] {
   if (value === null) {
     return [at + '/value is null but /source is set: a source needs its value'];
   }
-  return isCalendarDate(source.retrieved)
-    ? []
-    : [at + '/source/retrieved ' + JSON.stringify(source.retrieved) + ' is not a real date'];
+  if (!isCalendarDate(source.retrieved)) {
+    return [at + '/source/retrieved ' + JSON.stringify(source.retrieved) + ' is not a real date'];
+  }
+  // Both are YYYY-MM-DD, so string order is date order.
+  if (builtOn !== undefined && source.retrieved > builtOn) {
+    return [at + '/source/retrieved ' + JSON.stringify(source.retrieved)
+      + ' is later than the manifest builtOn ' + JSON.stringify(builtOn)];
+  }
+  return [];
 }
 
 function validateManifest(pack: string, manifest: unknown, problems: string[]): manifest is PackManifest {
@@ -231,7 +238,8 @@ export function validatePack(directory: string, pack: string, options: ValidateO
     problems.push(...schemaProblems(file.schema, data.value).map((problem) => label + ': ' + problem));
     problems.push(...duplicateIds(file, data.value).map((problem) => label + ': ' + problem));
     if (kind === 'rules' && problems.length === before) {
-      problems.push(...rulesProblems(data.value, options.release === true).map((problem) => label + ': ' + problem));
+      problems.push(...rulesProblems(data.value, options.release === true,
+        manifestValid ? (manifest.value as PackManifest).builtOn : undefined).map((problem) => label + ': ' + problem));
     }
   }
 

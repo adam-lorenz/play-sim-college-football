@@ -157,11 +157,10 @@ const sourcedValueSchema: JSONSchemaType<SourcedValue> = {
 const playoffRulesSchema: JSONSchemaType<PlayoffRules> = {
   type: 'object',
   additionalProperties: false,
-  required: ['field', 'autoBids', 'atLargeBids', 'firstRoundByes'],
+  required: ['field', 'autoBids', 'firstRoundByes'],
   properties: {
     field: sourcedValueSchema,
     autoBids: sourcedValueSchema,
-    atLargeBids: sourcedValueSchema,
     firstRoundByes: sourcedValueSchema,
   },
 };

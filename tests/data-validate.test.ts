@@ -292,8 +292,8 @@ describe('schemas and types stay in step', () => {
 
   test('every content schema is registered for its kind', () => {
     expect(Object.keys(contentFiles).sort()).toEqual(['names', 'rules', 'universe']);
-    // Shared sub-schemas count once per place they are used: 7 before the rules pack, 53 in it.
-    expect(found.length).toBe(60);
+    // Shared sub-schemas count once per place they are used: 7 before the rules pack, 49 in it.
+    expect(found.length).toBe(56);
   });
 });
 

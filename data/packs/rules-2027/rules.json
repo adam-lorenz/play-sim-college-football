@@ -10,7 +10,6 @@
       "playoff": {
         "field": { "value": null, "source": null },
         "autoBids": { "value": null, "source": null },
-        "atLargeBids": { "value": null, "source": null },
         "firstRoundByes": { "value": null, "source": null }
       }
     },
@@ -24,7 +23,6 @@
       "playoff": {
         "field": { "value": null, "source": null },
         "autoBids": { "value": null, "source": null },
-        "atLargeBids": { "value": null, "source": null },
         "firstRoundByes": { "value": null, "source": null }
       }
     }

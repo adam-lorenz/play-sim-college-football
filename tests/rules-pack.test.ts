@@ -61,7 +61,7 @@ describe('the committed rules-2027 pack (S3.7 done-when)', () => {
 
   test('has a slot for every rules field the PRD sketch and register D24 name, at both levels', () => {
     const level = ['seasonWeeks', 'regularSeasonGames', 'byesPerTeam', 'rosterLimit', 'scholarshipLimit', 'bowlGames',
-      'playoff/field', 'playoff/autoBids', 'playoff/atLargeBids', 'playoff/firstRoundByes'];
+      'playoff/field', 'playoff/autoBids', 'playoff/firstRoundByes'];
     expect(slotPaths(rules).sort()).toEqual([
       ...level.map((field) => '/levels/FBS/' + field),
       ...level.map((field) => '/levels/FCS/' + field),
@@ -188,6 +188,32 @@ describe('rules checks on a scratch packs directory', () => {
     ];
     expect(problems()).toEqual([expected[0], expected[2]]);
     expect(problems(true)).toEqual(expected);
+  });
+
+  test('a source cannot be retrieved after the pack was built (manifest builtOn)', () => {
+    const builtOn = (readJson(join(root, 'rules-2027', 'manifest.json')) as { builtOn: string }).builtOn;
+    editRules((rules) => {
+      overtime(rules).startYardLine = { value: 1, source: { ...testSource, retrieved: builtOn } };
+      overtime(rules).twoPointShootoutFromPeriod = { value: 1, source: { ...testSource, retrieved: '2099-01-01' } };
+    });
+    expect(problems()).toEqual([
+      'rules-2027/rules.json: /overtime/twoPointShootoutFromPeriod/source/retrieved "2099-01-01" is later than the manifest builtOn '
+        + JSON.stringify(builtOn),
+    ]);
+
+    const manifestPath = join(root, 'rules-2027', 'manifest.json');
+    const manifest = readJson(manifestPath) as Record<string, unknown>;
+    manifest.builtOn = '2099-01-01';
+    writeFileSync(manifestPath, JSON.stringify(manifest, null, 2) + '\n');
+    expect(problems()).toEqual([]);
+
+    manifest.builtOn = '2026-11-28';
+    writeFileSync(manifestPath, JSON.stringify(manifest, null, 2) + '\n');
+    expect(problems()).toEqual([
+      'rules-2027/rules.json: /overtime/startYardLine/source/retrieved ' + JSON.stringify(builtOn)
+        + ' is later than the manifest builtOn "2026-11-28"',
+      'rules-2027/rules.json: /overtime/twoPointShootoutFromPeriod/source/retrieved "2099-01-01" is later than the manifest builtOn "2026-11-28"',
+    ]);
   });
 
   test('a source must have a real retrieval date and a web address', () => {

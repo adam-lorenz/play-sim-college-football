@@ -105,8 +105,6 @@ export interface PlayoffRules {
   field: SourcedValue;
   /** Automatic bids. */
   autoBids: SourcedValue;
-  /** At-large bids. */
-  atLargeBids: SourcedValue;
   /** Seeds that skip the first round. */
   firstRoundByes: SourcedValue;
 }
