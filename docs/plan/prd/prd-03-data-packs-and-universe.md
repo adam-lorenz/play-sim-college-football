@@ -1,6 +1,6 @@
 # PRD-03: Data packs and the school universe
 
-**Status:** draft 1, 2026-11-28. **Phase:** P0 (Dec 7–18). **Decisions:** D6, D18, D19, D20, D21; research R1, R3. **Needs:** PRD-01 through S1.2. **Open:** Q8 (exact name-pack rules). **Milestone:** M0.
+**Status:** draft 1, 2026-11-28. **Phase:** P0 (Dec 7–18). **Decisions:** D6, D18, D19, D20, D21, D23; research R1, R3. **Needs:** PRD-01 through S1.2. **Open:** Q8 (exact name-pack rules). **Milestone:** M0.
 
 **In one sentence:** define the data-pack format and build the school universe (about 260 FBS and FCS schools with conferences) with two swappable name packs, real and plain, so a single setting changes what every school is called and nothing else.
 
@@ -9,7 +9,7 @@ Real school names are a legal question counsel may change at any time (D19). If 
 
 ## 2. Scope and out of scope
 **In:** pack manifest and schemas; the validator; school, conference and name-pack data; `resolveName`; the plain-name pack; the **name-invariance test**; the rules pack skeleton.
-**Out:** player names (PRD-04); logos, mascots, colors and uniforms (fields exist, switched off, D20); prestige tuning (PRD-06+).
+**Out:** player names (PRD-04); logos, mascots, colors and uniforms (fields exist, switched off, D20); starting strength (a separate decision, D23).
 
 ## 3. Design
 
