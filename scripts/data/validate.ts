@@ -1,0 +1,215 @@
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
+import { join } from 'node:path';
+import { Ajv2020 } from 'ajv/dist/2020.js';
+import type { ErrorObject, ValidateFunction } from 'ajv/dist/2020.js';
+import type { PackKind, PackManifest } from '../../src/domain/packs/types.ts';
+import { findDuplicateKeys, packChecksum } from './json.ts';
+import { contentFiles, manifestSchema } from './schemas.ts';
+import type { ContentFile } from './schemas.ts';
+
+export const manifestFile = 'manifest.json';
+
+export interface PackResult {
+  /** The pack's directory name. */
+  pack: string;
+  kind?: PackKind;
+  /** Each problem is `<pack>/<file>: <what is wrong>`. Empty means the pack is valid. */
+  problems: string[];
+}
+
+export interface ValidationResult {
+  packs: PackResult[];
+  /** Problems with the packs directory itself. */
+  problems: string[];
+  ok: boolean;
+}
+
+const ajv = new Ajv2020({ allErrors: true, strict: true });
+const validators = new Map<object, ValidateFunction>();
+
+function validator(schema: object): ValidateFunction {
+  let validate = validators.get(schema);
+  if (!validate) {
+    validate = ajv.compile(schema);
+    validators.set(schema, validate);
+  }
+  return validate;
+}
+
+function describe(error: ErrorObject): string {
+  const at = error.instancePath === '' ? '' : error.instancePath + ' ';
+  if (error.keyword === 'additionalProperties') {
+    return at + 'unknown field ' + JSON.stringify(error.params.additionalProperty);
+  }
+  if (error.keyword === 'required') {
+    return at + 'missing field ' + JSON.stringify(error.params.missingProperty);
+  }
+  if (error.keyword === 'propertyNames') {
+    return at + 'key ' + JSON.stringify(error.params.propertyName) + ' is not a valid id';
+  }
+  if (error.keyword === 'enum') {
+    return at + 'must be one of ' + (error.params.allowedValues as unknown[]).map((value) => JSON.stringify(value)).join(', ');
+  }
+  return at + (error.message ?? error.keyword);
+}
+
+function schemaProblems(schema: object, data: unknown): string[] {
+  const validate = validator(schema);
+  if (validate(data)) {
+    return [];
+  }
+  return (validate.errors ?? [])
+    // A bad key also reports its `pattern` failure; the propertyNames line says it.
+    .filter((error) => !(error.keyword === 'pattern' && error.propertyName !== undefined))
+    .map(describe);
+}
+
+function isCalendarDate(value: string): boolean {
+  const [year, month, day] = value.split('-').map(Number) as [number, number, number];
+  const date = new Date(Date.UTC(year, month - 1, day));
+  return date.getUTCFullYear() === year && date.getUTCMonth() === month - 1 && date.getUTCDate() === day;
+}
+
+function readJson(path: string, label: string, problems: string[]): { ok: true; value: unknown } | { ok: false } {
+  const text = readFileSync(path, 'utf8');
+  let value: unknown;
+  try {
+    value = JSON.parse(text);
+  } catch (error) {
+    problems.push(label + ': not valid JSON (' + (error instanceof Error ? error.message : String(error)) + ')');
+    return { ok: false };
+  }
+  const duplicates = findDuplicateKeys(text);
+  problems.push(...duplicates.map((duplicate) => label + ': ' + duplicate));
+  return duplicates.length === 0 ? { ok: true, value } : { ok: false };
+}
+
+function duplicateIds(file: ContentFile, data: unknown): string[] {
+  if (!file.uniqueIds || !Array.isArray(data)) {
+    return [];
+  }
+  const seen = new Map<string, number>();
+  const problems: string[] = [];
+  data.forEach((record: unknown, index) => {
+    const id = record !== null && typeof record === 'object' ? (record as { id?: unknown }).id : undefined;
+    if (typeof id !== 'string') {
+      return;
+    }
+    const first = seen.get(id);
+    if (first === undefined) {
+      seen.set(id, index);
+    } else {
+      problems.push('/' + index + ' duplicate id ' + JSON.stringify(id) + ' (first at /' + first + ')');
+    }
+  });
+  return problems;
+}
+
+function validateManifest(pack: string, manifest: unknown, problems: string[]): manifest is PackManifest {
+  const label = pack + '/' + manifestFile;
+  const schemaErrors = schemaProblems(manifestSchema, manifest);
+  problems.push(...schemaErrors.map((problem) => label + ': ' + problem));
+  if (schemaErrors.length > 0) {
+    return false;
+  }
+  const valid = manifest as PackManifest;
+  const before = problems.length;
+  if (valid.id !== pack) {
+    problems.push(label + ': id ' + JSON.stringify(valid.id) + ' must equal the pack directory name ' + JSON.stringify(pack));
+  }
+  if (!isCalendarDate(valid.builtOn)) {
+    problems.push(label + ': /builtOn ' + JSON.stringify(valid.builtOn) + ' is not a real date');
+  }
+  valid.sources.forEach((source, index) => {
+    if (!isCalendarDate(source.retrieved)) {
+      problems.push(label + ': /sources/' + index + '/retrieved ' + JSON.stringify(source.retrieved) + ' is not a real date');
+    }
+  });
+  return problems.length === before;
+}
+
+/** Validate one pack directory against its manifest and its kind's schemas. */
+export function validatePack(directory: string, pack: string): PackResult {
+  const problems: string[] = [];
+  const root = join(directory, pack);
+  const entries = readdirSync(root, { withFileTypes: true });
+  if (!entries.some((entry) => entry.isFile() && entry.name === manifestFile)) {
+    return { pack, problems: [pack + ': missing ' + manifestFile] };
+  }
+
+  const manifest = readJson(join(root, manifestFile), pack + '/' + manifestFile, problems);
+  if (!manifest.ok) {
+    return { pack, problems };
+  }
+  const manifestValid = validateManifest(pack, manifest.value, problems);
+  if (!manifestValid && !(manifest.value as PackManifest | undefined)?.kind) {
+    return { pack, problems };
+  }
+  const { kind, checksum } = manifest.value as PackManifest;
+  // Own keys only: a hand-written kind such as "toString" must not reach the prototype.
+  const files = typeof kind === 'string' && Object.hasOwn(contentFiles, kind) ? contentFiles[kind] : undefined;
+  if (!files) {
+    if (manifestValid) {
+      problems.push(pack + '/' + manifestFile + ': kind ' + JSON.stringify(kind) + ' has no content schema yet');
+    }
+    return { pack, kind, problems };
+  }
+
+  const expected = new Set([manifestFile, ...files.map((file) => file.name)]);
+  for (const entry of [...entries].sort((left, right) => left.name < right.name ? -1 : 1)) {
+    if (!expected.has(entry.name) || !entry.isFile()) {
+      problems.push(pack + '/' + entry.name + ': unexpected ' + (entry.isFile() ? 'file' : 'entry') + ' for kind ' + kind);
+    }
+  }
+
+  const content: Record<string, unknown> = {};
+  let contentRead = true;
+  for (const file of files) {
+    const label = pack + '/' + file.name;
+    const path = join(root, file.name);
+    if (!existsSync(path) || !statSync(path).isFile()) {
+      problems.push(label + ': missing (required for kind ' + kind + ')');
+      contentRead = false;
+      continue;
+    }
+    const data = readJson(path, label, problems);
+    if (!data.ok) {
+      contentRead = false;
+      continue;
+    }
+    content[file.name] = data.value;
+    problems.push(...schemaProblems(file.schema, data.value).map((problem) => label + ': ' + problem));
+    problems.push(...duplicateIds(file, data.value).map((problem) => label + ': ' + problem));
+  }
+
+  if (manifestValid && contentRead) {
+    const actual = packChecksum(content);
+    if (actual !== checksum) {
+      problems.push(pack + '/' + manifestFile + ': checksum ' + checksum + ' does not match the content, which hashes to ' + actual);
+    }
+  }
+  return { pack, kind, problems };
+}
+
+/** Validate every pack in a packs directory (`data/packs` by default in the CLI). */
+export function validatePacks(directory: string): ValidationResult {
+  if (!existsSync(directory) || !statSync(directory).isDirectory()) {
+    return { packs: [], problems: [directory + ': packs directory not found'], ok: false };
+  }
+  const problems: string[] = [];
+  const packs: PackResult[] = [];
+  const entries = readdirSync(directory, { withFileTypes: true })
+    .sort((left, right) => left.name < right.name ? -1 : 1);
+  for (const entry of entries) {
+    if (entry.isDirectory()) {
+      packs.push(validatePack(directory, entry.name));
+    } else {
+      problems.push(entry.name + ': unexpected file in the packs directory (each data pack is a directory)');
+    }
+  }
+  if (packs.length === 0 && problems.length === 0) {
+    problems.push(directory + ': no data packs found');
+  }
+  const ok = problems.length === 0 && packs.every((pack) => pack.problems.length === 0);
+  return { packs, problems, ok };
+}
