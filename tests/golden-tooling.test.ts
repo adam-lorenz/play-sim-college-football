@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { expect, test } from 'vitest';
-import { readGoldenSnapshot, updateGoldenHashes } from '../verify/goldens.ts';
+import { checkCoreGoldenHashes, checkGoldenHashes, computeGoldenHashes, goldens, readGoldenSnapshot, updateGoldenHashes } from '../verify/goldens.ts';
 import type { Golden } from '../verify/goldens.ts';
 import { assertGoldenLog, formatGoldenLogEntry } from '../verify/golden-log.ts';
 
@@ -14,6 +14,45 @@ const fixture: Golden = {
   seed: 'example',
   lines: () => 'abc',
 };
+
+test('V4 reports the golden name, expected hash, and actual hash on mismatch', () => {
+  const incorrect = 'a'.repeat(64);
+  const actual = 'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad';
+  expect(() => checkGoldenHashes(false, { test: { seed: 'example', sha256: incorrect } }, [fixture]))
+    .toThrow('golden "test" expected ' + incorrect + ' (seed "example"), got ' + actual);
+});
+
+test('full V4 requires every registered and stored name', () => {
+  expect(() => checkGoldenHashes(false, {}, [fixture])).toThrow('golden "test" expected (missing)');
+  const current = computeGoldenHashes([fixture]);
+  const stale = { ...current, obsolete: { seed: 'old', sha256: 'b'.repeat(64) } };
+  expect(() => checkGoldenHashes(false, stale, [fixture]))
+    .toThrow(/golden "obsolete" expected .* got \(missing\)/);
+});
+
+test('full V4 pins all four core golden names independently of the snapshot', () => {
+  for (const golden of goldens) {
+    const incomplete = goldens.filter(({ name }) => name !== golden.name);
+    expect(() => checkCoreGoldenHashes(false, incomplete)).toThrow('Required golden not registered: ' + golden.name);
+  }
+});
+
+test('V4 recomputes the same fixture three times and rejects drift', () => {
+  let runs = 0;
+  const changing = { ...fixture, lines: () => String(++runs) };
+  expect(() => checkGoldenHashes(false, {}, [changing])).toThrow('golden "test" changed in run 2');
+  runs = 0;
+  const stable = { ...fixture, lines: () => { runs++; return 'abc'; } };
+  checkGoldenHashes(false, computeGoldenHashes([fixture]), [stable]);
+  expect(runs).toBe(3);
+});
+
+test('quick V4 checks toolchain without computing other cases', () => {
+  const toolchain = { ...fixture, name: 'toolchain' };
+  const snapshot = computeGoldenHashes([toolchain, fixture]);
+  const extended = { ...fixture, lines: () => { throw new Error('full golden was computed'); } };
+  expect(checkGoldenHashes(true, snapshot, [toolchain, extended])).toEqual({ toolchain: snapshot.toolchain });
+});
 
 function withGoldenFiles(check: (files: { snapshot: URL; log: URL }) => void): void {
   const directory = mkdtempSync(join(tmpdir(), 'gridiron-golden-test-'));

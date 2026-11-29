@@ -1,5 +1,7 @@
 import { createHash } from 'node:crypto';
 import { appendFileSync, readFileSync, writeFileSync } from 'node:fs';
+import { createRandom } from '../src/domain/random.ts';
+import { cos, exp, ln, powf, sin } from '../src/domain/det-math.ts';
 import { formatGoldenLogEntry, goldenReasonLength } from './golden-log.ts';
 
 export type Golden = {
@@ -9,9 +11,55 @@ export type Golden = {
 };
 
 type GoldenHash = { seed: string; sha256: string };
-type GoldenSnapshot = Record<string, GoldenHash>;
+export type GoldenSnapshot = Record<string, GoldenHash>;
 
-export const goldens: readonly Golden[] = [];
+function randomSequence(seed: string): string {
+  const random = createRandom(seed);
+  return Array.from({ length: 10_000 }, () => String(random.next())).join('\n');
+}
+
+function forkTree(seed: string): string {
+  const root = createRandom(seed);
+  const lines: string[] = [];
+  for (const first of ['a', 'b']) {
+    for (const second of ['a', 'b']) {
+      for (const third of ['a', 'b']) {
+        const leaf = root.fork(first).fork(second).fork(third);
+        lines.push(leaf.path);
+        for (let draw = 0; draw < 1_000; draw++) {
+          lines.push(String(leaf.next()));
+        }
+      }
+    }
+  }
+  return lines.join('\n');
+}
+
+function detMathTable(): string {
+  const rows = Array.from({ length: 65 }, (_, index) => {
+    const input = (index - 32) / 8;
+    const positive = (index + 1) / 8;
+    return [input, positive, exp(input), ln(positive), sin(input), cos(input), powf(positive, input)].join(',');
+  });
+  const powerCases = [
+    [2, 30], [-2, 3], [10, -4], [-2, 1025],
+    [2, -1074], [-0, -3], [0.5, 0.5],
+  ] as const;
+  for (const [base, exponent] of powerCases) {
+    const result = powf(base, exponent);
+    rows.push(['powf', Object.is(base, -0) ? '-0' : base, exponent, Object.is(result, -0) ? '-0' : result].join(','));
+  }
+  return rows.join('\n');
+}
+
+const requiredGoldenNames = ['det-math-table', 'fork-tree', 'random-sequence', 'toolchain'];
+
+export const goldens: readonly Golden[] = [
+  { name: 'random-sequence', seed: 'golden', lines: randomSequence },
+  { name: 'fork-tree', seed: 'golden', lines: forkTree },
+  { name: 'det-math-table', seed: 'fixed-table', lines: detMathTable },
+  { name: 'toolchain', seed: 'abc', lines: (seed) => seed },
+];
 
 const defaultFiles = {
   snapshot: new URL('./golden.json', import.meta.url),
@@ -36,6 +84,54 @@ export function computeGoldenHashes(registry: readonly Golden[] = goldens): Gold
 
 export function readGoldenSnapshot(file = defaultFiles.snapshot): GoldenSnapshot {
   return parseSnapshot(readFileSync(file, 'utf8'));
+}
+
+function describeGolden(entry: GoldenHash | undefined): string {
+  return entry ? entry.sha256 + ' (seed ' + JSON.stringify(entry.seed) + ')' : '(missing)';
+}
+
+export function checkGoldenHashes(
+  quick: boolean,
+  expected = readGoldenSnapshot(),
+  registry: readonly Golden[] = goldens,
+): GoldenSnapshot {
+  const selected = quick ? registry.filter(({ name }) => name === 'toolchain') : registry;
+  if (selected.length === 0) {
+    throw new Error('No determinism goldens registered');
+  }
+
+  const first = computeGoldenHashes(selected);
+  const names = Object.keys(first);
+  for (let run = 2; run <= 3; run++) {
+    const repeated = computeGoldenHashes(selected);
+    for (const name of names) {
+      if (first[name]?.sha256 !== repeated[name]?.sha256) {
+        throw new Error('golden ' + JSON.stringify(name) + ' changed in run ' + run
+          + ': expected ' + describeGolden(first[name]) + ', got ' + describeGolden(repeated[name]));
+      }
+    }
+  }
+
+  const comparedNames = quick ? names : [...new Set([...names, ...Object.keys(expected)])].sort();
+  for (const name of comparedNames) {
+    const stored = Object.hasOwn(expected, name) ? expected[name] : undefined;
+    const actual = Object.hasOwn(first, name) ? first[name] : undefined;
+    if (stored?.sha256 !== actual?.sha256 || stored?.seed !== actual?.seed) {
+      throw new Error('golden ' + JSON.stringify(name) + ' expected ' + describeGolden(stored)
+        + ', got ' + describeGolden(actual));
+    }
+  }
+  return first;
+}
+
+export function checkCoreGoldenHashes(quick: boolean, registry: readonly Golden[] = goldens): GoldenSnapshot {
+  const registeredNames = new Set(registry.map(({ name }) => name));
+  const required = quick ? ['toolchain'] : requiredGoldenNames;
+  const missing = required.filter((name) => !registeredNames.has(name));
+  if (missing.length !== 0) {
+    throw new Error('Required golden not registered: ' + missing.join(', '));
+  }
+  return checkGoldenHashes(quick, readGoldenSnapshot(), registry);
 }
 
 function parseSnapshot(source: string): GoldenSnapshot {
