@@ -13,11 +13,17 @@ export class PackLoadError extends Error {
   }
 }
 
-/** Freeze `value` and everything reachable from it. Pack data is parsed JSON: no cycles. */
-export function deepFreeze<T>(value: T): Frozen<T> {
-  if (value !== null && typeof value === 'object' && !Object.isFrozen(value)) {
+/**
+ * Freeze `value` and everything reachable from it. An object that is already
+ * frozen still has its children visited (a frozen parent can hold a mutable
+ * child); `seen` makes each object visited once, so shared or cyclic references
+ * end.
+ */
+export function deepFreeze<T>(value: T, seen: WeakSet<object> = new WeakSet()): Frozen<T> {
+  if (value !== null && typeof value === 'object' && !seen.has(value)) {
+    seen.add(value);
     for (const key of Reflect.ownKeys(value)) {
-      deepFreeze((value as Record<PropertyKey, unknown>)[key]);
+      deepFreeze((value as Record<PropertyKey, unknown>)[key], seen);
     }
     Object.freeze(value);
   }

@@ -95,6 +95,7 @@ describe('loadPacks refuses anything the validator fails', () => {
     ['bad-id', 'universe-fixture/schools.json: /2/id must match pattern "^sch_[0-9]{4}$"'],
     ['duplicate-id', 'universe-fixture/schools.json: /3 duplicate id "sch_0003" (first at /2)'],
     ['missing-manifest', 'universe-fixture: missing manifest.json'],
+    ['wrong-kind', 'universe-fixture/manifest.json: /kind must be one of "universe", "names", "rules", "engine", "calibration", "people-names"'],
     ['unknown-field', 'universe-fixture/schools.json: /1 unknown field "tier"'],
   ])('the %s fixture throws a PackLoadError with its problem', (fixture, problem) => {
     const directory = join(fixtures, fixture);
@@ -197,5 +198,22 @@ describe('deepFreeze', () => {
     expect(objectsIn(value)).toHaveLength(5);
     expect(deepFreeze(3)).toBe(3);
     expect(deepFreeze(null)).toBeNull();
+  });
+
+  test('freezes the children of an object that is already frozen', () => {
+    const child = { b: [1] };
+    const value = Object.freeze({ a: child });
+    deepFreeze(value);
+    expect(Object.isFrozen(child)).toBe(true);
+    expect(Object.isFrozen(child.b)).toBe(true);
+    expect(() => { (child as { b: unknown }).b = []; }).toThrow(TypeError);
+  });
+
+  test('ends on shared and cyclic references', () => {
+    const shared = { x: 1 };
+    const cyclic: Record<string, unknown> = { left: shared, right: shared };
+    cyclic.self = cyclic;
+    expect(deepFreeze(cyclic)).toBe(cyclic);
+    expect(Object.isFrozen(cyclic) && Object.isFrozen(shared)).toBe(true);
   });
 });
