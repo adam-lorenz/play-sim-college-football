@@ -88,6 +88,59 @@ export interface NamePack {
 }
 
 /**
+ * One rules value and where it came from (register R1: sourced and dated, never
+ * typed from memory). Both fields are `null` until the value is sourced (PRD-03
+ * S3.9); a value and its source are either both set or both `null`, and
+ * `pnpm data:validate --release` fails on any `null`, so nothing ships on a guess.
+ */
+export interface SourcedValue {
+  /** A whole number (a count, a week, a yard line). */
+  value: number | null;
+  source: PackSource | null;
+}
+
+/** A level's postseason playoff (register D24). */
+export interface PlayoffRules {
+  /** Teams in the playoff. */
+  field: SourcedValue;
+  /** Automatic bids. */
+  autoBids: SourcedValue;
+  /** Seeds that skip the first round. */
+  firstRoundByes: SourcedValue;
+}
+
+/** Season, roster and postseason rules for one level (FBS or FCS). */
+export interface LevelRules {
+  seasonWeeks: SourcedValue;
+  regularSeasonGames: SourcedValue;
+  byesPerTeam: SourcedValue;
+  rosterLimit: SourcedValue;
+  scholarshipLimit: SourcedValue;
+  bowlGames: SourcedValue;
+  playoff: PlayoffRules;
+}
+
+/** Overtime format, shared by both levels. */
+export interface OvertimeRules {
+  /** Yard line each overtime possession starts from. */
+  startYardLine: SourcedValue;
+  /** First overtime period in which a touchdown must be followed by a two-point try. */
+  twoPointTryRequiredFromPeriod: SourcedValue;
+  /** First overtime period that is only alternating two-point plays. */
+  twoPointShootoutFromPeriod: SourcedValue;
+}
+
+/**
+ * `rules` pack content: `rules.json`, the real 2027-28 season's rules (register
+ * D24, R1). Conference title games are not here: each conference records its own
+ * in the universe pack (`Conference.hasTitleGame`).
+ */
+export interface RulesPack {
+  levels: Record<Level, LevelRules>;
+  overtime: OvertimeRules;
+}
+
+/**
  * A deeply read-only view of `T`. `loadPacks` freezes every object and array it
  * returns, so this is the honest type for loaded pack data: writing to it is a
  * type error, and at run time it throws a `TypeError`.
@@ -110,4 +163,6 @@ export interface Packs {
   universes: Record<string, UniversePack>;
   /** `names` packs. */
   names: Record<string, NamePack>;
+  /** `rules` packs. */
+  rules: Record<string, RulesPack>;
 }

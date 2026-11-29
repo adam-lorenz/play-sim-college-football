@@ -3,12 +3,17 @@ import { conferenceIdPattern, levels, packKinds, schoolIdPattern } from '../../s
 import type {
   Conference,
   ConferenceName,
+  LevelRules,
   NameEntry,
   NamePack,
+  OvertimeRules,
   PackKind,
   PackManifest,
   PackSource,
+  PlayoffRules,
+  RulesPack,
   School,
+  SourcedValue,
 } from '../../src/domain/packs/types.ts';
 
 /**
@@ -136,6 +141,76 @@ export const namesSchema: JSONSchemaType<NamePack> = {
   },
 };
 
+const wholeNumberOrNull: JSONSchemaType<number | null> = { type: 'integer', minimum: 0, nullable: true };
+const sourceOrNull: JSONSchemaType<PackSource | null> = { ...sourceSchema, nullable: true };
+
+const sourcedValueSchema: JSONSchemaType<SourcedValue> = {
+  type: 'object',
+  additionalProperties: false,
+  required: ['value', 'source'],
+  properties: {
+    value: wholeNumberOrNull,
+    source: sourceOrNull,
+  },
+};
+
+const playoffRulesSchema: JSONSchemaType<PlayoffRules> = {
+  type: 'object',
+  additionalProperties: false,
+  required: ['field', 'autoBids', 'firstRoundByes'],
+  properties: {
+    field: sourcedValueSchema,
+    autoBids: sourcedValueSchema,
+    firstRoundByes: sourcedValueSchema,
+  },
+};
+
+const levelRulesSchema: JSONSchemaType<LevelRules> = {
+  type: 'object',
+  additionalProperties: false,
+  required: ['seasonWeeks', 'regularSeasonGames', 'byesPerTeam', 'rosterLimit', 'scholarshipLimit', 'bowlGames', 'playoff'],
+  properties: {
+    seasonWeeks: sourcedValueSchema,
+    regularSeasonGames: sourcedValueSchema,
+    byesPerTeam: sourcedValueSchema,
+    rosterLimit: sourcedValueSchema,
+    scholarshipLimit: sourcedValueSchema,
+    bowlGames: sourcedValueSchema,
+    playoff: playoffRulesSchema,
+  },
+};
+
+const overtimeRulesSchema: JSONSchemaType<OvertimeRules> = {
+  type: 'object',
+  additionalProperties: false,
+  required: ['startYardLine', 'twoPointTryRequiredFromPeriod', 'twoPointShootoutFromPeriod'],
+  properties: {
+    startYardLine: sourcedValueSchema,
+    twoPointTryRequiredFromPeriod: sourcedValueSchema,
+    twoPointShootoutFromPeriod: sourcedValueSchema,
+  },
+};
+
+export const rulesSchema: JSONSchemaType<RulesPack> = {
+  $schema: dialect,
+  $id: base + 'rules/rules.json',
+  type: 'object',
+  additionalProperties: false,
+  required: ['levels', 'overtime'],
+  properties: {
+    levels: {
+      type: 'object',
+      additionalProperties: false,
+      required: ['FBS', 'FCS'],
+      properties: {
+        FBS: levelRulesSchema,
+        FCS: levelRulesSchema,
+      },
+    },
+    overtime: overtimeRulesSchema,
+  },
+};
+
 /** Which content files each kind holds, the schema for each, and which carry `id` lists. */
 export interface ContentFile {
   name: string;
@@ -146,8 +221,8 @@ export interface ContentFile {
 
 /**
  * Content files per kind. A kind with no entry has no content schema yet; its
- * own slice adds one (rules: S3.7; engine: PRD-04/05; calibration; people-names:
- * PRD-04). Until then the validator rejects packs of that kind.
+ * own slice adds one (engine: PRD-04/05; calibration; people-names: PRD-04).
+ * Until then the validator rejects packs of that kind.
  */
 export const contentFiles: Partial<Record<PackKind, readonly ContentFile[]>> = {
   universe: [
@@ -156,5 +231,8 @@ export const contentFiles: Partial<Record<PackKind, readonly ContentFile[]>> = {
   ],
   names: [
     { name: 'names.json', schema: namesSchema, uniqueIds: false },
+  ],
+  rules: [
+    { name: 'rules.json', schema: rulesSchema, uniqueIds: false },
   ],
 };

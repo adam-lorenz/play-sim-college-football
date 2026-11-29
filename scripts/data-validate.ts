@@ -3,16 +3,20 @@ import { fileURLToPath } from 'node:url';
 import { validatePacks } from './data/validate.ts';
 
 /**
- * `pnpm data:validate [packs-dir]`: validate every data pack in `packs-dir`
- * (default `data/packs`) against its schema. Exit 0 only if every pack passes.
+ * `pnpm data:validate [--release] [packs-dir]`: validate every data pack in
+ * `packs-dir` (default `data/packs`) against its schema. Exit 0 only if every
+ * pack passes. `--release` also fails any `null` in a rules pack, so nothing
+ * ships before every rules value is sourced and dated (PRD-03 §3.2).
  */
 const args = process.argv.slice(2);
-if (args.length > 1 || args.some((arg) => arg.startsWith('-'))) {
-  console.error('Usage: pnpm data:validate [packs-dir]');
+const release = args.includes('--release');
+const paths = args.filter((arg) => arg !== '--release');
+if (paths.length > 1 || paths.some((arg) => arg.startsWith('-')) || args.filter((arg) => arg === '--release').length > 1) {
+  console.error('Usage: pnpm data:validate [--release] [packs-dir]');
   process.exitCode = 1;
 } else {
-  const directory = args[0] ?? (relative(process.cwd(), fileURLToPath(new URL('../data/packs', import.meta.url))) || '.');
-  const result = validatePacks(directory);
+  const directory = paths[0] ?? (relative(process.cwd(), fileURLToPath(new URL('../data/packs', import.meta.url))) || '.');
+  const result = validatePacks(directory, { release });
   for (const problem of result.problems) {
     console.log('FAIL ' + problem);
   }
@@ -26,8 +30,9 @@ if (args.length > 1 || args.some((arg) => arg.startsWith('-'))) {
   }
   const count = result.packs.length + (result.packs.length === 1 ? ' pack' : ' packs');
   const failures = result.problems.length + result.packs.reduce((total, pack) => total + pack.problems.length, 0);
+  const mode = release ? 'DATA VALIDATE --release ' : 'DATA VALIDATE ';
   console.log(result.ok
-    ? 'DATA VALIDATE PASS (' + count + ')'
-    : 'DATA VALIDATE FAIL (' + failures + (failures === 1 ? ' problem, ' : ' problems, ') + count + ')');
+    ? mode + 'PASS (' + count + ')'
+    : mode + 'FAIL (' + failures + (failures === 1 ? ' problem, ' : ' problems, ') + count + ')');
   process.exitCode = result.ok ? 0 : 1;
 }
