@@ -5,7 +5,7 @@ import { repositoryRoot } from '../guards/source-scan.ts';
 import { proveGuard } from '../guards/prove-guard.ts';
 import type { SabotageFixture } from '../guards/prove-guard.ts';
 
-const propertyScripts = ['fork-independence.property.ts', 'golden-mutations.property.ts'];
+const propertyScripts = ['data-packs.property.ts', 'fork-independence.property.ts', 'golden-mutations.property.ts'];
 
 function requireCleanWorktree(when: string): void {
   const status = execFileSync('git', ['status', '--porcelain', '--untracked-files=all'], {

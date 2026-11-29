@@ -1,0 +1,37 @@
+{
+  "levels": {
+    "FBS": {
+      "seasonWeeks": { "value": null, "source": null },
+      "regularSeasonGames": { "value": null, "source": null },
+      "byesPerTeam": { "value": null, "source": null },
+      "rosterLimit": { "value": null, "source": null },
+      "scholarshipLimit": { "value": null, "source": null },
+      "bowlGames": { "value": null, "source": null },
+      "playoff": {
+        "field": { "value": null, "source": null },
+        "autoBids": { "value": null, "source": null },
+        "atLargeBids": { "value": null, "source": null },
+        "firstRoundByes": { "value": null, "source": null }
+      }
+    },
+    "FCS": {
+      "seasonWeeks": { "value": null, "source": null },
+      "regularSeasonGames": { "value": null, "source": null },
+      "byesPerTeam": { "value": null, "source": null },
+      "rosterLimit": { "value": null, "source": null },
+      "scholarshipLimit": { "value": null, "source": null },
+      "bowlGames": { "value": null, "source": null },
+      "playoff": {
+        "field": { "value": null, "source": null },
+        "autoBids": { "value": null, "source": null },
+        "atLargeBids": { "value": null, "source": null },
+        "firstRoundByes": { "value": null, "source": null }
+      }
+    }
+  },
+  "overtime": {
+    "startYardLine": { "value": null, "source": null },
+    "twoPointTryRequiredFromPeriod": { "value": null, "source": null },
+    "twoPointShootoutFromPeriod": { "value": null, "source": null }
+  }
+}

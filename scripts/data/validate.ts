@@ -2,7 +2,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { Ajv2020 } from 'ajv/dist/2020.js';
 import type { ErrorObject, ValidateFunction } from 'ajv/dist/2020.js';
-import type { PackKind, PackManifest } from '../../src/domain/packs/types.ts';
+import type { PackKind, PackManifest, SourcedValue } from '../../src/domain/packs/types.ts';
 import { findDuplicateKeys, packChecksum } from './json.ts';
 import { contentFiles, manifestSchema } from './schemas.ts';
 import type { ContentFile } from './schemas.ts';
@@ -20,6 +20,14 @@ export interface PackResult {
    * `problems` is empty, so a caller such as `loadPacks` reads each file once.
    */
   data?: { manifest: PackManifest; content: Record<string, unknown> };
+}
+
+export interface ValidateOptions {
+  /**
+   * Release mode (`pnpm data:validate --release`): also fail any `null` in a rules
+   * pack, so no rules value ships unsourced (PRD-03 §3.2, register R1).
+   */
+  release?: boolean;
 }
 
 export interface ValidationResult {
@@ -111,6 +119,41 @@ function duplicateIds(file: ContentFile, data: unknown): string[] {
   return problems;
 }
 
+function isSourcedValue(value: object): value is { value: unknown; source: unknown } {
+  const keys = Object.keys(value).sort();
+  return keys.length === 2 && keys[0] === 'source' && keys[1] === 'value';
+}
+
+/**
+ * Checks on a schema-valid `rules.json` that JSON Schema cannot express: a value
+ * and its source are both set or both `null`; a source's retrieval date is a real
+ * date; and, in release mode, nothing at all is `null`.
+ */
+function rulesProblems(rules: unknown, release: boolean, at = ''): string[] {
+  if (rules === null) {
+    return release ? [at + ' is null (--release needs every rules value sourced)'] : [];
+  }
+  if (typeof rules !== 'object') {
+    return [];
+  }
+  if (!isSourcedValue(rules)) {
+    return Object.entries(rules).flatMap(([key, child]) => rulesProblems(child, release, at + '/' + key));
+  }
+  const { value, source } = rules as SourcedValue;
+  if (value === null && source === null) {
+    return release ? [at + ' is null (--release needs every rules value sourced)'] : [];
+  }
+  if (source === null) {
+    return [at + '/source is null but /value is set: every rules value needs its source'];
+  }
+  if (value === null) {
+    return [at + '/value is null but /source is set: a source needs its value'];
+  }
+  return isCalendarDate(source.retrieved)
+    ? []
+    : [at + '/source/retrieved ' + JSON.stringify(source.retrieved) + ' is not a real date'];
+}
+
 function validateManifest(pack: string, manifest: unknown, problems: string[]): manifest is PackManifest {
   const label = pack + '/' + manifestFile;
   const schemaErrors = schemaProblems(manifestSchema, manifest);
@@ -135,7 +178,7 @@ function validateManifest(pack: string, manifest: unknown, problems: string[]): 
 }
 
 /** Validate one pack directory against its manifest and its kind's schemas. */
-export function validatePack(directory: string, pack: string): PackResult {
+export function validatePack(directory: string, pack: string, options: ValidateOptions = {}): PackResult {
   const problems: string[] = [];
   const root = join(directory, pack);
   const entries = readdirSync(root, { withFileTypes: true });
@@ -184,8 +227,12 @@ export function validatePack(directory: string, pack: string): PackResult {
       continue;
     }
     content[file.name] = data.value;
+    const before = problems.length;
     problems.push(...schemaProblems(file.schema, data.value).map((problem) => label + ': ' + problem));
     problems.push(...duplicateIds(file, data.value).map((problem) => label + ': ' + problem));
+    if (kind === 'rules' && problems.length === before) {
+      problems.push(...rulesProblems(data.value, options.release === true).map((problem) => label + ': ' + problem));
+    }
   }
 
   if (manifestValid && contentRead) {
@@ -201,7 +248,7 @@ export function validatePack(directory: string, pack: string): PackResult {
 }
 
 /** Validate every pack in a packs directory (`data/packs` by default in the CLI). */
-export function validatePacks(directory: string): ValidationResult {
+export function validatePacks(directory: string, options: ValidateOptions = {}): ValidationResult {
   if (!existsSync(directory) || !statSync(directory).isDirectory()) {
     return { packs: [], problems: [directory + ': packs directory not found'], ok: false };
   }
@@ -211,7 +258,7 @@ export function validatePacks(directory: string): ValidationResult {
     .sort((left, right) => left.name < right.name ? -1 : 1);
   for (const entry of entries) {
     if (entry.isDirectory()) {
-      packs.push(validatePack(directory, entry.name));
+      packs.push(validatePack(directory, entry.name, options));
     } else {
       problems.push(entry.name + ': unexpected file in the packs directory (each data pack is a directory)');
     }

@@ -1,4 +1,4 @@
-import type { Frozen, NamePack, PackManifest, Packs, UniversePack } from '../../src/domain/packs/types.ts';
+import type { Frozen, NamePack, PackManifest, Packs, RulesPack, UniversePack } from '../../src/domain/packs/types.ts';
 import { validatePacks } from './validate.ts';
 
 /** Thrown when a packs directory does not validate; `problems` are the validator's lines. */
@@ -47,6 +47,7 @@ export function loadPacks(directory: string): Frozen<Packs> {
   const manifests: Record<string, PackManifest> = Object.create(null) as Record<string, PackManifest>;
   const universes: Record<string, UniversePack> = Object.create(null) as Record<string, UniversePack>;
   const names: Record<string, NamePack> = Object.create(null) as Record<string, NamePack>;
+  const rules: Record<string, RulesPack> = Object.create(null) as Record<string, RulesPack>;
   for (const pack of result.packs) {
     if (!pack.data) {
       throw new Error('loadPacks: ' + pack.pack + ' passed validation without its data');
@@ -63,6 +64,9 @@ export function loadPacks(directory: string): Frozen<Packs> {
       case 'names':
         names[pack.pack] = content['names.json'] as NamePack;
         break;
+      case 'rules':
+        rules[pack.pack] = content['rules.json'] as RulesPack;
+        break;
       default:
         // The validator only passes kinds with a content schema; a kind that gains
         // one must gain a case here too, or loading fails loudly.
@@ -70,5 +74,5 @@ export function loadPacks(directory: string): Frozen<Packs> {
           + ', which the loader does not read yet');
     }
   }
-  return deepFreeze({ manifests, universes, names });
+  return deepFreeze({ manifests, universes, names, rules });
 }

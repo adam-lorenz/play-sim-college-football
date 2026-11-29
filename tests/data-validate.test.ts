@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { afterEach, beforeEach, describe, expect, test } from 'vitest';
 import { findDuplicateKeys, packChecksum } from '../scripts/data/json.ts';
-import { conferencesSchema, contentFiles, manifestSchema, namesSchema, schoolsSchema } from '../scripts/data/schemas.ts';
+import { conferencesSchema, contentFiles, manifestSchema, namesSchema, rulesSchema, schoolsSchema } from '../scripts/data/schemas.ts';
 import { validatePacks } from '../scripts/data/validate.ts';
 import type { ValidationResult } from '../scripts/data/validate.ts';
 
@@ -50,11 +50,14 @@ describe('the committed fixtures (S3.1 done-when)', () => {
     expect(fail.stdout).toContain('DATA VALIDATE FAIL (1 problem, 1 pack)');
   });
 
-  test('the CLI rejects options it does not know', () => {
-    const result = spawnSync(process.execPath, [cli, '--release'], { encoding: 'utf8' });
-    expect(result.status).toBe(1);
-    expect(result.stderr).toContain('Usage: pnpm data:validate [packs-dir]');
-  });
+  test.each([['--fast'], ['--release', '--release'], ['a', 'b'], ['--release', 'a', 'b']])(
+    'the CLI rejects the arguments %j',
+    (...args) => {
+      const result = spawnSync(process.execPath, [cli, ...args], { encoding: 'utf8' });
+      expect(result.status).toBe(1);
+      expect(result.stderr).toContain('Usage: pnpm data:validate [--release] [packs-dir]');
+    },
+  );
 });
 
 describe('validator rules on a scratch copy of the valid fixture', () => {
@@ -168,8 +171,8 @@ describe('validator rules on a scratch copy of the valid fixture', () => {
   });
 
   test('a known kind without a content schema yet is rejected, never passed', () => {
-    editManifest('names-fixture', (manifest) => { manifest.kind = 'rules'; });
-    expect(problems()).toEqual(['names-fixture/manifest.json: kind "rules" has no content schema yet']);
+    editManifest('names-fixture', (manifest) => { manifest.kind = 'engine'; });
+    expect(problems()).toEqual(['names-fixture/manifest.json: kind "engine" has no content schema yet']);
   });
 
   test('a kind that names an Object prototype key is rejected without crashing', () => {
@@ -279,7 +282,7 @@ describe('schemas and types stay in step', () => {
     return [...own, ...Object.entries(record).flatMap(([key, child]) => objectSchemas(child, at + '.' + key))];
   }
 
-  const schemas = { manifestSchema, schoolsSchema, conferencesSchema, namesSchema };
+  const schemas = { manifestSchema, schoolsSchema, conferencesSchema, namesSchema, rulesSchema };
   const found = Object.entries(schemas).flatMap(([name, schema]) => objectSchemas(schema, name));
 
   test.each(found)('%s requires every property and allows no others', (_at, schema) => {
@@ -288,8 +291,9 @@ describe('schemas and types stay in step', () => {
   });
 
   test('every content schema is registered for its kind', () => {
-    expect(Object.keys(contentFiles).sort()).toEqual(['names', 'universe']);
-    expect(found.length).toBe(7);
+    expect(Object.keys(contentFiles).sort()).toEqual(['names', 'rules', 'universe']);
+    // Shared sub-schemas count once per place they are used: 7 before the rules pack, 53 in it.
+    expect(found.length).toBe(60);
   });
 });
 

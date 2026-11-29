@@ -74,6 +74,6 @@ pnpm verify           # all gates; one PASS or FAIL line each; exit 0 only if al
 pnpm verify --quick
 pnpm verify --sabotage
 pnpm sim:game --seed <text> [--home <schoolId> --away <schoolId>]   # one replayable game (PRD-05)
-pnpm data:validate    # validates every data pack (PRD-03)
+pnpm data:validate [--release]   # validates every data pack (PRD-03); --release also fails any unsourced (null) rules value
 pnpm wt checkout feat/<slice> | pnpm wt release
 ```
