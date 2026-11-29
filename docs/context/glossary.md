@@ -48,6 +48,6 @@ One name per thing. If a doc uses a different word for any term below, the doc i
 | **Class year** | Freshman, sophomore, junior or senior. |
 | **FBS / FCS** | The two top divisions of college football. FBS has the biggest schools and the playoff; FCS is the tier below with its own playoff. |
 | **Conference** | A group of schools that play each other, such as the SEC. |
-| **CFP** | The College Football Playoff that decides the national champion. 12 teams as of 2026; the 2027 format is to be confirmed (R3). |
+| **CFP** | The College Football Playoff that decides the national champion. 12 teams in 2026; **24 teams from 2027-28**, the format the game models (D24). |
 | **Bye week** | A week with no game. The 2027 season has 14 weeks for 12 games, so two byes. |
 | **OVR** | "Overall," a player's single 0 to 99 rating, computed from his ratings for his position. |
