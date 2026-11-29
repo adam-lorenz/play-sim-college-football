@@ -63,6 +63,7 @@ No slice is done until **`pnpm verify`** exits 0 and you have pasted its output 
 5. **Work in your own worktree** (`pnpm wt checkout feat/<slice>`), never a shared checkout.
 6. Never commit `.env*` or secrets. Run `pnpm hooks:install` once per checkout.
 7. Run any command expected to take more than 30 seconds in the background; never sleep-poll.
+8. **Adam's inbox** is `T:/Projects/play-sim-college-football/.planning/ADAM-INBOX.md`, the main checkout's local, git-ignored copy. Every session uses this absolute path from every worktree, never a worktree-relative path. When Adam answers a decision in any session, that session writes the answer there with the Q<n> or D<n> id on the line, so the scheduled dashboard task can match it mechanically. Start the line with `TIME-CRITICAL` when it must be acted on today. `/conduct` § 0 says how agents apply it.
 
 ## Commands
 ```bash

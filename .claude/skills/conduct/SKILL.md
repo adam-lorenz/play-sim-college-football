@@ -22,10 +22,11 @@ If both "nothing unblocked" and "deadline passed" are true, print `ALL-BLOCKED`.
 ## 0. Start of every batch
 1. `git pull` main; `pnpm install --frozen-lockfile`; run `pnpm verify --quick`. Red on main = fix main first (that is the slice), nothing else.
 2. Read `docs/plan/00-master-roadmap.md` (current milestone) and `docs/plan/01-decisions.md`. Read PRDs by slice, never the whole folder.
-3. `pnpm wt list`. A slot marked BUSY with no live agent, no commit and no file change for 30 minutes is orphaned: commit it as `WIP(<slice>): restart recovery — unfinished, do not merge`, push, and re-dispatch to a fresh agent with the line "Resume: read `git log origin/main..HEAD` and `git diff origin/main` first; re-run every gate."
+3. **Adam's inbox:** `T:/Projects/play-sim-college-football/.planning/ADAM-INBOX.md`, the main checkout's local, git-ignored copy. Use this absolute path from every worktree, never a worktree-relative `.planning/` path. Format: `# Adam inbox`, `## Open`, one bullet per item naming the Q<n> or D<n> it answers. Apply its items, time-critical first (a line starting `TIME-CRITICAL` or naming a time today). Record each applied item where football records it: Adam's answer to a decision goes into `docs/plan/01-decisions.md` (entries there are Adam's decisions: Claude records an answer Adam gave, never invents one); a priority or scope change goes into the PRD slice table or `HANDOFF.md`. Then remove the item. An item the agent cannot act on stays, with a `→ Claude:` question under it.
+4. `pnpm wt list`. A slot marked BUSY with no live agent, no commit and no file change for 30 minutes is orphaned: commit it as `WIP(<slice>): restart recovery — unfinished, do not merge`, push, and re-dispatch to a fresh agent with the line "Resume: read `git log origin/main..HEAD` and `git diff origin/main` first; re-run every gate."
 
 ## 1. Pick the next slice
-Take the highest-priority slice that is **not blocked**: the current milestone's slices in PRD order first, then open PRs needing review. Before dispatching, check the slice against the D22 design list; if its design choices are not approved in the register, park it now without building. Parked slices are open PRs labelled `blocked` (`gh pr list --label blocked`); that label, not chat memory, is the parked list. Skip them until the block is answered. Don't ask which slice: pick it and say so in one line. Nothing unblocked → § 5.
+Reread the inbox (§ 0 step 3) and apply new items, time-critical first. Then take the highest-priority slice that is **not blocked**: the current milestone's slices in PRD order first, then open PRs needing review. Before dispatching, check the slice against the D22 design list; if its design choices are not approved in the register, park it now without building. Parked slices are open PRs labelled `blocked` (`gh pr list --label blocked`); that label, not chat memory, is the parked list. Skip them until the block is answered. Don't ask which slice: pick it and say so in one line. Nothing unblocked → § 5.
 
 **Who takes what:** Codex takes only slices that need no browser to prove (docs, tests, build tooling, pure domain code nothing calls yet). Slices with server wiring or UI belong to Claude.
 
@@ -38,7 +39,8 @@ Take the highest-priority slice that is **not blocked**: the current milestone's
 - Opened PR → confirm the body carries evidence: the `pnpm verify` output, the test counts, and the acceptance-criteria table. Missing evidence → a fresh agent produces it.
 - **Codex never merges.** Claude reviews each PR with a separate agent and merges when green (`/ship` § 4).
 - Blocked → check the draft PR labelled `blocked` exists with its title starting `BLOCKED:` and its Decision page linked; mark the slice parked; carry on.
-Then back to § 1.
+- Add the slice to your batch status file (§ 5): a merged PR (number and squash SHA) under `Done`, a PR opened or handed off but not merged (number and head SHA) under `Handed off`, a parked slice (slice, PR number, what it waits on) under `Parked`.
+Then back to § 1 (which rereads the inbox).
 
 ## 4. Stops — the ONLY reasons to wait for Adam
 1. Production deploy or any change to a live console.
@@ -49,5 +51,20 @@ Then back to § 1.
 6. The same action or the same red gate fails 2–3 times.
 A stop parks one slice. It never stops the conductor while another slice is unblocked.
 
-## 5. End of run
-Print a short status: merged (PR # + SHA), parked and why, the next three slices. Then the last line from the batch table.
+## 5. End of run: the batch status files
+The batch record lives in three files, one per writer; each writer overwrites only its own: `T:/Projects/.tmp/football/batch-status-codex.md` (`/conduct` batches), `batch-status-review.md` (a review pass on the PC, `/ship` § 4) and `batch-status-wrapup.md` (`/wrapup`). Use these exact names, never a glob, and never read any other file in that folder. They live outside every checkout and are never dashboard JSON. The Gridiron review routine runs in the cloud and cannot write `batch-status-review.md` on the PC; its findings live on the PRs it reviews.
+
+At every batch end (`BATCH-DONE`, `ALL-BLOCKED` or `WINDOW-END`), overwrite `batch-status-codex.md` with these headings: `Done` (merged PRs only, number and squash SHA), `Handed off` (opened or handed off, not merged, number and head SHA), `Parked` (slice, PR number, what it waits on), `Health` (main's `pnpm verify --quick`, unclear inbox items, steps skipped under § 6) and `Next` (the next three slices, worktrees left for later). Then print a short status (merged, parked and why, the next three slices) and the last line from the batch table.
+
+## 6. Headless runs
+A session that has either tool set, `Artifact`, `ArtifactComments` and `PushNotification`, or the `mcp__claude-artifacts__*` tools the scheduled dashboard task uses, is not headless. One with neither is headless: always Codex, and a `claude -p` run without them. A headless run skips only what needs those tools: Remote Control, publishing a Decision page or the dashboard (§ 7), reading dashboard comments, and push notifications. Everything that needs only `gh` or files still runs: label checks and labels (`blocked`, `design`, `blocked-on-adam`), draft PRs with the Decision page in the body, the inbox and the batch status files. List each skipped step under `Health` in your batch status file. The next session with the tools publishes what was skipped; the scheduled dashboard task keeps the dashboard and Adam's alerts current meanwhile (§ 7). Never write the live page or generated dashboard JSON into a checkout.
+
+## 7. Launch Dashboard refresh (the scheduled dashboard task, and sessions that have the tools)
+The **scheduled dashboard task** is the claude.ai routine "Launch dashboards refresh + Adam decisions alert" (every two hours, 06:23–22:23 PT; operating model § 2). It follows this section once Adam pastes its new prompt; a session that has the tools (§ 6) may follow it too. The live page is https://claude.ai/artifact/G7x7gspa7Zevy8kAK1ERAR. The repo copy `docs/pages/launch-dashboard.html` is not the live page: never treat it as current or publish it over the live page.
+1. Read the live page first and keep Adam's own edits.
+2. Gather from origin/main (`git log`, the open Q items in `docs/plan/01-decisions.md`, `docs/plan/00-master-roadmap.md`, every `HANDOFF.md`), the open PRs in `T:/Projects/_agent/open-prs.json` (labels `design`, `blocked`, `blocked-on-adam`), exactly the three batch status files (§ 5), and the inbox.
+3. Refresh the three panels:
+   - **What only you can decide next:** open Q items oldest first with the ★ option and the roadmap deadline; PRs labelled `design`, `blocked` or `blocked-on-adam`; `Parked` lines and unclear inbox items from the batch status files; the queue count against the cap of 3. An item already answered in the inbox (matched by its Q<n> or D<n> id) shows as "answered, being applied", not as waiting.
+   - **The nine months:** milestones M0–M8 with dates from the roadmap and status from origin/main.
+   - **Where things stand:** merged PRs from `git log` and the `Done` lines (never `Handed off` or `Parked`); in progress from `Handed off` lines and open PRs; `Health` and `Next` from the batch status files; top risks from the roadmap.
+4. Republish only if something changed. Relay unresolved comments into the inbox, one bullet each naming its Q<n> or D<n>.

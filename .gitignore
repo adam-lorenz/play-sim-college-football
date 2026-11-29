@@ -3,3 +3,4 @@ dist/
 coverage/
 .env*
 /verify/last-run.json
+.planning/ADAM-INBOX.md

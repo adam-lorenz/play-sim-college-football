@@ -23,7 +23,9 @@
 - **State lives in files:** the PRD's slice table says what is done, in progress and next; each phase has a `HANDOFF.md` (done, in progress, next, traps). Any session can be stopped and resumed from the files.
 - **Parallel work uses worktrees.** Each running agent works in its own git worktree, never the same checkout, because a shared checkout shares one git index (the Hoops lesson). The repo ships the same `pnpm wt` pool as Hoops.
 - **When Codex is at a plan limit,** the conductor hands slices to Claude Opus builders (D17) and carries on.
-- **Adam can watch and answer from his phone** through Claude Code Remote Control and the Launch Dashboard. Nothing waits for a daily check-in; Adam answers decisions when he can.
+- **Adam can watch and answer from his phone** through Claude Code Remote Control and the Launch Dashboard. Nothing waits for a daily check-in; Adam answers decisions when he can. Every answer goes to his inbox, `T:/Projects/play-sim-college-football/.planning/ADAM-INBOX.md` (the main checkout's local copy, the same absolute path from every worktree), with the Q<n> or D<n> id on the line. The conductor reads it at the start of every batch and again after every slice, time-critical items first (`/conduct` § 0).
+- **Headless runs** (Codex, or a `claude -p` run with neither `Artifact`, `ArtifactComments` and `PushNotification`, or the `mcp__claude-artifacts__*` tools the scheduled dashboard task uses) skip Remote Control, publishing and push, still run every `gh` label check, list what they skipped in their batch status file, and never write dashboard JSON into a checkout (`/conduct` § 6).
+- **Terms.** The **scheduled dashboard task** is the claude.ai routine "Launch dashboards refresh + Adam decisions alert". It runs every two hours from 06:23 to 22:23 PT, refreshes the Launch Dashboards (football's by `/conduct` § 7 once Adam pastes its new prompt), and emails or pushes Adam the decisions waiting on him. The **batch status files** are `batch-status-codex.md`, `batch-status-review.md` and `batch-status-wrapup.md` under `T:/Projects/.tmp/football/`, one per writer (`/conduct` § 5); readers use these exact names and no other file in that folder. The Gridiron review routine runs in the cloud and cannot write `batch-status-review.md` on the PC; its findings live on the PRs it reviews. An inbox line is **time-critical** when it starts with `TIME-CRITICAL` or names a time today.
 
 ### The only six stops
 An agent stops, parks **that slice only**, and the conductor moves on to the next unblocked one:
@@ -34,7 +36,7 @@ An agent stops, parks **that slice only**, and the conductor moves on to the nex
 5. **A missing file or function.** Stop and ask; never invent structure. (Example: the Hoops skills or platform shim are not reachable.)
 6. **The same action failing two or three times.**
 
-**How a stop is recorded:** the agent opens a **draft pull request labelled `blocked`**, writes the reason and what it needs into `HANDOFF.md`, and, for decisions, publishes the Decision page. The conductor sends one push notification. The run ends only when everything left is waiting on Adam.
+**How a stop is recorded:** the agent opens a **draft pull request labelled `blocked`**, writes the reason and what it needs into `HANDOFF.md`, and, for decisions, publishes the Decision page. The conductor sends one push notification (a headless run skips it, and the scheduled dashboard task alerts Adam instead). The run ends only when everything left is waiting on Adam.
 
 Anything Claude or Codex owns is **done, not offered**: no "want me to…?" endings.
 
