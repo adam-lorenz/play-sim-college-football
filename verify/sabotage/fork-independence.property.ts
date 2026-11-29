@@ -1,5 +1,5 @@
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { copyFileSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { repositoryRoot } from '../guards/source-scan.ts';
@@ -40,6 +40,7 @@ export default function proveForkIndependence(): void {
     const mutantPath = join(directory, 'random.ts');
     const configPath = join(directory, 'vitest.config.mjs');
     writeFileSync(mutantPath, mutant);
+    copyFileSync(new URL('./det-math.ts', source), join(directory, 'det-math.ts'));
     writeFileSync(configPath, 'export default ' + JSON.stringify({
       resolve: { alias: [{ find: '../src/domain/random.ts', replacement: mutantPath }] },
     }));

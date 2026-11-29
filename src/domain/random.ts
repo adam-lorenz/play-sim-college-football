@@ -1,5 +1,8 @@
+import { cos, exp, ln, sin } from './det-math.ts';
+
 const wordRange = 0x1_0000_0000;
 const doubleWordRange = 1n << 64n;
+const pi = 3.141592653589793;
 // The label alphabet excludes the seed/path separator |.
 const forkLabel = /^[a-z0-9:_-]+$/;
 
@@ -24,8 +27,26 @@ export interface Random {
   /** Consumes one word for finite, nonnegative weights with a finite positive sum. */
   weighted<T>(items: readonly { item: T; weight: number }[]): T;
 
-  /** Consumes exactly 12 words, including for zero standard deviation. */
+  /** Consumes exactly 12 words, including for zero standard deviation. Overflow can return ±Infinity. */
   normal(mean: number, sd: number): number;
+
+  /**
+   * Consumes two words, even for zero spread. Parameters describe the mean and
+   * deviation of the logarithm. Overflow returns Infinity and underflow can return zero.
+   */
+  logNormal(logMean: number, logSd: number): number;
+
+  /**
+   * Consumes two words, even for zero scale. Shape zero is symmetric and the
+   * sign controls skew direction. Overflow can return ±Infinity.
+   */
+  skewNormal(location: number, scale: number, shape: number): number;
+
+  /** Consumes one word, even for coincident bounds. The mode may be either endpoint. */
+  triangular(min: number, mode: number, max: number): number;
+
+  /** Consumes one word. Rate is the reciprocal of the distribution mean. Overflow returns Infinity. */
+  exponential(rate: number): number;
 }
 
 // PRD-02 pins cyrb128 seeding and the sfc32 transition below. Changing either
@@ -70,6 +91,21 @@ function createStream(seed: string, path: string): Random {
 
   function next(): number {
     return nextWord() / wordRange;
+  }
+
+  // Midpoints of the 32-bit uniform buckets keep logarithm inputs strictly positive.
+  function openUniform(): number {
+    return (nextWord() + 0.5) / wordRange;
+  }
+
+  // Box–Muller provides the normal pair needed for skewNormal with two words.
+  // logNormal uses the same transform because exponentiating the bounded
+  // 12-uniform approximation changes its upper tail and closed-form moments.
+  // Keep normal() on its existing 12-word sequence and draw contract.
+  function normalPolar(): { radius: number; angle: number } {
+    const radius = Math.sqrt(-2 * ln(openUniform()));
+    const angle = (2 * openUniform() - 1) * pi;
+    return { radius, angle };
   }
 
   function int(min: number, maxInclusive: number): number {
@@ -130,6 +166,45 @@ function createStream(seed: string, path: string): Random {
         sum += next();
       }
       return mean + sd * (sum - 6);
+    },
+    logNormal(logMean, logSd) {
+      if (!Number.isFinite(logMean) || !Number.isFinite(logSd) || logSd < 0) {
+        throw new RangeError('logNormal requires a finite log mean and finite, nonnegative log deviation');
+      }
+      const { radius, angle } = normalPolar();
+      const standardNormal = radius * cos(angle);
+      return exp(logMean + logSd * standardNormal);
+    },
+    skewNormal(location, scale, shape) {
+      if (!Number.isFinite(location) || !Number.isFinite(scale) || scale < 0 || !Number.isFinite(shape)) {
+        throw new RangeError('skewNormal requires a finite location, finite nonnegative scale and finite shape');
+      }
+      const { radius, angle } = normalPolar();
+      const adjustment = Math.max(1, Math.abs(shape));
+      const skew = shape / adjustment;
+      const symmetric = 1 / adjustment;
+      const normalization = Math.sqrt(skew * skew + symmetric * symmetric);
+      const standardSkewNormal = radius
+        * ((skew / normalization) * Math.abs(cos(angle)) + (symmetric / normalization) * sin(angle));
+      return location + scale * standardSkewNormal;
+    },
+    triangular(min, mode, max) {
+      const width = max - min;
+      if (!Number.isFinite(width) || !(min <= mode && mode <= max)) {
+        throw new RangeError('triangular requires finite bounds with min <= max and a mode within them');
+      }
+      const draw = openUniform();
+      if (width === 0) return min;
+      const split = (mode - min) / width;
+      return draw < split
+        ? min + width * Math.sqrt(draw * split)
+        : max - width * Math.sqrt((1 - draw) * (1 - split));
+    },
+    exponential(rate) {
+      if (!Number.isFinite(rate) || rate <= 0) {
+        throw new RangeError('exponential requires a positive finite rate');
+      }
+      return -ln(openUniform()) / rate;
     },
     weighted<T>(items: readonly { item: T; weight: number }[]): T {
       let total = 0;
