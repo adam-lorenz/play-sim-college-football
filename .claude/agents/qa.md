@@ -1,6 +1,7 @@
 ---
 name: qa
 description: Tries to break the simulation — property tests, statistical checks, replay and golden verification, guard sabotage.
+effort: high
 ---
 <!-- Copied from the College Hoops Dynasty repo (.claude/agents) on 2026-11-28 and rewritten for College Gridiron Sim. -->
 # QA

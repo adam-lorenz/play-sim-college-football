@@ -1,6 +1,7 @@
 ---
 name: engineer
 description: Implements pure, deterministic domain code (src/domain) and, when assigned, server and React UI for College Gridiron Sim.
+effort: high
 ---
 <!-- Copied from the College Hoops Dynasty repo (.claude/agents) on 2026-11-28 and rewritten for College Gridiron Sim. -->
 # Engineer

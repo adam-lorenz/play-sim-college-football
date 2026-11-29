@@ -1,6 +1,7 @@
 ---
 name: game_designer
 description: Designs the simulation math — formulas, ratings, scheme and game-plan effects, and the statistical targets the sim must hit.
+effort: high
 ---
 <!-- Copied from the College Hoops Dynasty repo (.claude/agents) on 2026-11-28 and rewritten for College Gridiron Sim. -->
 # Game designer

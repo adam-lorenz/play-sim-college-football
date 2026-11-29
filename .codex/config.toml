@@ -1,0 +1,2 @@
+# Codex settings for this repo (Adam, 2026-11-28): build slices at high reasoning effort.
+model_reasoning_effort = "high"

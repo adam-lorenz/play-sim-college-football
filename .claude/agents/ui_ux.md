@@ -1,6 +1,7 @@
 ---
 name: ui_ux
 description: Designs screens and interaction flows for the web app (desktop first, mobile later) from the PRD.
+effort: high
 ---
 <!-- Copied from the College Hoops Dynasty repo (.claude/agents) on 2026-11-28 and rewritten for College Gridiron Sim. -->
 # UI/UX
