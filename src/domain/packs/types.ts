@@ -86,3 +86,28 @@ export interface NamePack {
   schools: Record<SchoolId, NameEntry>;
   conferences: Record<ConferenceId, ConferenceName>;
 }
+
+/**
+ * A deeply read-only view of `T`. `loadPacks` freezes every object and array it
+ * returns, so this is the honest type for loaded pack data: writing to it is a
+ * type error, and at run time it throws a `TypeError`.
+ */
+export type Frozen<T> = T extends readonly (infer U)[]
+  ? readonly Frozen<U>[]
+  : T extends object
+    ? { readonly [K in keyof T]: Frozen<T[K]> }
+    : T;
+
+/**
+ * Every pack in a packs directory, as `loadPacks` returns it. Each record is keyed
+ * by pack id (the pack's directory name) and has no prototype, so a missing pack
+ * id reads as `undefined`, never as an inherited `Object` member.
+ */
+export interface Packs {
+  /** Every pack's manifest, whatever its kind. */
+  manifests: Record<string, PackManifest>;
+  /** `universe` packs. */
+  universes: Record<string, UniversePack>;
+  /** `names` packs. */
+  names: Record<string, NamePack>;
+}
