@@ -15,6 +15,11 @@ export interface PackResult {
   kind?: PackKind;
   /** Each problem is `<pack>/<file>: <what is wrong>`. Empty means the pack is valid. */
   problems: string[];
+  /**
+   * The parsed manifest and content files (keyed by file name), present only when
+   * `problems` is empty, so a caller such as `loadPacks` reads each file once.
+   */
+  data?: { manifest: PackManifest; content: Record<string, unknown> };
 }
 
 export interface ValidationResult {
@@ -189,7 +194,10 @@ export function validatePack(directory: string, pack: string): PackResult {
       problems.push(pack + '/' + manifestFile + ': checksum ' + checksum + ' does not match the content, which hashes to ' + actual);
     }
   }
-  return { pack, kind, problems };
+  if (problems.length > 0) {
+    return { pack, kind, problems };
+  }
+  return { pack, kind, problems, data: { manifest: manifest.value as PackManifest, content } };
 }
 
 /** Validate every pack in a packs directory (`data/packs` by default in the CLI). */
