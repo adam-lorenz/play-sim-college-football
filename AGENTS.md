@@ -3,7 +3,7 @@
 Shared rules for every coding agent in this repo. Claude Code reads them through `CLAUDE.md`, which imports this file; Codex reads this file directly. Terms are in `docs/context/glossary.md`. **`docs/plan/01-decisions.md` overrides every other doc.** If a PRD and the register disagree, the register wins; if you find a conflict, stop and report it.
 
 ## Codex
-Follow `.claude/skills/conduct/SKILL.md` and `.claude/skills/ship/SKILL.md` as your workflow. Take **only slices that need no browser to prove**: docs, tests, build tooling, and pure domain code that no server route or screen calls yet. Leave anything with a reachable runtime path (server wiring, UI) to Claude. You work unattended: when a **stop** applies (see `docs/plan/02-operating-model.md` §2), park that slice with a draft PR labelled `blocked` and move on; never wait, never guess.
+Follow `.claude/skills/conduct/SKILL.md` and `.claude/skills/ship/SKILL.md` as your workflow. Take **only slices that need no browser to prove**: docs, tests, build tooling, and pure domain code that no server route or screen calls yet. Leave anything with a reachable runtime path (server wiring, UI) to Claude. You work unattended: when a **stop** applies (see `docs/plan/02-operating-model.md` §2), park that slice with a draft PR labelled `blocked` and move on; never wait, never guess. **Codex never sets or changes the `claude-review` commit status.** `main` requires it (admins included); only the Claude review sets it, on the exact head it reviewed, after the review passes (`/ship` § 5).
 
 ### Design decisions are Adam's (register D22)
 You build; you do not design. Before writing code, check whether the slice touches any topic on the **D22 design list** in `docs/plan/01-decisions.md` (ratings and attributes, play resolution, gameplay randomness, schemes and coordinators, game plan, depth/fatigue/injuries, recruiting/NIL/portal, progression, AI behaviour, season and playoff structure, coach careers, anything on screen, economy, and any league-level number a player would notice).
@@ -63,7 +63,7 @@ No slice is done until **`pnpm verify`** exits 0 and you have pasted its output 
 5. **Work in your own worktree** (`pnpm wt checkout feat/<slice>`), never a shared checkout.
 6. Never commit `.env*` or secrets. Run `pnpm hooks:install` once per checkout.
 7. Run any command expected to take more than 30 seconds in the background; never sleep-poll.
-8. **Adam's inbox** is `T:/Projects/play-sim-college-football/.planning/ADAM-INBOX.md`, the main checkout's local, git-ignored copy. Every session uses this absolute path from every worktree, never a worktree-relative path. When Adam answers a decision in any session, that session writes the answer there with the Q<n> or D<n> id on the line, so the scheduled dashboard task can match it mechanically. Start the line with `TIME-CRITICAL` when it must be acted on today. `/conduct` § 0 says how agents apply it.
+8. **Adam's inbox** is `T:/Projects/play-sim-college-football/.planning/ADAM-INBOX.md`, the main checkout's local, git-ignored copy. Every session uses this absolute path from every worktree, never a worktree-relative path. When Adam answers a decision in any session, that session writes the answer there with the Q<n> or D<n> id on the line, so the scheduled dashboard task can match it mechanically. Start the bullet's text with `TIME-CRITICAL` when it must be acted on today. `/conduct` § 0 says how agents apply it.
 
 ## Commands
 ```bash
