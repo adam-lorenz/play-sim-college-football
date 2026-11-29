@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { expect, test } from 'vitest';
-import { checkGoldenHashes, computeGoldenHashes, readGoldenSnapshot, updateGoldenHashes } from '../verify/goldens.ts';
+import { checkCoreGoldenHashes, checkGoldenHashes, computeGoldenHashes, goldens, readGoldenSnapshot, updateGoldenHashes } from '../verify/goldens.ts';
 import type { Golden } from '../verify/goldens.ts';
 import { assertGoldenLog, formatGoldenLogEntry } from '../verify/golden-log.ts';
 
@@ -28,6 +28,13 @@ test('full V4 requires every registered and stored name', () => {
   const stale = { ...current, obsolete: { seed: 'old', sha256: 'b'.repeat(64) } };
   expect(() => checkGoldenHashes(false, stale, [fixture]))
     .toThrow(/golden "obsolete" expected .* got \(missing\)/);
+});
+
+test('full V4 pins all four core golden names independently of the snapshot', () => {
+  for (const golden of goldens) {
+    const incomplete = goldens.filter(({ name }) => name !== golden.name);
+    expect(() => checkCoreGoldenHashes(false, incomplete)).toThrow('Required golden not registered: ' + golden.name);
+  }
 });
 
 test('V4 recomputes the same fixture three times and rejects drift', () => {

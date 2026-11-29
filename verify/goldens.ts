@@ -36,12 +36,23 @@ function forkTree(seed: string): string {
 }
 
 function detMathTable(): string {
-  return Array.from({ length: 65 }, (_, index) => {
+  const rows = Array.from({ length: 65 }, (_, index) => {
     const input = (index - 32) / 8;
     const positive = (index + 1) / 8;
     return [input, positive, exp(input), ln(positive), sin(input), cos(input), powf(positive, input)].join(',');
-  }).join('\n');
+  });
+  const powerCases = [
+    [2, 30], [-2, 3], [10, -4], [-2, 1025],
+    [2, -1074], [-0, -3], [0.5, 0.5],
+  ] as const;
+  for (const [base, exponent] of powerCases) {
+    const result = powf(base, exponent);
+    rows.push(['powf', Object.is(base, -0) ? '-0' : base, exponent, Object.is(result, -0) ? '-0' : result].join(','));
+  }
+  return rows.join('\n');
 }
+
+const requiredGoldenNames = ['det-math-table', 'fork-tree', 'random-sequence', 'toolchain'];
 
 export const goldens: readonly Golden[] = [
   { name: 'random-sequence', seed: 'golden', lines: randomSequence },
@@ -111,6 +122,16 @@ export function checkGoldenHashes(
     }
   }
   return first;
+}
+
+export function checkCoreGoldenHashes(quick: boolean, registry: readonly Golden[] = goldens): GoldenSnapshot {
+  const registeredNames = new Set(registry.map(({ name }) => name));
+  const required = quick ? ['toolchain'] : requiredGoldenNames;
+  const missing = required.filter((name) => !registeredNames.has(name));
+  if (missing.length !== 0) {
+    throw new Error('Required golden not registered: ' + missing.join(', '));
+  }
+  return checkGoldenHashes(quick, readGoldenSnapshot(), registry);
 }
 
 function parseSnapshot(source: string): GoldenSnapshot {

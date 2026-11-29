@@ -4,7 +4,7 @@ import { formatGate, formatSummary } from './output.ts';
 import type { GateResult } from './output.ts';
 import { checkGuards } from './guards/registry.ts';
 import { runSabotage } from './sabotage/runner.ts';
-import { checkGoldenHashes, updateGoldenHashes } from './goldens.ts';
+import { checkCoreGoldenHashes, updateGoldenHashes } from './goldens.ts';
 import type { GoldenSnapshot } from './goldens.ts';
 
 type Gate = {
@@ -146,7 +146,7 @@ async function main(): Promise<void> {
       name: 'determinism',
       reproduce: quick ? 'pnpm verify --quick' : 'pnpm verify',
       check() {
-        goldenHashes = checkGoldenHashes(quick);
+        goldenHashes = checkCoreGoldenHashes(quick);
         const count = Object.keys(goldenHashes).length;
         return count + (count === 1 ? ' golden' : ' goldens') + ', 3 matching runs';
       },
