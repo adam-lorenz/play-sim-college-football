@@ -90,6 +90,11 @@ describe('the committed 2027 universe (S3.8, register D24–D31)', () => {
         + ' hasTitleGame is null (--release needs every title game announced and sourced)');
     expect(expected).toHaveLength(6);
     expect(result.packs.find((pack) => pack.pack === 'universe-2027')?.problems).toEqual(expected);
+    // Across every committed pack, --release fails only on these and on rules-2027 nulls (S3.9).
+    const others = [...result.problems, ...result.packs.flatMap((pack) => pack.problems)]
+      .filter((problem) => !expected.includes(problem) && !problem.startsWith('rules-2027/rules.json: '));
+    expect(others).toEqual([]);
+    expect(result.packs.find((pack) => pack.pack === 'names-real')?.problems).toEqual([]);
   });
 
   test('each regionId is a US state or DC code (D26)', () => {
