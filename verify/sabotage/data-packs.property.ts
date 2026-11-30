@@ -1,7 +1,8 @@
-import { cpSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { packChecksum } from '../../scripts/data/json.ts';
-import invariant, { packsDirectory } from '../invariants/data-packs.ts';
+import invariant, { checkDataPacks, packsDirectory } from '../invariants/data-packs.ts';
 
 type Sabotage = { name: string; plant: () => void; remove: () => void; expected: string };
 
@@ -32,8 +33,36 @@ const sabotages: Sabotage[] = [
   },
 ];
 
-/** Break the committed data packs two ways; V5's I-002 must go red each time, then green once restored. */
+/** Exercise cross-pack coverage in isolation from any production universe. */
+function proveSchoolCoverage(): void {
+  const directory = mkdtempSync(join(tmpdir(), 'gridiron-sabotage-coverage-'));
+  try {
+    cpSync(new URL('../../tests/fixtures/packs/valid/', import.meta.url), directory, { recursive: true });
+    checkDataPacks(directory);
+    const manifestPath = join(directory, 'universe-fixture', 'manifest.json');
+    const original = readFileSync(manifestPath, 'utf8');
+    const manifest = JSON.parse(original);
+    manifest.expectedSchoolCount += 1;
+    writeFileSync(manifestPath, JSON.stringify(manifest));
+    const expected = 'universe-fixture/manifest.json: expectedSchoolCount ' + manifest.expectedSchoolCount
+      + ' differs from schools.json count ' + (manifest.expectedSchoolCount - 1);
+    try {
+      checkDataPacks(directory);
+      throw new Error('I-002 accepted the wrong declared school count');
+    } catch (error) {
+      if (!(error instanceof Error) || !error.message.split('\n').includes(expected)) throw error;
+      console.log('EXPECTED FAIL I-002 wrong school count: ' + expected);
+    }
+    writeFileSync(manifestPath, original);
+    checkDataPacks(directory);
+  } finally {
+    rmSync(directory, { force: true, recursive: true });
+  }
+}
+
+/** V5's I-002 must go red for each planted problem, then green once restored. */
 export default function proveDataPacks(): void {
+  proveSchoolCoverage();
   invariant.check();
   for (const { name, plant, remove, expected } of sabotages) {
     try {

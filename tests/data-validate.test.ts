@@ -155,7 +155,19 @@ describe('validator rules on a scratch copy of the valid fixture', () => {
     editManifest('universe-fixture', (manifest) => { delete manifest.expectedSchoolCount; });
     expect(problems()).toEqual(['universe-fixture/manifest.json: missing field "expectedSchoolCount"']);
     editManifest('universe-fixture', (manifest) => { manifest.expectedSchoolCount = 7; });
-    expect(problems()).toEqual(['universe-fixture/manifest.json: expectedSchoolCount 7 differs from schools.json count 8']);
+    const result = validatePacks(root);
+    expect(allProblems(result)).toEqual(['universe-fixture/manifest.json: expectedSchoolCount 7 differs from schools.json count 8']);
+    expect(result.packs.find((pack) => pack.pack === 'universe-fixture')?.data).toBeUndefined();
+  });
+
+  test.each([-1, 8.5, '8', null, true])('rejects an invalid expectedSchoolCount of %j', (value) => {
+    editManifest('universe-fixture', (manifest) => { manifest.expectedSchoolCount = value; });
+    expect(problems()).toEqual([expect.stringContaining('/expectedSchoolCount')]);
+  });
+
+  test('rejects expectedSchoolCount on a names manifest', () => {
+    editManifest('names-fixture', (manifest) => { manifest.expectedSchoolCount = 8; });
+    expect(problems()).toEqual(['names-fixture/manifest.json: unknown field "expectedSchoolCount"']);
   });
 
   test('a content edit without a new checksum fails', () => {
