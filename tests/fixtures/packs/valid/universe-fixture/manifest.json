@@ -1,6 +1,7 @@
 {
   "id": "universe-fixture",
   "kind": "universe",
+  "expectedSchoolCount": 8,
   "version": 1,
   "builtOn": "2026-11-29",
   "sources": [],
