@@ -120,11 +120,6 @@
       "retrieved": "2026-11-30"
     },
     {
-      "label": "CAA Football 2027 title game",
-      "url": "https://theanalyst.com/?p=268627",
-      "retrieved": "2026-11-30"
-    },
-    {
       "label": "CUSA 2027 membership: Bowling Green Daily News (Aug 3, 2026): CUSA staying at 10 for now, no announced additions",
       "url": "https://bgdailynews.com/2026/08/03/perfect-10-maybe-not-but-current-cusa-works-for-wku/",
       "retrieved": "2026-11-29"
@@ -133,6 +128,16 @@
       "label": "CUSA 2027 membership: Conference USA: revised 2026 football schedule (10 teams)",
       "url": "https://conferenceusa.com/news/2026/4/29/fb-cusa-releases-revised-2026-football-schedule.aspx",
       "retrieved": "2026-11-29"
+    },
+    {
+      "label": "FCS 2026 context only (not a 2027 title-game source; D35): The Analyst, 2026 FCS conference champions",
+      "url": "https://theanalyst.com/?p=268627",
+      "retrieved": "2026-11-30"
+    },
+    {
+      "label": "FCS IND 2027 membership: fbschedules, 2027 Merrimack football schedule (independent)",
+      "url": "https://fbschedules.com/2027-merrimack-football-schedule/",
+      "retrieved": "2026-11-30"
     },
     {
       "label": "Hawaii athletics name: University of Hawai'i at Manoa Athletics: Football page (title 'Football - University of Hawai'i at Manoa Athletics')",
@@ -190,13 +195,13 @@
       "retrieved": "2026-11-29"
     },
     {
-      "label": "MEAC 2027 membership: MEAC 2026 preseason football honors (6-team poll)",
-      "url": "https://meacsports.com/news/2026/7/20/about-the-meac-meac-announces-2026-preseason-football-honors.aspx",
+      "label": "MEAC 2026 context only (not a 2027 title-game source; D35): 2026 title clinched in the standings",
+      "url": "https://meacsports.com/news/2026/11/15/football-south-carolina-state-clinches-meac-title-howard-morgan-state-earn-week-11-wins.aspx",
       "retrieved": "2026-11-30"
     },
     {
-      "label": "MEAC 2027 title game",
-      "url": "https://meacsports.com/news/2026/11/15/football-south-carolina-state-clinches-meac-title-howard-morgan-state-earn-week-11-wins.aspx",
+      "label": "MEAC 2027 membership: MEAC 2026 preseason football honors (6-team poll)",
+      "url": "https://meacsports.com/news/2026/7/20/about-the-meac-meac-announces-2026-preseason-football-honors.aspx",
       "retrieved": "2026-11-30"
     },
     {
@@ -230,6 +235,11 @@
       "retrieved": "2026-11-30"
     },
     {
+      "label": "MVFC 2027 membership: South Dakota State, 2026 MVFC schedule announced (2026-02-20)",
+      "url": "https://gojacks.com/news/2026/2/20/football-new-2026-mvfc-schedule-announced",
+      "retrieved": "2026-11-30"
+    },
+    {
       "label": "MW 2027 membership: AP via La Nacion (Aug 2026): commissioner says MW not actively adding schools",
       "url": "https://www.lanacion.com.ar/usa/a-reshaped-mountain-west-faces-a-pivotal-season-after-5-teams-bolt-for-the-pac-12-nid21082026/",
       "retrieved": "2026-11-29"
@@ -250,6 +260,11 @@
       "retrieved": "2026-11-29"
     },
     {
+      "label": "MW 2027 membership: NBC Sports, North Dakota State moves up to FBS",
+      "url": "https://www.nbcsports.com/college-football/news/north-dakota-state-has-won-at-a-record-rate-at-the-lower-levels-the-bison-are-rumbling-into-the-fbs",
+      "retrieved": "2026-11-30"
+    },
+    {
       "label": "MW 2027 title game: News 3 Las Vegas, future of the championship game unclear (2026-11-09)",
       "url": "https://news3lv.com/sports/future-mountain-west-championship-football-game-unclear-cfp-expansion-college-sports-nevada-athletics",
       "retrieved": "2026-11-30"
@@ -265,13 +280,13 @@
       "retrieved": "2026-11-30"
     },
     {
-      "label": "NEC 2027 membership: Sports Enthusiasts 2027-28 tracker",
-      "url": "https://sportsenthusiasts.net/2026/05/23/college-sports-realignment-tracker-for-the-2027-28-academic-year/",
+      "label": "NEC 2027 membership: Stonehill joins Metro Conference effective 2027-07-01, football excluded",
+      "url": "https://stonehillskyhawks.com/news/2026/11/13/general-stonehill-to-join-metro-conference.aspx",
       "retrieved": "2026-11-30"
     },
     {
-      "label": "NEC 2027 membership: Stonehill joins Metro Conference effective 2027-07-01, football excluded",
-      "url": "https://stonehillskyhawks.com/news/2026/11/13/general-stonehill-to-join-metro-conference.aspx",
+      "label": "OVC 2026 context only (not a 2027 title-game source; D35): 2026-27 championship dates",
+      "url": "https://ovcsports.com/news/2026/7/7/general-dates-and-locations-for-2026-27-ovc-championships-set.aspx",
       "retrieved": "2026-11-30"
     },
     {
@@ -285,8 +300,8 @@
       "retrieved": "2026-11-30"
     },
     {
-      "label": "OVC 2027 title game",
-      "url": "https://ovcsports.com/news/2026/7/7/general-dates-and-locations-for-2026-27-ovc-championships-set.aspx",
+      "label": "OVC: Lindenwood and Southern Indiana earn full Division I status, active from 2025-08-01 (2025-06-23)",
+      "url": "https://ovcsports.com/news/2025/6/23/general-lindenwood-and-southern-indiana-earn-full-division-i-status.aspx",
       "retrieved": "2026-11-30"
     },
     {
@@ -335,26 +350,6 @@
       "retrieved": "2026-11-30"
     },
     {
-      "label": "Replaces Wikipedia: Merrimack is an FCS independent in 2027. Chicago State leaves independence for the NEC in 2027. Stonehill's football hom",
-      "url": "https://fbschedules.com/2027-merrimack-football-schedule/",
-      "retrieved": "2026-11-30"
-    },
-    {
-      "label": "Replaces Wikipedia: NDSU and Sacramento State moved up to FBS in 2026 (138 FBS teams is already sourced by FOX Sports and On3 in the same li",
-      "url": "https://www.nbcsports.com/college-football/news/north-dakota-state-has-won-at-a-record-rate-at-the-lower-levels-the-bison-are-rumbling-into-the-fbs",
-      "retrieved": "2026-11-30"
-    },
-    {
-      "label": "Replaces Wikipedia: Tennessee Tech moves to the SoCon in 2026. Lindenwood is fully eligible. CORRECTION: the OVC says Lindenwood became acti",
-      "url": "https://ovcsports.com/news/2025/6/23/general-lindenwood-and-southern-indiana-earn-full-division-i-status.aspx",
-      "retrieved": "2026-11-30"
-    },
-    {
-      "label": "Replaces Wikipedia: The MVFC has 9 members in 2026, playing an 8-game round robin after a membership change.",
-      "url": "https://gojacks.com/news/2026/2/20/football-new-2026-mvfc-schedule-announced",
-      "retrieved": "2026-11-30"
-    },
-    {
       "label": "SBC 2027 membership: FBSchedules: 2026 Sun Belt divisions (14 teams)",
       "url": "https://fbschedules.com/2026-sun-belt-football-schedule-announced-includes-louisiana-tech/",
       "retrieved": "2026-11-29"
@@ -380,8 +375,18 @@
       "retrieved": "2026-11-30"
     },
     {
+      "label": "SEC 2027 membership: Yahoo Sports, SEC to vote on terminating LSU's membership (vote 2026-12-03)",
+      "url": "https://sports.yahoo.com/mens-college-basketball/breaking-news/article/sec-to-vote-on-potentially-terminating-lsus-membership-amid-legal-battle-rj-luis-eligibility-saga-234123957.html",
+      "retrieved": "2026-11-30"
+    },
+    {
       "label": "SEC 2027 title game",
       "url": "https://www.secsports.com/news/2026/11/sec-football-championship-game-to-conclude-historic-35-year-run-as-college-football-playoff-expands",
+      "retrieved": "2026-11-30"
+    },
+    {
+      "label": "SoCon 2026 context only (not a 2027 title-game source; D35): 2026 players of the week",
+      "url": "https://soconsports.com/news/2026/11/23/socon-names-football-players-of-the-week.aspx",
       "retrieved": "2026-11-30"
     },
     {
@@ -395,13 +400,13 @@
       "retrieved": "2026-11-30"
     },
     {
-      "label": "SoCon 2027 title game",
-      "url": "https://soconsports.com/news/2026/11/23/socon-names-football-players-of-the-week.aspx",
+      "label": "Southland 2027 membership: FBSchedules: Southland 2026 football schedule, 10 members (2026-01-06)",
+      "url": "https://fbschedules.com/?p=221363",
       "retrieved": "2026-11-30"
     },
     {
-      "label": "Southland 2027 membership: FBSchedules: Southland 2026 football schedule, 10 members (2026-01-06)",
-      "url": "https://fbschedules.com/?p=221363",
+      "label": "Southland 2027 membership: Sports Enthusiasts (fan-run) realignment tracker for 2027-28 (2026-05-23)",
+      "url": "https://sportsenthusiasts.net/2026/05/23/college-sports-realignment-tracker-for-the-2027-28-academic-year/",
       "retrieved": "2026-11-30"
     },
     {
@@ -440,7 +445,7 @@
       "retrieved": "2026-11-30"
     },
     {
-      "label": "UAC 2027 membership: UAC: updated 2026 football schedule, 8 members (2026-04-01)",
+      "label": "UAC 2027 membership: UAC updated 2026 football schedule (2026-04-01)",
       "url": "https://uacfootball.com/news/2026/4/1/uac-announces-updated-conference-football-schedule-for-2026-season.aspx",
       "retrieved": "2026-11-30"
     },

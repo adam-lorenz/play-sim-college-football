@@ -100,10 +100,12 @@ describe('the committed 2027 universe (S3.8, register D24–D31)', () => {
     expect(result.packs.find((pack) => pack.pack === 'names-real')?.problems).toEqual([]);
   });
 
-  test('each regionId is a US state or DC code (D26)', () => {
-    const states = new Set(schools.map((school) => school.regionId));
-    for (const state of states) expect(state).toMatch(/^US-[A-Z]{2}$/);
-    expect(states.size).toBeGreaterThan(40);
+  test('each regionId is one of the 50 US states or DC (D26)', () => {
+    const states = new Set(['AL', 'AK', 'AZ', 'AR', 'CA', 'CO', 'CT', 'DE', 'FL', 'GA', 'HI', 'ID', 'IL', 'IN', 'IA', 'KS',
+      'KY', 'LA', 'ME', 'MD', 'MA', 'MI', 'MN', 'MS', 'MO', 'MT', 'NE', 'NV', 'NH', 'NJ', 'NM', 'NY', 'NC', 'ND', 'OH',
+      'OK', 'OR', 'PA', 'RI', 'SC', 'SD', 'TN', 'TX', 'UT', 'VT', 'VA', 'WA', 'WV', 'WI', 'WY', 'DC'].map((code) => 'US-' + code));
+    expect(states.size).toBe(51);
+    for (const school of schools) expect(states.has(school.regionId)).toBe(true);
   });
 
   test('school display names and short codes are unique, and optional fields stay null (D20)', () => {
@@ -115,10 +117,31 @@ describe('the committed 2027 universe (S3.8, register D24–D31)', () => {
     }
   });
 
-  test('every manifest source is dated no later than the pack was built, and none is Wikipedia', () => {
-    for (const source of manifest.sources) {
-      expect(source.retrieved <= manifest.builtOn).toBe(true);
+  test.each(['universe-2027', 'names-real'])('every %s manifest source is dated no later than the pack was built, and none is Wikipedia', (pack) => {
+    const own = readJson<PackManifest>(pack, 'manifest.json');
+    expect(own.sources.length).toBeGreaterThan(0);
+    for (const source of own.sources) {
+      expect(source.retrieved <= own.builtOn).toBe(true);
       expect(source.url).not.toMatch(/wikipedia\.org/);
+    }
+  });
+
+  test.each(['universe-2027', 'names-real'])('every URL in the research note is a %s manifest source', (pack) => {
+    const note = readFileSync(fileURLToPath(new URL('../docs/research/universe-2027-2026-11-29.md', import.meta.url)), 'utf8');
+    const cited = new Set(note.match(/https?:\/\/[^\s)\]|>"'`]+/g) ?? []);
+    const listed = new Set(readJson<PackManifest>(pack, 'manifest.json').sources.map((source) => source.url));
+    expect(cited.size).toBeGreaterThan(80);
+    expect([...cited].filter((url) => !listed.has(url))).toEqual([]);
+  });
+
+  test('no manifest label calls a pre-2027 item a 2027 title-game source for a league left unknown (D35)', () => {
+    const unknown = new Set(conferences.filter((conference) => conference.hasTitleGame === null)
+      .map((conference) => names.conferences[conference.id]!.short));
+    const fcsUnknown = [...unknown].filter((short) => !['AAC', 'CUSA', 'MAC', 'MW', 'PAC12', 'SBC'].includes(short));
+    for (const source of manifest.sources) {
+      for (const short of fcsUnknown) {
+        expect(source.label.startsWith(short + ' 2027 title game')).toBe(false);
+      }
     }
   });
 
