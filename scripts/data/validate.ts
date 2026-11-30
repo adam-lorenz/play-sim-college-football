@@ -4,8 +4,8 @@ import { Ajv2020 } from 'ajv/dist/2020.js';
 import type { ErrorObject, ValidateFunction } from 'ajv/dist/2020.js';
 import { conferenceGroupLevels, independentGroups } from '../../src/domain/packs/types.ts';
 import type { Conference, ConferenceGroup, NamePack, PackKind, PackManifest, School, SourcedValue } from '../../src/domain/packs/types.ts';
+import { plainNameProblems } from './plain-names.ts';
 import { findDuplicateKeys, packChecksum } from './json.ts';
-import { plainNameProblems } from './plain-names.ts';
 import { clearedNamesManifestSchema, contentFiles, manifestSchema, unclearedNamesManifestSchema, universeManifestSchema } from './schemas.ts';
 import type { ContentFile } from './schemas.ts';
 
@@ -450,6 +450,7 @@ export function validatePacks(directory: string, options: ValidateOptions = {}):
   validateRelationships(packs);
   const plain = packs.find((pack) => pack.pack === 'names-plain' && pack.kind === 'names');
   if (plain?.data) {
+    // Prefer the real names pack, falling back to the synthetic reference in fixture tests.
     const real = packs.find((pack) => pack.pack === 'names-real')
       ?? packs.find((pack) => pack.pack === 'names-fixture');
     if (!real || (real.data && real.kind !== 'names')) {

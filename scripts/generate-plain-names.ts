@@ -17,18 +17,18 @@ function generate(seed: string, output: string): void {
   const result = validatePack(fixtures, 'names-fixture');
   if (!result.data) throw new Error(result.problems.join('\n'));
   const reference = result.data.content['names.json'] as NamePack;
-  const namePack: NamePack = { schools: {}, conferences: {} };
-  for (const group of ['schools', 'conferences'] as const) {
+  const namePack: NamePack = { schools: {}, conferences: {}, divisions: {} };
+  for (const group of ['schools', 'conferences', 'divisions'] as const) {
     const rng = createRandom(seed).fork(group);
-    const roots = group === 'schools' ? places : ['Meridian', 'Overland'];
+    const roots = group === 'schools' ? places : group === 'divisions' ? ['Timber', 'Valley'] : ['Meridian', 'Overland'];
     const candidates = roots.flatMap((place) => terrains.map((terrain) => place + ' ' + terrain));
     for (const id of Object.keys(reference[group]).sort()) {
       if (candidates.length === 0) throw new Error('Fixture word list exhausted for ' + group);
       const place = candidates.splice(rng.int(0, candidates.length - 1), 1)[0]!;
-      const type = group === 'schools' ? rng.pick(schoolTypes) : 'Conference';
+      const type = group === 'schools' ? rng.pick(schoolTypes) : group === 'divisions' ? 'Division' : 'Conference';
       const name: ConferenceName = { display: place + ' ' + type, short: place };
       if (group === 'schools') namePack.schools[id] = { ...name, nickname: null, mascot: null, stadium: null };
-      else namePack.conferences[id] = name;
+      else namePack[group][id] = name;
     }
   }
   const problems = plainNameProblems(namePack, reference);

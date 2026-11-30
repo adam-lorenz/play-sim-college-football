@@ -66,5 +66,15 @@
       "display": "Meridian Grove Conference",
       "short": "Meridian Grove"
     }
+  },
+  "divisions": {
+    "div_001": {
+      "display": "Timber Bend Division",
+      "short": "Timber Bend"
+    },
+    "div_002": {
+      "display": "Timber Grove Division",
+      "short": "Timber Grove"
+    }
   }
 }

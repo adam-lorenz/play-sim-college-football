@@ -31,7 +31,7 @@ test('the same seed reproduces both committed files byte for byte, preserving th
   const readNames = (id: string): NamePack => JSON.parse(readFileSync(join(fixture, id, 'names.json'), 'utf8'));
   const plain = readNames('names-plain');
   const reference = readNames('names-fixture');
-  for (const group of ['schools', 'conferences'] as const) {
+  for (const group of ['schools', 'conferences', 'divisions'] as const) {
     expect(Object.keys(plain[group]).sort()).toEqual(Object.keys(reference[group]).sort());
   }
   for (const entry of Object.values(plain.schools)) {
@@ -39,25 +39,29 @@ test('the same seed reproduces both committed files byte for byte, preserving th
   }
 });
 
+function plant(pack: string, display: string) {
+  const namePath = join(scratch, pack, 'names.json');
+  const manifestPath = join(scratch, pack, 'manifest.json');
+  const names: NamePack = JSON.parse(readFileSync(namePath, 'utf8'));
+  names.schools.sch_0001!.display = display;
+  writeFileSync(namePath, JSON.stringify(names));
+  const manifest: PackManifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
+  manifest.checksum = packChecksum({ 'names.json': names });
+  writeFileSync(manifestPath, JSON.stringify(manifest));
+}
+
 test.each([
   ['fIxTuRe--sChOoL.ONE', 'collides with sch_0001'],
   ['One School Fixture Institute', 'collides with sch_0001'],
   ['Fixturé School One', 'collides with sch_0001'],
   ['Hawaii', 'collides with sch_0001', "Hawai'i"],
   ['Hawaii', 'collides with sch_0001', 'Hawai\u200bi'],
+  ['Hawaii', 'collides with sch_0001', 'Hawai\u2018i'],
+  ['Hawaii', 'collides with sch_0001', 'Hawai\u00b4i'],
+  ['Hawaii', 'collides with sch_0001', 'Hawai\u2032i'],
   ['f.s.2', 'collides with sch_0002'],
 ])('a planted collision %s fails the validator with a matching checksum', (label, reason, reference?: string) => {
   cpSync(fixture, scratch, { recursive: true });
-  function plant(pack: string, display: string) {
-    const namePath = join(scratch, pack, 'names.json');
-    const manifestPath = join(scratch, pack, 'manifest.json');
-    const names: NamePack = JSON.parse(readFileSync(namePath, 'utf8'));
-    names.schools.sch_0001!.display = display;
-    writeFileSync(namePath, JSON.stringify(names));
-    const manifest: PackManifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
-    manifest.checksum = packChecksum({ 'names.json': names });
-    writeFileSync(manifestPath, JSON.stringify(manifest));
-  }
   plant('names-plain', label);
   if (reference !== undefined) plant('names-fixture', reference);
   const result = spawnSync(process.execPath, [validator, scratch], { encoding: 'utf8' });
@@ -71,6 +75,13 @@ test.each([
   ['St Marys', "St. Mary's", true],
   ['Hawaii', 'Hawai\u00adi', true],
   ['San Jose State', 'San José State', true],
+  ['Hawaii', 'Hawai\u201bi', true],
+  ['Hawaii', 'Hawai\u02b9i', true],
+  ['Hawaii', 'Hawai\u02bdi', true],
+  ['Texas AM', 'Texas A&M', true],
+  ['Wilkesbarre', 'Wilkes-Barre', true],
+  ['F. S. 2', 'FS2', true],
+  ['F S 2', 'FS2', true],
   ['Clemson State', 'Clemson', true],
   ['Clemson Ridge State', 'Clemson', true],
   ['Western Clemson Ridge State', 'Clemson Ridge', true],
@@ -80,7 +91,24 @@ test.each([
   ['Alder State University', 'University', false],
 ])('plain label %s against reference %s: collision %s', (plain, reference, collision) => {
   const pack = (label: string): NamePack => ({
-    schools: {}, conferences: { conf_01: { display: label, short: label } },
+    schools: {}, divisions: {}, conferences: { conf_01: { display: label, short: label } },
   });
   expect(plainNameProblems(pack(plain), pack(reference))).toHaveLength(collision ? 1 : 0);
+});
+
+test.each([
+  ['duplicate', 'duplicates plain label of'],
+  ['empty', 'has an empty normalized label'],
+  ['missing reference', 'missing reference names pack'],
+])('the validator reports a planted %s problem', (variant, diagnostic) => {
+  cpSync(fixture, scratch, { recursive: true });
+  if (variant === 'missing reference') {
+    rmSync(join(scratch, 'names-fixture'), { recursive: true });
+  } else {
+    const names: NamePack = JSON.parse(readFileSync(join(scratch, 'names-plain', 'names.json'), 'utf8'));
+    plant('names-plain', variant === 'empty' ? '!!!' : names.schools.sch_0002!.display);
+  }
+  const result = validatePacks(scratch);
+  expect(result.ok).toBe(false);
+  expect(result.packs.find((pack) => pack.pack === 'names-plain')?.problems.join('\n')).toContain(diagnostic);
 });
