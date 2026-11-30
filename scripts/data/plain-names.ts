@@ -1,0 +1,56 @@
+import type { ConferenceName, NamePack } from '../../src/domain/packs/types.ts';
+
+// Generic descriptors alone do not establish a reference-name collision.
+const generic = new Set(['state', 'university', 'college', 'school', 'conference', 'of', 'the', 'and']);
+
+function tokenForms(value: string): string[][] {
+  // Remove spacing accents before compatibility folding turns them into spaces.
+  const folded = value.replace(/[\p{Cf}\u00b4\u02b9\u02bb-\u02bd]/gu, '')
+    .normalize('NFKD').replace(/\p{M}/gu, '').normalize('NFKC').toLowerCase();
+  const split = folded.match(/[\p{L}\p{N}]+/gu) ?? [];
+  const joined = folded.replace(/[^\p{L}\p{N}\s]/gu, '').trim().split(/\s+/u).filter(Boolean);
+  // Join runs of standalone initials, including the digit in fixture codes like F. S. 2.
+  const initials = joined.join(' ').replace(/(?<!\S)(?:[\p{L}\p{N}] )+[\p{L}\p{N}](?!\S)/gu,
+    (run) => run.replaceAll(' ', '')).split(' ').filter(Boolean);
+  return [split, joined, initials];
+}
+
+function overlaps(left: string[], right: string[]): boolean {
+  if (left.join(' ') === right.join(' ')) return true;
+  const a = new Set(left);
+  const b = new Set(right);
+  const shared = [...b].filter((word) => a.has(word));
+  if (!shared.some((word) => !generic.has(word))) return false;
+  if (shared.length === b.size) return true;
+  // Strict majority of distinct tokens across both labels (Jaccard > 1/2).
+  return 2 * shared.length > a.size + b.size - shared.length;
+}
+
+function labels(pack: NamePack) {
+  const entries: [string, ConferenceName][] = [...Object.entries(pack.schools), ...Object.entries(pack.conferences)];
+  return entries.flatMap(([id, entry]) =>
+    [...new Set([entry.display, entry.short])].map((name) => ({ id, name, forms: tokenForms(name) })));
+}
+
+export function plainNameProblems(plain: NamePack, reference: NamePack): string[] {
+  const reserved = labels(reference);
+  const owners = new Map<string, string>();
+  const problems: string[] = [];
+  for (const { id, name, forms } of labels(plain)) {
+    const keys = new Set(forms.map((words) => words.join(' ')));
+    if (keys.has('')) problems.push(id + ' has an empty normalized label ' + JSON.stringify(name));
+    for (const key of keys) {
+      const owner = owners.get(key);
+      if (owner !== undefined && owner !== id) {
+        problems.push(id + ' duplicates plain label of ' + owner + ': ' + name);
+        break;
+      }
+    }
+    for (const key of keys) owners.set(key, id);
+    const match = reserved.find((other) =>
+      forms.some((left) => other.forms.some((right) => overlaps(left, right))));
+    if (match) problems.push(id + ' label ' + JSON.stringify(name) + ' collides with '
+      + match.id + ' ' + JSON.stringify(match.name));
+  }
+  return problems;
+}

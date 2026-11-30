@@ -1,0 +1,80 @@
+{
+  "schools": {
+    "sch_0001": {
+      "display": "Sable Ridge State",
+      "short": "Sable Ridge",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0002": {
+      "display": "Sable Harbor University",
+      "short": "Sable Harbor",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0003": {
+      "display": "Alder Bend State",
+      "short": "Alder Bend",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0004": {
+      "display": "Alder Ridge University",
+      "short": "Alder Ridge",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0005": {
+      "display": "Linden Harbor College",
+      "short": "Linden Harbor",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0006": {
+      "display": "Juniper Ridge College",
+      "short": "Juniper Ridge",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0007": {
+      "display": "Copper Grove College",
+      "short": "Copper Grove",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0008": {
+      "display": "Copper Ridge State",
+      "short": "Copper Ridge",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    }
+  },
+  "conferences": {
+    "con_001": {
+      "display": "Meridian Harbor Conference",
+      "short": "Meridian Harbor"
+    },
+    "con_002": {
+      "display": "Meridian Grove Conference",
+      "short": "Meridian Grove"
+    }
+  },
+  "divisions": {
+    "div_001": {
+      "display": "Timber Bend Division",
+      "short": "Timber Bend"
+    },
+    "div_002": {
+      "display": "Timber Grove Division",
+      "short": "Timber Grove"
+    }
+  }
+}

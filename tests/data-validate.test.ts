@@ -23,6 +23,7 @@ describe('the committed fixtures (S3.1 done-when)', () => {
     expect(result.ok).toBe(true);
     expect(result.packs.map(({ pack, kind }) => [pack, kind])).toEqual([
       ['names-fixture', 'names'],
+      ['names-plain', 'names'],
       ['universe-fixture', 'universe'],
     ]);
   });
@@ -44,7 +45,7 @@ describe('the committed fixtures (S3.1 done-when)', () => {
   test('the CLI exits 0 on the valid fixture and 1 on a broken one', () => {
     const pass = spawnSync(process.execPath, [cli, join(fixtures, 'valid')], { encoding: 'utf8' });
     expect(pass.status).toBe(0);
-    expect(pass.stdout).toContain('DATA VALIDATE PASS (2 packs)');
+    expect(pass.stdout).toContain('DATA VALIDATE PASS (3 packs)');
 
     const fail = spawnSync(process.execPath, [cli, join(fixtures, 'unknown-field')], { encoding: 'utf8' });
     expect(fail.status).toBe(1);
@@ -140,6 +141,11 @@ describe('validator rules on a scratch copy of the valid fixture', () => {
   test('a single school in a conference passes with a matching declared count', () => {
     editContent('universe-fixture', 'schools.json', (value) => (value as unknown[]).slice(0, 1));
     editManifest('universe-fixture', (manifest) => { manifest.expectedSchoolCount = 1; });
+    editContent('names-plain', 'names.json', (value) => {
+      const names = value as { schools: Record<string, unknown> };
+      names.schools = { sch_0001: names.schools.sch_0001 };
+      return names;
+    });
     editContent('names-fixture', 'names.json', (value) => {
       const names = value as { schools: Record<string, unknown> };
       names.schools = { sch_0001: names.schools.sch_0001 };
@@ -384,9 +390,11 @@ describe('validator rules on a scratch copy of the valid fixture', () => {
       editSchools((schools) => {
         schools.slice(4).forEach((school, index) => { school.divisionId = ids[index % ids.length]; });
       });
-      editNames((names) => {
-        for (const id of ids) names.divisions[id] = { display: 'Fixture Division ' + id, short: id };
-      });
+      for (const pack of ['names-fixture', 'names-plain']) {
+        editNames((names) => {
+          for (const id of ids) names.divisions[id] = { display: 'Fixture Division ' + id, short: id };
+        }, pack);
+      }
     }
 
     test('the valid fixture has a conference with two divisions and one with none', () => {
@@ -409,7 +417,9 @@ describe('validator rules on a scratch copy of the valid fixture', () => {
         Object.assign(conferences[0]!, { group: 'fbsIndependent', hasTitleGame: false, divisions: [] });
       });
       editSchools((schools) => { schools.slice(0, 4).forEach((school) => { school.divisionId = null; }); });
-      editNames((names) => { names.divisions = {}; });
+      for (const pack of ['names-fixture', 'names-plain']) {
+        editNames((names) => { names.divisions = {}; }, pack);
+      }
       expect(problems()).toEqual([]);
       expect(problems(true)).toEqual([]);
     });
@@ -538,11 +548,11 @@ describe('validator rules on a scratch copy of the valid fixture', () => {
 
       const pass = spawnSync(process.execPath, [cli, root], { encoding: 'utf8' });
       expect(pass.status).toBe(0);
-      expect(pass.stdout).toContain('DATA VALIDATE PASS (2 packs)');
+      expect(pass.stdout).toContain('DATA VALIDATE PASS (3 packs)');
       const fail = spawnSync(process.execPath, [cli, '--release', root], { encoding: 'utf8' });
       expect(fail.status).toBe(1);
       expect(fail.stdout).toContain('FAIL ' + conferencesFile + 'con_002' + releaseNull);
-      expect(fail.stdout).toContain('DATA VALIDATE --release FAIL (2 problems, 2 packs)');
+      expect(fail.stdout).toContain('DATA VALIDATE --release FAIL (2 problems, 3 packs)');
     });
 
     test.each([true, false])('a known title game (%s) passes --release', (hasTitleGame) => {
@@ -615,7 +625,7 @@ describe('validator rules on a scratch copy of the valid fixture', () => {
       const result = spawnSync(process.execPath, [cli, '--release', root], { encoding: 'utf8' });
       expect(result.status).toBe(1);
       expect(result.stdout).not.toContain('PASS names-fixture');
-      expect(result.stdout).toContain('DATA VALIDATE --release FAIL (6 problems, 2 packs)');
+      expect(result.stdout).toContain('DATA VALIDATE --release FAIL (6 problems, 3 packs)');
     });
 
     test('a pack whose only problem is an unknown title game hands over no data under --release', () => {
@@ -623,6 +633,7 @@ describe('validator rules on a scratch copy of the valid fixture', () => {
       const result = validatePacks(root, { release: true });
       expect(result.packs.map((pack) => [pack.pack, pack.problems.length, pack.data === undefined])).toEqual([
         ['names-fixture', 0, false],
+        ['names-plain', 0, false],
         ['universe-fixture', 1, true],
       ]);
       expect(validatePacks(root).packs.every((pack) => pack.data !== undefined)).toBe(true);
