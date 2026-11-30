@@ -1,0 +1,121 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { describe, expect, test } from 'vitest';
+import { loadPacks } from '../scripts/data/load.ts';
+import { validatePacks } from '../scripts/data/validate.ts';
+import type { Conference, NamePack, PackManifest, School } from '../src/domain/packs/types.ts';
+
+const packs = fileURLToPath(new URL('../data/packs/', import.meta.url));
+
+function readJson<T>(...path: string[]): T {
+  return JSON.parse(readFileSync(join(packs, ...path), 'utf8')) as T;
+}
+
+const schools = readJson<School[]>('universe-2027', 'schools.json');
+const conferences = readJson<Conference[]>('universe-2027', 'conferences.json');
+const manifest = readJson<Extract<PackManifest, { kind: 'universe' }>>('universe-2027', 'manifest.json');
+const names = readJson<NamePack>('names-real', 'names.json');
+
+function conferenceIdNamed(display: string): string {
+  const entry = Object.entries(names.conferences).find(([, name]) => name.display === display);
+  if (!entry) throw new Error('no conference named ' + display);
+  return entry[0];
+}
+
+describe('the committed 2027 universe (S3.8, register D24–D31)', () => {
+  test('universe-2027 and names-real pass pnpm data:validate', () => {
+    const result = validatePacks(packs);
+    for (const pack of ['universe-2027', 'names-real']) {
+      expect(result.packs.find((entry) => entry.pack === pack)?.problems).toEqual([]);
+    }
+  });
+
+  test('266 schools: 138 FBS and 128 FCS, matching the declared count', () => {
+    expect(schools).toHaveLength(266);
+    expect(manifest.expectedSchoolCount).toBe(266);
+    expect(schools.filter((school) => school.level === 'FBS')).toHaveLength(138);
+    expect(schools.filter((school) => school.level === 'FCS')).toHaveLength(128);
+  });
+
+  test('every conference has the researched 2027 member count', () => {
+    const counts = Object.fromEntries(conferences.map((conference) => [
+      names.conferences[conference.id]!.short,
+      schools.filter((school) => school.conferenceId === conference.id).length,
+    ]));
+    expect(counts).toEqual({
+      ACC: 17, AAC: 15, B12: 16, B1G: 18, CUSA: 10, 'FBS IND': 2, MAC: 13, MW: 10, PAC12: 8, SEC: 16, SBC: 13,
+      'Big Sky': 13, 'CAA Football': 13, 'FCS IND': 1, Ivy: 8, MEAC: 6, MVFC: 9, NEC: 9, OVC: 8, PL: 10, PFL: 11,
+      SoCon: 10, Southland: 10, SWAC: 12, UAC: 8,
+    });
+  });
+
+  test('groups follow D24 and D30: Power 4, Group of 6, independents, FCS', () => {
+    const byGroup = (group: Conference['group']) => conferences
+      .filter((conference) => conference.group === group)
+      .map((conference) => names.conferences[conference.id]!.short)
+      .sort();
+    expect(byGroup('power4')).toEqual(['ACC', 'B12', 'B1G', 'SEC']);
+    expect(byGroup('group6')).toEqual(['AAC', 'CUSA', 'MAC', 'MW', 'PAC12', 'SBC']);
+    expect(byGroup('fbsIndependent')).toEqual(['FBS IND']);
+    expect(byGroup('fcsIndependent')).toEqual(['FCS IND']);
+    expect(byGroup('fcs')).toHaveLength(13);
+  });
+
+  test('only the Sun Belt and the SWAC have divisions, East and West', () => {
+    const withDivisions = conferences.filter((conference) => conference.divisions.length > 0);
+    expect(withDivisions.map((conference) => names.conferences[conference.id]!.short).sort()).toEqual(['SBC', 'SWAC']);
+    for (const conference of withDivisions) {
+      expect(conference.divisions.map((division) => names.divisions[division.id]!.display)).toEqual(['East', 'West']);
+    }
+    const swac = conferenceIdNamed('Southwestern Athletic Conference');
+    const sizes = conferences.find((conference) => conference.id === swac)!.divisions
+      .map((division) => schools.filter((school) => school.divisionId === division.id).length);
+    expect(sizes).toEqual([6, 6]);
+  });
+
+  test('title games: Power 4 none (final 2026), SWAC yes, Group of 6 not yet announced (D31)', () => {
+    const titleGame = (conference: Conference) => [names.conferences[conference.id]!.short, conference.hasTitleGame];
+    const table = Object.fromEntries(conferences.map(titleGame));
+    for (const short of ['ACC', 'B12', 'B1G', 'SEC', 'FBS IND', 'FCS IND']) expect(table[short]).toBe(false);
+    for (const short of ['AAC', 'CUSA', 'MAC', 'MW', 'PAC12', 'SBC']) expect(table[short]).toBeNull();
+    expect(table['SWAC']).toBe(true);
+  });
+
+  test('--release fails on exactly the unannounced title games in this universe', () => {
+    const result = validatePacks(packs, { release: true });
+    const expected = conferences
+      .filter((conference) => conference.hasTitleGame === null)
+      .map((conference) => 'universe-2027/conferences.json: ' + conference.id
+        + ' hasTitleGame is null (--release needs every title game announced and sourced)');
+    expect(expected).toHaveLength(6);
+    expect(result.packs.find((pack) => pack.pack === 'universe-2027')?.problems).toEqual(expected);
+  });
+
+  test('each regionId is a US state or DC code (D26)', () => {
+    const states = new Set(schools.map((school) => school.regionId));
+    for (const state of states) expect(state).toMatch(/^US-[A-Z]{2}$/);
+    expect(states.size).toBeGreaterThan(40);
+  });
+
+  test('school display names and short codes are unique, and optional fields stay null (D20)', () => {
+    const entries = Object.values(names.schools);
+    expect(new Set(entries.map((entry) => entry.display)).size).toBe(entries.length);
+    expect(new Set(entries.map((entry) => entry.short)).size).toBe(entries.length);
+    for (const entry of entries) {
+      expect([entry.nickname, entry.mascot, entry.stadium]).toEqual([null, null, null]);
+    }
+  });
+
+  test('every manifest source is dated no later than the pack was built', () => {
+    for (const source of manifest.sources) {
+      expect(source.retrieved <= manifest.builtOn).toBe(true);
+    }
+  });
+
+  test('loadPacks returns both packs', () => {
+    const loaded = loadPacks(packs);
+    expect(loaded.universes['universe-2027']?.schools).toHaveLength(266);
+    expect(Object.keys(loaded.names['names-real']?.schools ?? {})).toHaveLength(266);
+  });
+});
