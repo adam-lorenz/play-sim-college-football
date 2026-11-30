@@ -29,10 +29,10 @@ data/packs/rules-2027/rules.json
 School      { id: "sch_0001", level: "FBS" | "FCS", conferenceId: "con_001", divisionId: null | "div_001", regionId: "US-OH" }   // regionId: campus state (D26)
 Conference  { id: "con_001", level: "FBS" | "FCS", group: "power4" | "group6" | "fbsIndependent" | "fcs" | "fcsIndependent", hasTitleGame: null | boolean, divisions: [{ id: "div_001" }] }   // D30; hasTitleGame null = not yet announced (D31), sourced (D24)
 NameEntry   { display: string, short: string, nickname: null | string, mascot: null | string, stadium: null | string }
-NamePack    { schools: Record<SchoolId, NameEntry>, conferences: Record<ConferenceId, {display, short}> }
+NamePack    { schools: Record<SchoolId, NameEntry>, conferences: Record<ConferenceId, {display, short}>, divisions: Record<DivisionId, {display, short}> }
 RulesPack   { seasonWeeks, regularSeasonGames, byesPerTeam, rosterLimit, … ; playoff: { field, autoBids } }
 ```
-- **Ids are stable and never reused or renumbered.** A school's id is its identity for ever, even if it changes conference or name. Ids match `^sch_[0-9]{4}$` and `^con_[0-9]{3}$`.
+- **Ids are stable and never reused or renumbered.** A school's id is its identity for ever, even if it changes conference or name. Ids match `^sch_[0-9]{4}$`, `^con_[0-9]{3}$` and `^div_[0-9]{3}$`.
 - No `tier` or other starting-strength field (register D23). Starting strength is a separate design decision, keyed by school id when it is made.
 - Optional fields (`nickname`, `mascot`, `stadium`) are `null` by default and **must stay `null` until counsel clears them** (D20); a validator rule fails if any is non-null in the shipped pack unless the manifest has `"cleared": true` with a note and date.
 - **Rules pack values are sourced.** Each value carries its source and retrieval date. Values not yet sourced are `null`, and the validator fails any `null` when run with `--release`, so nothing ships on a guess. Verified facts so far: the FBS season is 14 weeks with 12 games and two byes starting 2027 (NCAA, June 2026); playoff size is 12 in 2026 and **24 from 2027-28**, the format the game models (D24; NCAA.com, Nov 11 2026).
