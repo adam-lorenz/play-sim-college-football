@@ -1,5 +1,5 @@
 import type { JSONSchemaType } from 'ajv/dist/2020.js';
-import { conferenceGroups, conferenceIdPattern, divisionIdPattern, levels, packKinds, schoolIdPattern } from '../../src/domain/packs/types.ts';
+import { conferenceGroups, conferenceIdPattern, divisionIdPattern, levels, packKinds, regionIdPattern, schoolIdPattern } from '../../src/domain/packs/types.ts';
 import type {
   Conference,
   ConferenceName,
@@ -108,7 +108,7 @@ const schoolSchema: JSONSchemaType<School> = {
     level: { type: 'string', enum: [...levels] },
     conferenceId: { type: 'string', pattern: conferenceIdPattern },
     divisionId: divisionIdOrNull,
-    regionId: text,
+    regionId: { type: 'string', pattern: regionIdPattern },
   },
 };
 

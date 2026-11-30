@@ -32,10 +32,10 @@ describe('loadPacks on the valid fixture', () => {
       'sch_0001', 'sch_0002', 'sch_0003', 'sch_0004', 'sch_0005', 'sch_0006', 'sch_0007', 'sch_0008',
     ]);
     expect(universe?.schools[0]).toEqual({
-      id: 'sch_0001', level: 'FBS', conferenceId: 'con_001', divisionId: 'div_001', regionId: 'region-a',
+      id: 'sch_0001', level: 'FBS', conferenceId: 'con_001', divisionId: 'div_001', regionId: 'US-OH',
     });
     expect(universe?.schools[4]).toEqual({
-      id: 'sch_0005', level: 'FCS', conferenceId: 'con_002', divisionId: null, regionId: 'region-a',
+      id: 'sch_0005', level: 'FCS', conferenceId: 'con_002', divisionId: null, regionId: 'US-OH',
     });
     expect(universe?.conferences).toEqual([
       { id: 'con_001', level: 'FBS', group: 'power4', hasTitleGame: true, divisions: [{ id: 'div_001' }, { id: 'div_002' }] },

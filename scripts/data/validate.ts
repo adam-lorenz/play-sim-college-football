@@ -165,27 +165,41 @@ function rulesProblems(rules: unknown, release: boolean, builtOn: string | undef
 
 /**
  * Checks on a schema-valid `conferences.json` that JSON Schema cannot express:
- * each group belongs to the conference's level (register D30); independents have
- * no divisions and no title game (register D27); division ids are unique across
- * every conference in the universe; and, in release mode, no title game is still
- * unknown (register D31).
+ * each group belongs to the conference's level (register D30); independents sit
+ * in one pseudo-conference per level, with no divisions and no title game
+ * (register D27); division ids are unique across every conference in the
+ * universe; and, in release mode, no title game is still unknown (register D31).
+ *
+ * The release-only problems are returned apart (`release`) so the caller can
+ * report them without skipping the universe's cross-pack checks.
  */
-function conferenceProblems(conferences: Conference[], release: boolean): string[] {
+function conferenceProblems(conferences: Conference[], release: boolean): { problems: string[]; release: string[] } {
   const problems: string[] = [];
+  const releaseProblems: string[] = [];
   const divisions = new Map<string, string>();
+  const independents = new Map<ConferenceGroup, string>();
   conferences.forEach((conference, index) => {
     const groupLevel = conferenceGroupLevels[conference.group];
     if (conference.level !== groupLevel) {
       problems.push(conference.id + ' group ' + conference.group + ' is ' + groupLevel + ', but its level is ' + conference.level);
     }
     const independent = (independentGroups as readonly ConferenceGroup[]).includes(conference.group);
+    if (independent) {
+      const first = independents.get(conference.group);
+      if (first === undefined) {
+        independents.set(conference.group, conference.id);
+      } else {
+        problems.push(conference.id + ' group ' + conference.group + ' repeats ' + first
+          + ': independents sit in one pseudo-conference per level');
+      }
+    }
     if (independent && conference.divisions.length > 0) {
       problems.push(conference.id + ' group ' + conference.group + ' is independent and must have no divisions');
     }
     if (independent && conference.hasTitleGame !== false) {
       problems.push(conference.id + ' group ' + conference.group + ' is independent and must have hasTitleGame false');
     } else if (release && conference.hasTitleGame === null) {
-      problems.push(conference.id + ' hasTitleGame is null (--release needs every title game announced and sourced)');
+      releaseProblems.push(conference.id + ' hasTitleGame is null (--release needs every title game announced and sourced)');
     }
     conference.divisions.forEach((division, position) => {
       const at = '/' + index + '/divisions/' + position;
@@ -197,7 +211,7 @@ function conferenceProblems(conferences: Conference[], release: boolean): string
       }
     });
   });
-  return problems;
+  return { problems, release: releaseProblems };
 }
 
 function validateManifest(pack: string, manifest: unknown, problems: string[]): manifest is PackManifest {
@@ -235,6 +249,23 @@ function validateManifest(pack: string, manifest: unknown, problems: string[]): 
 
 /** Validate one pack directory against its manifest and its kind's schemas. */
 export function validatePack(directory: string, pack: string, options: ValidateOptions = {}): PackResult {
+  const release: string[] = [];
+  return withReleaseProblems(checkPack(directory, pack, options, release), release);
+}
+
+/** Add release-only problems to a pack's result; a pack with any problem hands over no data. */
+function withReleaseProblems(result: PackResult, release: readonly string[]): PackResult {
+  result.problems.push(...release);
+  if (result.problems.length > 0) delete result.data;
+  return result;
+}
+
+/**
+ * `validatePack` without its release-only problems, which go to `releaseProblems`
+ * (already labelled) instead, so that in `validatePacks` a universe whose only
+ * problems are release-only still reaches the cross-pack checks.
+ */
+function checkPack(directory: string, pack: string, options: ValidateOptions, releaseProblems: string[]): PackResult {
   const problems: string[] = [];
   const root = join(directory, pack);
   const entries = readdirSync(root, { withFileTypes: true });
@@ -299,8 +330,9 @@ export function validatePack(directory: string, pack: string, options: ValidateO
       }
     }
     if (kind === 'universe' && file.name === 'conferences.json' && problems.length === before) {
-      problems.push(...conferenceProblems(data.value as Conference[], options.release === true)
-        .map((problem) => label + ': ' + problem));
+      const found = conferenceProblems(data.value as Conference[], options.release === true);
+      problems.push(...found.problems.map((problem) => label + ': ' + problem));
+      releaseProblems.push(...found.release.map((problem) => label + ': ' + problem));
     }
     if (kind === 'rules' && problems.length === before) {
       problems.push(...rulesProblems(data.value, options.release === true,
@@ -396,11 +428,15 @@ export function validatePacks(directory: string, options: ValidateOptions = {}):
   }
   const problems: string[] = [];
   const packs: PackResult[] = [];
+  const release = new Map<PackResult, string[]>();
   const entries = readdirSync(directory, { withFileTypes: true })
     .sort((left, right) => left.name < right.name ? -1 : 1);
   for (const entry of entries) {
     if (entry.isDirectory()) {
-      packs.push(validatePack(directory, entry.name, options));
+      const packRelease: string[] = [];
+      const result = checkPack(directory, entry.name, options, packRelease);
+      packs.push(result);
+      release.set(result, packRelease);
     } else {
       problems.push(entry.name + ': unexpected file in the packs directory (each data pack is a directory)');
     }
@@ -408,7 +444,10 @@ export function validatePacks(directory: string, options: ValidateOptions = {}):
   if (packs.length === 0 && problems.length === 0) {
     problems.push(directory + ': no data packs found');
   }
+  // Release-only problems (unknown title games) are added after the cross-pack
+  // checks, so --release never hides a problem a normal run would report.
   validateRelationships(packs);
+  for (const pack of packs) withReleaseProblems(pack, release.get(pack) ?? []);
   const ok = problems.length === 0 && packs.every((pack) => pack.problems.length === 0);
   return { packs, problems, ok };
 }

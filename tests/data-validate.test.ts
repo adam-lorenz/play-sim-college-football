@@ -189,7 +189,7 @@ describe('validator rules on a scratch copy of the valid fixture', () => {
 
   test('a content edit without a new checksum fails', () => {
     const schools = readJson('universe-fixture', 'schools.json') as Array<Record<string, unknown>>;
-    schools[0]!.regionId = 'region-z';
+    schools[0]!.regionId = 'US-TX';
     writeJson(schools, 'universe-fixture', 'schools.json');
     expect(problems()).toEqual([
       expect.stringMatching(/^universe-fixture\/manifest\.json: checksum sha256:[0-9a-f]{64} does not match the content, which hashes to sha256:[0-9a-f]{64}$/),
@@ -316,7 +316,7 @@ describe('validator rules on a scratch copy of the valid fixture', () => {
       'universe-fixture/conferences.json: /1 duplicate id "con_001" (first at /0)',
       'universe-fixture/schools.json: /0/level must be one of "FBS", "FCS"',
       'universe-fixture/schools.json: /1/conferenceId must match pattern "^con_[0-9]{3}$"',
-      'universe-fixture/schools.json: /2/regionId must NOT have fewer than 1 characters',
+      'universe-fixture/schools.json: /2/regionId must match pattern "^US-[A-Z]{2}$"',
       'universe-fixture/schools.json: /3 missing field "regionId"',
     ]);
   });
@@ -498,7 +498,7 @@ describe('validator rules on a scratch copy of the valid fixture', () => {
       // With the universe itself broken, its divisions are unknown, so unknown names are not judged.
       editSchools((schools) => { schools[0]!.regionId = ''; });
       expect(problems()).toEqual([
-        'universe-fixture/schools.json: /0/regionId must NOT have fewer than 1 characters',
+        'universe-fixture/schools.json: /0/regionId must match pattern "^US-[A-Z]{2}$"',
       ]);
     });
 
@@ -550,6 +550,79 @@ describe('validator rules on a scratch copy of the valid fixture', () => {
       const expected = messages.map((message) => conferencesFile + message);
       expect(problems()).toEqual(expected);
       expect(problems(true)).toEqual(expected);
+    });
+
+    test('one independents pseudo-conference per level passes', () => {
+      editConferences((conferences) => {
+        conferences.push(
+          { id: 'con_003', level: 'FBS', group: 'fbsIndependent', hasTitleGame: false, divisions: [] },
+          { id: 'con_004', level: 'FCS', group: 'fcsIndependent', hasTitleGame: false, divisions: [] },
+        );
+      });
+      expect(problems()).toEqual([]);
+      expect(problems(true)).toEqual([]);
+    });
+
+    test.each([
+      ['FBS', 'fbsIndependent'],
+      ['FCS', 'fcsIndependent'],
+    ])('a second %s independents pseudo-conference (%s) fails', (level, group) => {
+      editConferences((conferences) => {
+        conferences.push(
+          { id: 'con_003', level, group, hasTitleGame: false, divisions: [] },
+          { id: 'con_004', level, group, hasTitleGame: false, divisions: [] },
+        );
+      });
+      expect(problems()).toEqual([
+        conferencesFile + 'con_004 group ' + group + ' repeats con_003: independents sit in one pseudo-conference per level',
+      ]);
+    });
+
+    test('--release still reports every cross-pack problem alongside an unknown title game', () => {
+      editConferences((conferences) => { conferences[1]!.hasTitleGame = null; });
+      editSchools((schools) => {
+        schools[0]!.divisionId = 'div_009';
+        schools[5]!.conferenceId = 'con_999';
+      });
+      editNames((names) => {
+        delete names.schools.sch_0002;
+        delete names.divisions.div_002;
+        names.divisions.div_077 = { display: 'Stray Division', short: 'STR' };
+      });
+      const normal = [
+        'names-fixture/names.json: missing school sch_0002',
+        'names-fixture/names.json: missing division div_002',
+        'names-fixture/names.json: unknown division div_077',
+        schoolsFile + 'sch_0001 division div_009 is not a division of con_001 (its divisions are div_001, div_002)',
+        schoolsFile + 'sch_0006 references unknown conference con_999',
+      ];
+      expect(problems()).toEqual(normal);
+      expect(problems(true)).toEqual([...normal, conferencesFile + 'con_002' + releaseNull]);
+
+      const result = spawnSync(process.execPath, [cli, '--release', root], { encoding: 'utf8' });
+      expect(result.status).toBe(1);
+      expect(result.stdout).not.toContain('PASS names-fixture');
+      expect(result.stdout).toContain('DATA VALIDATE --release FAIL (6 problems, 2 packs)');
+    });
+
+    test('a pack whose only problem is an unknown title game hands over no data under --release', () => {
+      editConferences((conferences) => { conferences[0]!.hasTitleGame = null; });
+      const result = validatePacks(root, { release: true });
+      expect(result.packs.map((pack) => [pack.pack, pack.problems.length, pack.data === undefined])).toEqual([
+        ['names-fixture', 0, false],
+        ['universe-fixture', 1, true],
+      ]);
+      expect(validatePacks(root).packs.every((pack) => pack.data !== undefined)).toBe(true);
+    });
+
+    test.each(['US-OH', 'US-TX', 'US-DC'])('a regionId that is a US state code (%s) passes', (regionId) => {
+      editSchools((schools) => { schools[0]!.regionId = regionId; });
+      expect(problems()).toEqual([]);
+    });
+
+    test.each(['OH', 'us-oh', 'US-Ohio', 'CA-ON', 'US-O', 'region-a'])('a regionId that is not a US state code (%s) fails', (regionId) => {
+      editSchools((schools) => { schools[0]!.regionId = regionId; });
+      expect(problems()).toEqual([schoolsFile + '/0/regionId must match pattern "^US-[A-Z]{2}$"']);
     });
 
     test('an FBS independent with divisions and a title game fails', () => {

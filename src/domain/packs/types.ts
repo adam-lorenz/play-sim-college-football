@@ -21,6 +21,8 @@ export type DivisionId = string;
 export const schoolIdPattern = '^sch_[0-9]{4}$';
 export const conferenceIdPattern = '^con_[0-9]{3}$';
 export const divisionIdPattern = '^div_[0-9]{3}$';
+/** A school's `regionId`: its campus's US state as an ISO 3166-2 code, such as `US-OH` (register D26). */
+export const regionIdPattern = '^US-[A-Z]{2}$';
 
 export const levels = ['FBS', 'FCS'] as const;
 export type Level = typeof levels[number];
