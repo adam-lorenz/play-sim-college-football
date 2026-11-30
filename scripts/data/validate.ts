@@ -5,6 +5,7 @@ import type { ErrorObject, ValidateFunction } from 'ajv/dist/2020.js';
 import { conferenceGroupLevels, independentGroups } from '../../src/domain/packs/types.ts';
 import type { Conference, ConferenceGroup, NamePack, PackKind, PackManifest, School, SourcedValue } from '../../src/domain/packs/types.ts';
 import { findDuplicateKeys, packChecksum } from './json.ts';
+import { plainNameProblems } from './plain-names.ts';
 import { clearedNamesManifestSchema, contentFiles, manifestSchema, unclearedNamesManifestSchema, universeManifestSchema } from './schemas.ts';
 import type { ContentFile } from './schemas.ts';
 
@@ -447,6 +448,18 @@ export function validatePacks(directory: string, options: ValidateOptions = {}):
   // Release-only problems (unknown title games) are added after the cross-pack
   // checks, so --release never hides a problem a normal run would report.
   validateRelationships(packs);
+  const plain = packs.find((pack) => pack.pack === 'names-plain' && pack.kind === 'names');
+  if (plain?.data) {
+    const real = packs.find((pack) => pack.pack === 'names-real')
+      ?? packs.find((pack) => pack.pack === 'names-fixture');
+    if (!real || (real.data && real.kind !== 'names')) {
+      plain.problems.push('names-plain: missing reference names pack');
+    } else if (real.data) {
+      const problems = plainNameProblems(plain.data.content['names.json'] as NamePack, real.data.content['names.json'] as NamePack);
+      plain.problems.push(...problems.map((problem) => 'names-plain/names.json: ' + problem));
+    }
+    if (plain.problems.length > 0) delete plain.data;
+  }
   for (const pack of packs) withReleaseProblems(pack, release.get(pack) ?? []);
   const ok = problems.length === 0 && packs.every((pack) => pack.problems.length === 0);
   return { packs, problems, ok };

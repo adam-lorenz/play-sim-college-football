@@ -23,6 +23,7 @@ describe('the committed fixtures (S3.1 done-when)', () => {
     expect(result.ok).toBe(true);
     expect(result.packs.map(({ pack, kind }) => [pack, kind])).toEqual([
       ['names-fixture', 'names'],
+      ['names-plain', 'names'],
       ['universe-fixture', 'universe'],
     ]);
   });
@@ -44,7 +45,7 @@ describe('the committed fixtures (S3.1 done-when)', () => {
   test('the CLI exits 0 on the valid fixture and 1 on a broken one', () => {
     const pass = spawnSync(process.execPath, [cli, join(fixtures, 'valid')], { encoding: 'utf8' });
     expect(pass.status).toBe(0);
-    expect(pass.stdout).toContain('DATA VALIDATE PASS (2 packs)');
+    expect(pass.stdout).toContain('DATA VALIDATE PASS (3 packs)');
 
     const fail = spawnSync(process.execPath, [cli, join(fixtures, 'unknown-field')], { encoding: 'utf8' });
     expect(fail.status).toBe(1);
@@ -140,6 +141,11 @@ describe('validator rules on a scratch copy of the valid fixture', () => {
   test('a single school in a conference passes with a matching declared count', () => {
     editContent('universe-fixture', 'schools.json', (value) => (value as unknown[]).slice(0, 1));
     editManifest('universe-fixture', (manifest) => { manifest.expectedSchoolCount = 1; });
+    editContent('names-plain', 'names.json', (value) => {
+      const names = value as { schools: Record<string, unknown> };
+      names.schools = { sch_0001: names.schools.sch_0001 };
+      return names;
+    });
     editContent('names-fixture', 'names.json', (value) => {
       const names = value as { schools: Record<string, unknown> };
       names.schools = { sch_0001: names.schools.sch_0001 };
