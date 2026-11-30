@@ -4,7 +4,8 @@ import type { ConferenceName, NamePack } from '../../src/domain/packs/types.ts';
 const generic = new Set(['state', 'university', 'college', 'school', 'conference', 'of', 'the', 'and']);
 
 function tokens(value: string): string[] {
-  const folded = value.normalize('NFKD').replace(/\p{M}/gu, '').normalize('NFKC').toLowerCase();
+  const folded = value.normalize('NFKD').replace(/\p{M}/gu, '').normalize('NFKC').toLowerCase()
+    .replace(/[\p{Cf}'’ʻʼ`]/gu, '');
   // Treat dotted initials such as F.S.2 as an abbreviation, preserving ordinary word boundaries.
   const initials = folded.replace(/(?<![\p{L}\p{N}])(?:[\p{L}\p{N}]\.)+[\p{L}\p{N}](?![\p{L}\p{N}])/gu,
     (match) => match.replaceAll('.', ''));

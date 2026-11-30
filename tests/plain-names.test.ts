@@ -43,17 +43,23 @@ test.each([
   ['fIxTuRe--sChOoL.ONE', 'collides with sch_0001'],
   ['One School Fixture Institute', 'collides with sch_0001'],
   ['Fixturé School One', 'collides with sch_0001'],
+  ['Hawaii', 'collides with sch_0001', "Hawai'i"],
+  ['Hawaii', 'collides with sch_0001', 'Hawai\u200bi'],
   ['f.s.2', 'collides with sch_0002'],
-])('a planted collision %s fails the validator with a matching checksum', (label, reason) => {
+])('a planted collision %s fails the validator with a matching checksum', (label, reason, reference?: string) => {
   cpSync(fixture, scratch, { recursive: true });
-  const namePath = join(scratch, 'names-plain', 'names.json');
-  const manifestPath = join(scratch, 'names-plain', 'manifest.json');
-  const names: NamePack = JSON.parse(readFileSync(namePath, 'utf8'));
-  names.schools.sch_0001!.display = label;
-  writeFileSync(namePath, JSON.stringify(names));
-  const manifest: PackManifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
-  manifest.checksum = packChecksum({ 'names.json': names });
-  writeFileSync(manifestPath, JSON.stringify(manifest));
+  function plant(pack: string, display: string) {
+    const namePath = join(scratch, pack, 'names.json');
+    const manifestPath = join(scratch, pack, 'manifest.json');
+    const names: NamePack = JSON.parse(readFileSync(namePath, 'utf8'));
+    names.schools.sch_0001!.display = display;
+    writeFileSync(namePath, JSON.stringify(names));
+    const manifest: PackManifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
+    manifest.checksum = packChecksum({ 'names.json': names });
+    writeFileSync(manifestPath, JSON.stringify(manifest));
+  }
+  plant('names-plain', label);
+  if (reference !== undefined) plant('names-fixture', reference);
   const result = spawnSync(process.execPath, [validator, scratch], { encoding: 'utf8' });
   expect(result.status).toBe(1);
   expect(result.stdout + result.stderr).toContain(reason);
@@ -61,6 +67,9 @@ test.each([
 });
 
 test.each([
+  ['Hawaii', 'Hawaiʻi', true],
+  ['St Marys', "St. Mary's", true],
+  ['Hawaii', 'Hawai\u00adi', true],
   ['San Jose State', 'San José State', true],
   ['Clemson State', 'Clemson', true],
   ['Clemson Ridge State', 'Clemson', true],
