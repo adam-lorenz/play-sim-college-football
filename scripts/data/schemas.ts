@@ -1,8 +1,9 @@
 import type { JSONSchemaType } from 'ajv/dist/2020.js';
-import { conferenceIdPattern, levels, packKinds, schoolIdPattern } from '../../src/domain/packs/types.ts';
+import { conferenceGroups, conferenceIdPattern, divisionIdPattern, levels, packKinds, regionIdPattern, schoolIdPattern } from '../../src/domain/packs/types.ts';
 import type {
   Conference,
   ConferenceName,
+  Division,
   LevelRules,
   NameEntry,
   NamePack,
@@ -32,6 +33,8 @@ export const checksumPattern = '^sha256:[0-9a-f]{64}$';
 
 const text = { type: 'string', minLength: 1 } as const;
 const optionalText: JSONSchemaType<string | null> = { type: 'string', minLength: 1, nullable: true };
+const divisionIdOrNull: JSONSchemaType<string | null> = { type: 'string', pattern: divisionIdPattern, nullable: true };
+const booleanOrNull: JSONSchemaType<boolean | null> = { type: 'boolean', nullable: true };
 
 const sourceSchema: JSONSchemaType<PackSource> = {
   type: 'object',
@@ -99,23 +102,37 @@ export const clearedNamesManifestSchema: JSONSchemaType<Extract<PackManifest, { 
 const schoolSchema: JSONSchemaType<School> = {
   type: 'object',
   additionalProperties: false,
-  required: ['id', 'level', 'conferenceId', 'regionId'],
+  required: ['id', 'level', 'conferenceId', 'divisionId', 'regionId'],
   properties: {
     id: { type: 'string', pattern: schoolIdPattern },
     level: { type: 'string', enum: [...levels] },
     conferenceId: { type: 'string', pattern: conferenceIdPattern },
-    regionId: text,
+    divisionId: divisionIdOrNull,
+    regionId: { type: 'string', pattern: regionIdPattern },
   },
 };
 
+const divisionSchema: JSONSchemaType<Division> = {
+  type: 'object',
+  additionalProperties: false,
+  required: ['id'],
+  properties: {
+    id: { type: 'string', pattern: divisionIdPattern },
+  },
+};
+
+// Group/level agreement, independents' rules, universe-wide division id
+// uniqueness and school divisions are cross-checks in validate.ts.
 const conferenceSchema: JSONSchemaType<Conference> = {
   type: 'object',
   additionalProperties: false,
-  required: ['id', 'level', 'hasTitleGame'],
+  required: ['id', 'level', 'group', 'hasTitleGame', 'divisions'],
   properties: {
     id: { type: 'string', pattern: conferenceIdPattern },
     level: { type: 'string', enum: [...levels] },
-    hasTitleGame: { type: 'boolean' },
+    group: { type: 'string', enum: [...conferenceGroups] },
+    hasTitleGame: booleanOrNull,
+    divisions: { type: 'array', items: divisionSchema },
   },
 };
 
@@ -161,7 +178,7 @@ export const namesSchema: JSONSchemaType<NamePack> = {
   $id: base + 'names/names.json',
   type: 'object',
   additionalProperties: false,
-  required: ['schools', 'conferences'],
+  required: ['schools', 'conferences', 'divisions'],
   properties: {
     schools: {
       type: 'object',
@@ -172,6 +189,12 @@ export const namesSchema: JSONSchemaType<NamePack> = {
     conferences: {
       type: 'object',
       propertyNames: { pattern: conferenceIdPattern },
+      required: [],
+      additionalProperties: conferenceNameSchema,
+    },
+    divisions: {
+      type: 'object',
+      propertyNames: { pattern: divisionIdPattern },
       required: [],
       additionalProperties: conferenceNameSchema,
     },

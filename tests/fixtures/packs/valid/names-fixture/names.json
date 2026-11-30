@@ -12,5 +12,9 @@
   "conferences": {
     "con_001": { "display": "Fixture Upper Conference", "short": "FUC" },
     "con_002": { "display": "Fixture Lower Conference", "short": "FLC" }
+  },
+  "divisions": {
+    "div_001": { "display": "Fixture Upper East Division", "short": "FUE" },
+    "div_002": { "display": "Fixture Upper West Division", "short": "FUW" }
   }
 }

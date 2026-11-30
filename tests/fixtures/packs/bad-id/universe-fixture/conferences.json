@@ -1,4 +1,4 @@
 [
-  { "id": "con_001", "level": "FBS", "hasTitleGame": true },
-  { "id": "con_002", "level": "FCS", "hasTitleGame": false }
+  { "id": "con_001", "level": "FBS", "group": "power4", "hasTitleGame": true, "divisions": [{ "id": "div_001" }, { "id": "div_002" }] },
+  { "id": "con_002", "level": "FCS", "group": "fcs", "hasTitleGame": false, "divisions": [] }
 ]

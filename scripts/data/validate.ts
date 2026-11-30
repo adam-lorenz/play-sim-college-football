@@ -2,7 +2,8 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { Ajv2020 } from 'ajv/dist/2020.js';
 import type { ErrorObject, ValidateFunction } from 'ajv/dist/2020.js';
-import type { Conference, NamePack, PackKind, PackManifest, School, SourcedValue } from '../../src/domain/packs/types.ts';
+import { conferenceGroupLevels, independentGroups } from '../../src/domain/packs/types.ts';
+import type { Conference, ConferenceGroup, NamePack, PackKind, PackManifest, School, SourcedValue } from '../../src/domain/packs/types.ts';
 import { findDuplicateKeys, packChecksum } from './json.ts';
 import { clearedNamesManifestSchema, contentFiles, manifestSchema, unclearedNamesManifestSchema, universeManifestSchema } from './schemas.ts';
 import type { ContentFile } from './schemas.ts';
@@ -25,7 +26,8 @@ export interface PackResult {
 export interface ValidateOptions {
   /**
    * Release mode (`pnpm data:validate --release`): also fail any `null` in a rules
-   * pack, so no rules value ships unsourced (PRD-03 §3.2, register R1).
+   * pack, so no rules value ships unsourced (PRD-03 §3.2, register R1), and any
+   * conference title game not yet announced (`hasTitleGame: null`, register D31).
    */
   release?: boolean;
 }
@@ -161,6 +163,57 @@ function rulesProblems(rules: unknown, release: boolean, builtOn: string | undef
   return [];
 }
 
+/**
+ * Checks on a schema-valid `conferences.json` that JSON Schema cannot express:
+ * each group belongs to the conference's level (register D30); independents sit
+ * in one pseudo-conference per level with no title game (register D27), and
+ * with no divisions, which follows from D27; division ids are unique across every conference in the
+ * universe; and, in release mode, no title game is still unknown (register D31).
+ *
+ * The release-only problems are returned apart (`release`) so the caller can
+ * report them without skipping the universe's cross-pack checks.
+ */
+function conferenceProblems(conferences: Conference[], release: boolean): { problems: string[]; release: string[] } {
+  const problems: string[] = [];
+  const releaseProblems: string[] = [];
+  const divisions = new Map<string, string>();
+  const independents = new Map<ConferenceGroup, string>();
+  conferences.forEach((conference, index) => {
+    const groupLevel = conferenceGroupLevels[conference.group];
+    if (conference.level !== groupLevel) {
+      problems.push(conference.id + ' group ' + conference.group + ' is ' + groupLevel + ', but its level is ' + conference.level);
+    }
+    const independent = (independentGroups as readonly ConferenceGroup[]).includes(conference.group);
+    if (independent) {
+      const first = independents.get(conference.group);
+      if (first === undefined) {
+        independents.set(conference.group, conference.id);
+      } else {
+        problems.push(conference.id + ' group ' + conference.group + ' repeats ' + first
+          + ': independents sit in one pseudo-conference per level');
+      }
+    }
+    if (independent && conference.divisions.length > 0) {
+      problems.push(conference.id + ' group ' + conference.group + ' is independent and must have no divisions');
+    }
+    if (independent && conference.hasTitleGame !== false) {
+      problems.push(conference.id + ' group ' + conference.group + ' is independent and must have hasTitleGame false');
+    } else if (release && conference.hasTitleGame === null) {
+      releaseProblems.push(conference.id + ' hasTitleGame is null (--release needs every title game announced and sourced)');
+    }
+    conference.divisions.forEach((division, position) => {
+      const at = '/' + index + '/divisions/' + position;
+      const first = divisions.get(division.id);
+      if (first === undefined) {
+        divisions.set(division.id, at);
+      } else {
+        problems.push(at + ' duplicate division id ' + JSON.stringify(division.id) + ' (first at ' + first + ')');
+      }
+    });
+  });
+  return { problems, release: releaseProblems };
+}
+
 function validateManifest(pack: string, manifest: unknown, problems: string[]): manifest is PackManifest {
   const label = pack + '/' + manifestFile;
   const fields = manifest as { kind?: unknown; cleared?: unknown } | null;
@@ -196,6 +249,23 @@ function validateManifest(pack: string, manifest: unknown, problems: string[]): 
 
 /** Validate one pack directory against its manifest and its kind's schemas. */
 export function validatePack(directory: string, pack: string, options: ValidateOptions = {}): PackResult {
+  const release: string[] = [];
+  return withReleaseProblems(checkPack(directory, pack, options, release), release);
+}
+
+/** Add release-only problems to a pack's result; a pack with any problem hands over no data. */
+function withReleaseProblems(result: PackResult, release: readonly string[]): PackResult {
+  result.problems.push(...release);
+  if (result.problems.length > 0) delete result.data;
+  return result;
+}
+
+/**
+ * `validatePack` without its release-only problems, which go to `releaseProblems`
+ * (already labelled) instead, so that in `validatePacks` a universe whose only
+ * problems are release-only still reaches the cross-pack checks.
+ */
+function checkPack(directory: string, pack: string, options: ValidateOptions, releaseProblems: string[]): PackResult {
   const problems: string[] = [];
   const root = join(directory, pack);
   const entries = readdirSync(root, { withFileTypes: true });
@@ -259,6 +329,11 @@ export function validatePack(directory: string, pack: string, options: ValidateO
         }
       }
     }
+    if (kind === 'universe' && file.name === 'conferences.json' && problems.length === before) {
+      const found = conferenceProblems(data.value as Conference[], options.release === true);
+      problems.push(...found.problems.map((problem) => label + ': ' + problem));
+      releaseProblems.push(...found.release.map((problem) => label + ': ' + problem));
+    }
     if (kind === 'rules' && problems.length === before) {
       problems.push(...rulesProblems(data.value, options.release === true,
         manifestValid ? (manifest.value as PackManifest).builtOn : undefined).map((problem) => label + ': ' + problem));
@@ -277,9 +352,14 @@ export function validatePack(directory: string, pack: string, options: ValidateO
   return { pack, kind, problems, data: { manifest: manifest.value as PackManifest, content } };
 }
 
-/** Cross-check already parsed, individually valid packs. Each universe owns its conference IDs. */
+/**
+ * Cross-check already parsed, individually valid packs. Each universe owns its
+ * conference and division ids; every names pack must name every school and
+ * division of every universe.
+ */
 function validateRelationships(packs: PackResult[]): void {
   const schoolIds = new Set<string>();
+  const divisionIds = new Set<string>();
   const universes = packs.filter((pack) => pack.kind === 'universe');
   const haveCompleteUniverse = universes.length > 0 && universes.every((pack) => pack.data !== undefined);
   for (const pack of packs) {
@@ -287,19 +367,33 @@ function validateRelationships(packs: PackResult[]): void {
     if (!data || data.manifest.kind !== 'universe') continue;
     const schools = data.content['schools.json'] as School[];
     const conferences = data.content['conferences.json'] as Conference[];
-    const levelsById = new Map(conferences.map((conference) => [conference.id, conference.level]));
+    const conferencesById = new Map(conferences.map((conference) => [conference.id, conference]));
+    for (const conference of conferences) {
+      for (const division of conference.divisions) divisionIds.add(division.id);
+    }
     if (schools.length !== data.manifest.expectedSchoolCount) {
       pack.problems.push(pack.pack + '/manifest.json: expectedSchoolCount ' + data.manifest.expectedSchoolCount
         + ' differs from schools.json count ' + schools.length);
     }
     for (const school of schools) {
       schoolIds.add(school.id);
-      const level = levelsById.get(school.conferenceId);
+      const conference = conferencesById.get(school.conferenceId);
       const label = pack.pack + '/schools.json: ' + school.id;
-      if (level === undefined) {
+      if (conference === undefined) {
         pack.problems.push(label + ' references unknown conference ' + school.conferenceId);
-      } else if (school.level !== level) {
-        pack.problems.push(label + ' level ' + school.level + ' differs from ' + school.conferenceId + ' level ' + level);
+        continue;
+      }
+      if (school.level !== conference.level) {
+        pack.problems.push(label + ' level ' + school.level + ' differs from ' + school.conferenceId + ' level ' + conference.level);
+      }
+      const divisions = conference.divisions.map((division) => division.id);
+      if (divisions.length === 0 && school.divisionId !== null) {
+        pack.problems.push(label + ' division ' + school.divisionId + ' must be null: ' + school.conferenceId + ' has no divisions');
+      } else if (divisions.length > 0 && school.divisionId === null) {
+        pack.problems.push(label + ' has no division, but ' + school.conferenceId + ' has divisions ' + divisions.join(', '));
+      } else if (school.divisionId !== null && !divisions.includes(school.divisionId)) {
+        pack.problems.push(label + ' division ' + school.divisionId + ' is not a division of ' + school.conferenceId
+          + ' (its divisions are ' + divisions.join(', ') + ')');
       }
     }
   }
@@ -310,9 +404,15 @@ function validateRelationships(packs: PackResult[]): void {
     for (const id of schoolIds) {
       if (!Object.hasOwn(names.schools, id)) pack.problems.push(pack.pack + '/names.json: missing school ' + id);
     }
+    for (const id of divisionIds) {
+      if (!Object.hasOwn(names.divisions, id)) pack.problems.push(pack.pack + '/names.json: missing division ' + id);
+    }
     if (haveCompleteUniverse) {
       for (const id of Object.keys(names.schools).sort()) {
         if (!schoolIds.has(id)) pack.problems.push(pack.pack + '/names.json: unknown school ' + id);
+      }
+      for (const id of Object.keys(names.divisions).sort()) {
+        if (!divisionIds.has(id)) pack.problems.push(pack.pack + '/names.json: unknown division ' + id);
       }
     }
   }
@@ -328,11 +428,15 @@ export function validatePacks(directory: string, options: ValidateOptions = {}):
   }
   const problems: string[] = [];
   const packs: PackResult[] = [];
+  const release = new Map<PackResult, string[]>();
   const entries = readdirSync(directory, { withFileTypes: true })
     .sort((left, right) => left.name < right.name ? -1 : 1);
   for (const entry of entries) {
     if (entry.isDirectory()) {
-      packs.push(validatePack(directory, entry.name, options));
+      const packRelease: string[] = [];
+      const result = checkPack(directory, entry.name, options, packRelease);
+      packs.push(result);
+      release.set(result, packRelease);
     } else {
       problems.push(entry.name + ': unexpected file in the packs directory (each data pack is a directory)');
     }
@@ -340,7 +444,10 @@ export function validatePacks(directory: string, options: ValidateOptions = {}):
   if (packs.length === 0 && problems.length === 0) {
     problems.push(directory + ': no data packs found');
   }
+  // Release-only problems (unknown title games) are added after the cross-pack
+  // checks, so --release never hides a problem a normal run would report.
   validateRelationships(packs);
+  for (const pack of packs) withReleaseProblems(pack, release.get(pack) ?? []);
   const ok = problems.length === 0 && packs.every((pack) => pack.problems.length === 0);
   return { packs, problems, ok };
 }

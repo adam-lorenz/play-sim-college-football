@@ -12,12 +12,44 @@ export type PackKind = typeof packKinds[number];
 export type SchoolId = string;
 /** Stable conference id, `^con_[0-9]{3}$`. Never reused or renumbered. */
 export type ConferenceId = string;
+/**
+ * Stable division id, `^div_[0-9]{3}$`, unique across the whole universe (not
+ * only within its conference). Never reused or renumbered.
+ */
+export type DivisionId = string;
 
 export const schoolIdPattern = '^sch_[0-9]{4}$';
 export const conferenceIdPattern = '^con_[0-9]{3}$';
+export const divisionIdPattern = '^div_[0-9]{3}$';
+/** A school's `regionId`: its campus's US state as an ISO 3166-2 code, such as `US-OH` (register D26). */
+export const regionIdPattern = '^US-[A-Z]{2}$';
 
 export const levels = ['FBS', 'FCS'] as const;
 export type Level = typeof levels[number];
+
+/**
+ * A conference's group (register D30): Power 4, Group of 6 (the D24 bid groups),
+ * FBS independent, FCS, or FCS independent. Independents sit in one
+ * pseudo-conference per level (register D27).
+ */
+export const conferenceGroups = ['power4', 'group6', 'fbsIndependent', 'fcs', 'fcsIndependent'] as const;
+export type ConferenceGroup = typeof conferenceGroups[number];
+
+/** The level each group belongs to (register D30). A conference's `level` must match its group's. */
+export const conferenceGroupLevels: Readonly<Record<ConferenceGroup, Level>> = Object.freeze({
+  power4: 'FBS',
+  group6: 'FBS',
+  fbsIndependent: 'FBS',
+  fcs: 'FCS',
+  fcsIndependent: 'FCS',
+});
+
+/**
+ * The independents' pseudo-conferences (register D27). D27 says they have no
+ * title game; having no divisions follows from D27 (an independent has no
+ * conference to split) rather than being stated in it.
+ */
+export const independentGroups = ['fbsIndependent', 'fcsIndependent'] as const satisfies readonly ConferenceGroup[];
 
 /** Where a pack's data came from, and when it was retrieved (`YYYY-MM-DD`). */
 export interface PackSource {
@@ -54,16 +86,36 @@ export type PackManifest = PackManifestFields & (
  */
 export interface School {
   id: SchoolId;
+  /** The school's subdivision, FBS or FCS (register D30). Equal to its conference's level. */
   level: Level;
   conferenceId: ConferenceId;
+  /**
+   * The school's division within its conference (register D30): one of that
+   * conference's `divisions` when it has any, otherwise `null`.
+   */
+  divisionId: DivisionId | null;
+  /** The campus's US state as an ISO 3166-2 code, such as `US-OH` (register D26). */
   regionId: string;
+}
+
+/** One of a conference's sourced 2027 football divisions (register D30). Its name lives in each names pack. */
+export interface Division {
+  id: DivisionId;
 }
 
 export interface Conference {
   id: ConferenceId;
   level: Level;
-  /** Whether the real conference plays a title game in 2027-28; sourced and dated (register D24). */
-  hasTitleGame: boolean;
+  /** Register D30; must belong to `level` (see `conferenceGroupLevels`). */
+  group: ConferenceGroup;
+  /**
+   * Whether the real conference plays a title game in 2027-28; sourced and dated
+   * (register D24). `null` means not yet announced (register D31), never a guess;
+   * `pnpm data:validate --release` fails on it. Independents are always `false`.
+   */
+  hasTitleGame: boolean | null;
+  /** The conference's sourced 2027 football divisions, if any (register D30). Independents have none. */
+  divisions: Division[];
 }
 
 /** `universe` pack content: `schools.json` and `conferences.json`. */
@@ -89,10 +141,12 @@ export interface ConferenceName {
   short: string;
 }
 
-/** `names` pack content: `names.json`. */
+/** `names` pack content: `names.json`. Every names pack names every school and division in the universe. */
 export interface NamePack {
   schools: Record<SchoolId, NameEntry>;
   conferences: Record<ConferenceId, ConferenceName>;
+  /** Division names, in the same `{ display, short }` shape as conference names. */
+  divisions: Record<DivisionId, ConferenceName>;
 }
 
 /**
