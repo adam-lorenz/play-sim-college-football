@@ -6,7 +6,8 @@ import { validatePacks } from './data/validate.ts';
  * `pnpm data:validate [--release] [packs-dir]`: validate every data pack in
  * `packs-dir` (default `data/packs`) against its schema. Exit 0 only if every
  * pack passes. `--release` also fails any `null` in a rules pack, so nothing
- * ships before every rules value is sourced and dated (PRD-03 §3.2).
+ * ships before every rules value is sourced and dated (PRD-03 §3.2), and any
+ * conference title game not yet announced (`hasTitleGame: null`, register D31).
  */
 const args = process.argv.slice(2);
 const release = args.includes('--release');

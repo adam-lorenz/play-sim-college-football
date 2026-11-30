@@ -31,15 +31,24 @@ describe('loadPacks on the valid fixture', () => {
     expect(universe?.schools.map((school) => school.id)).toEqual([
       'sch_0001', 'sch_0002', 'sch_0003', 'sch_0004', 'sch_0005', 'sch_0006', 'sch_0007', 'sch_0008',
     ]);
-    expect(universe?.schools[4]).toEqual({ id: 'sch_0005', level: 'FCS', conferenceId: 'con_002', regionId: 'region-a' });
+    expect(universe?.schools[0]).toEqual({
+      id: 'sch_0001', level: 'FBS', conferenceId: 'con_001', divisionId: 'div_001', regionId: 'region-a',
+    });
+    expect(universe?.schools[4]).toEqual({
+      id: 'sch_0005', level: 'FCS', conferenceId: 'con_002', divisionId: null, regionId: 'region-a',
+    });
     expect(universe?.conferences).toEqual([
-      { id: 'con_001', level: 'FBS', hasTitleGame: true },
-      { id: 'con_002', level: 'FCS', hasTitleGame: false },
+      { id: 'con_001', level: 'FBS', group: 'power4', hasTitleGame: true, divisions: [{ id: 'div_001' }, { id: 'div_002' }] },
+      { id: 'con_002', level: 'FCS', group: 'fcs', hasTitleGame: false, divisions: [] },
     ]);
 
     expect(Object.keys(packs.names)).toEqual(['names-fixture']);
     expect(Object.keys(packs.names['names-fixture']?.schools ?? {})).toHaveLength(8);
     expect(packs.names['names-fixture']?.conferences.con_002).toEqual({ display: 'Fixture Lower Conference', short: 'FLC' });
+    expect(packs.names['names-fixture']?.divisions).toEqual({
+      div_001: { display: 'Fixture Upper East Division', short: 'FUE' },
+      div_002: { display: 'Fixture Upper West Division', short: 'FUW' },
+    });
   });
 
   test('every object and array it returns is frozen', () => {
@@ -54,6 +63,9 @@ describe('loadPacks on the valid fixture', () => {
     ['push to the schools list', () => { (packs.universes['universe-fixture']!.schools as unknown[]).push({}); }],
     ['replace a school in the list', () => { (packs.universes['universe-fixture']!.schools as unknown[])[0] = {}; }],
     ['sort the conferences list in place', () => { (packs.universes['universe-fixture']!.conferences as unknown[]).reverse(); }],
+    ['push to a conference\'s divisions', () => { (packs.universes['universe-fixture']!.conferences[0]!.divisions as unknown[]).push({ id: 'div_009' }); }],
+    ['change a school\'s division', () => { (packs.universes['universe-fixture']!.schools[0] as { divisionId: string | null }).divisionId = null; }],
+    ['change a division name', () => { (packs.names['names-fixture']!.divisions.div_001 as { display: string }).display = 'X'; }],
     ['change a display name', () => { (packs.names['names-fixture']!.schools.sch_0001 as { display: string }).display = 'X'; }],
     ['set a cleared-only field', () => { (packs.names['names-fixture']!.schools.sch_0001 as { nickname: string | null }).nickname = 'X'; }],
     ['delete a name entry', () => { delete (packs.names['names-fixture']!.schools as Record<string, unknown>).sch_0001; }],
@@ -97,6 +109,7 @@ describe('loadPacks refuses anything the validator fails', () => {
     ['missing-manifest', 'universe-fixture: missing manifest.json'],
     ['wrong-kind', 'universe-fixture/manifest.json: /kind must be one of "universe", "names", "rules", "engine", "calibration", "people-names"'],
     ['unknown-field', 'universe-fixture/schools.json: /1 unknown field "tier"'],
+    ['uncleared-nickname', 'names-example/names.json: /schools/sch_0001/nickname must be null without documented clearance'],
   ])('the %s fixture throws a PackLoadError with its problem', (fixture, problem) => {
     const directory = join(fixtures, fixture);
     let error: unknown;
@@ -192,6 +205,7 @@ describe('resolveName', () => {
     const plain: NamePack = {
       schools: { sch_0042: { display: 'North Ridge State', short: 'NRS', nickname: null, mascot: null, stadium: null } },
       conferences: {},
+      divisions: {},
     };
     expect(resolveName(plain, 'sch_0042').short).toBe('NRS');
     expect(() => resolveName(plain, 'sch_0043')).toThrow('resolveName: unknown school id "sch_0043"');

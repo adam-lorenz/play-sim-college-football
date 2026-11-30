@@ -33,6 +33,7 @@ describe('the committed fixtures (S3.1 done-when)', () => {
     ['missing-manifest', 'universe-fixture: missing manifest.json'],
     ['wrong-kind', 'universe-fixture/manifest.json: /kind must be one of "universe", "names", "rules", "engine", "calibration", "people-names"'],
     ['unknown-field', 'universe-fixture/schools.json: /1 unknown field "tier"'],
+    ['uncleared-nickname', 'names-example/names.json: /schools/sch_0001/nickname must be null without documented clearance'],
   ])('the hand-broken %s fixture fails with exactly its own problem', (fixture, problem) => {
     const result = validatePacks(join(fixtures, fixture));
     expect(result.ok).toBe(false);
@@ -99,8 +100,8 @@ describe('validator rules on a scratch copy of the valid fixture', () => {
     writeJson(manifest, pack, 'manifest.json');
   }
 
-  function problems(): string[] {
-    return allProblems(validatePacks(root));
+  function problems(release = false): string[] {
+    return allProblems(validatePacks(root, { release }));
   }
 
   test.each(['nickname', 'mascot', 'stadium'] as const)('%s needs clearance in its own manifest', (field) => {
@@ -156,12 +157,13 @@ describe('validator rules on a scratch copy of the valid fixture', () => {
   });
 
   test.each([
-    ['con_999', 'sch_0001 references unknown conference con_999'],
-    ['con_002', 'sch_0001 level FBS differs from con_002 level FCS'],
-  ])('checks conference reference and level for %s', (conferenceId, message) => {
+    ['con_999', 'div_001', 'sch_0001 references unknown conference con_999'],
+    ['con_002', null, 'sch_0001 level FBS differs from con_002 level FCS'],
+  ])('checks conference reference and level for %s', (conferenceId, divisionId, message) => {
     editContent('universe-fixture', 'schools.json', (value) => {
       const schools = value as Array<Record<string, unknown>>;
       schools[0]!.conferenceId = conferenceId;
+      schools[0]!.divisionId = divisionId;
       return schools;
     });
     expect(problems()).toEqual(['universe-fixture/schools.json: ' + message]);
@@ -344,6 +346,220 @@ describe('validator rules on a scratch copy of the valid fixture', () => {
     mkdirSync(empty);
     expect(allProblems(validatePacks(empty))).toEqual([empty + ': no data packs found']);
   });
+  describe('universe groups, divisions and title games (register D26–D31, S3.8a)', () => {
+    type Fields = Record<string, unknown>;
+    type Names = { schools: Record<string, unknown>; conferences: Record<string, unknown>; divisions: Record<string, unknown> };
+    const conferencesFile = 'universe-fixture/conferences.json: ';
+    const schoolsFile = 'universe-fixture/schools.json: ';
+    const releaseNull = ' hasTitleGame is null (--release needs every title game announced and sourced)';
+
+    function editConferences(edit: (conferences: Fields[]) => void): void {
+      editContent('universe-fixture', 'conferences.json', (value) => { edit(value as Fields[]); return value; });
+    }
+
+    function editSchools(edit: (schools: Fields[]) => void): void {
+      editContent('universe-fixture', 'schools.json', (value) => { edit(value as Fields[]); return value; });
+    }
+
+    function editNames(edit: (names: Names) => void, pack = 'names-fixture'): void {
+      editContent(pack, 'names.json', (value) => { edit(value as Names); return value; });
+    }
+
+    /** Give con_002 (FCS, no divisions) the divisions `ids`, its four schools in turn, and names for each. */
+    function divideLowerConference(...ids: string[]): void {
+      editConferences((conferences) => { conferences[1]!.divisions = ids.map((id) => ({ id })); });
+      editSchools((schools) => {
+        schools.slice(4).forEach((school, index) => { school.divisionId = ids[index % ids.length]; });
+      });
+      editNames((names) => {
+        for (const id of ids) names.divisions[id] = { display: 'Fixture Division ' + id, short: id };
+      });
+    }
+
+    test('the valid fixture has a conference with two divisions and one with none', () => {
+      const conferences = readJson('universe-fixture', 'conferences.json') as Array<{ divisions: unknown[] }>;
+      expect(conferences.map((conference) => conference.divisions.length)).toEqual([2, 0]);
+      expect(problems()).toEqual([]);
+      expect(problems(true)).toEqual([]);
+    });
+
+    test.each([
+      [0, 'group6'],
+      [1, 'fcsIndependent'],
+    ])('a group that belongs to the conference level passes (conference %i, %s)', (index, group) => {
+      editConferences((conferences) => { conferences[index]!.group = group; });
+      expect(problems()).toEqual([]);
+    });
+
+    test('an FBS independent pseudo-conference with no divisions and no title game passes', () => {
+      editConferences((conferences) => {
+        Object.assign(conferences[0]!, { group: 'fbsIndependent', hasTitleGame: false, divisions: [] });
+      });
+      editSchools((schools) => { schools.slice(0, 4).forEach((school) => { school.divisionId = null; }); });
+      editNames((names) => { names.divisions = {}; });
+      expect(problems()).toEqual([]);
+      expect(problems(true)).toEqual([]);
+    });
+
+    test.each([
+      [1, 'power4', 'con_002 group power4 is FBS, but its level is FCS'],
+      [1, 'group6', 'con_002 group group6 is FBS, but its level is FCS'],
+      [1, 'fbsIndependent', 'con_002 group fbsIndependent is FBS, but its level is FCS'],
+      [0, 'fcs', 'con_001 group fcs is FCS, but its level is FBS'],
+    ])('a group from the other level fails (conference %i, %s)', (index, group, message) => {
+      editConferences((conferences) => { conferences[index]!.group = group; });
+      expect(problems()).toEqual([conferencesFile + message]);
+    });
+
+    test('group and divisions are required, and the group is one of the five', () => {
+      editConferences((conferences) => {
+        conferences[0]!.group = 'independent';
+        delete conferences[1]!.group;
+        delete conferences[1]!.divisions;
+      });
+      expect(problems()).toEqual([
+        conferencesFile + '/0/group must be one of "power4", "group6", "fbsIndependent", "fcs", "fcsIndependent"',
+        conferencesFile + '/1 missing field "group"',
+        conferencesFile + '/1 missing field "divisions"',
+      ]);
+    });
+
+    test('division and school division ids match the pattern, and a division record has only its id', () => {
+      editConferences((conferences) => { conferences[0]!.divisions = [{ id: 'div_1' }, { id: 'div_002', name: 'x' }]; });
+      editSchools((schools) => {
+        schools[0]!.divisionId = 'DIV_001';
+        delete schools[1]!.divisionId;
+      });
+      expect(problems()).toEqual([
+        conferencesFile + '/0/divisions/0/id must match pattern "^div_[0-9]{3}$"',
+        conferencesFile + '/0/divisions/1 unknown field "name"',
+        schoolsFile + '/0/divisionId must match pattern "^div_[0-9]{3}$"',
+        schoolsFile + '/1 missing field "divisionId"',
+      ]);
+    });
+
+    test('distinct division ids in two conferences pass', () => {
+      divideLowerConference('div_003', 'div_004');
+      expect(problems()).toEqual([]);
+    });
+
+    test('a division id repeated inside one conference fails', () => {
+      editConferences((conferences) => { conferences[0]!.divisions = [{ id: 'div_001' }, { id: 'div_001' }]; });
+      expect(problems()).toEqual([conferencesFile + '/0/divisions/1 duplicate division id "div_001" (first at /0/divisions/0)']);
+    });
+
+    test('a division id repeated across two conferences fails', () => {
+      divideLowerConference('div_003');
+      editConferences((conferences) => { conferences[1]!.divisions = [{ id: 'div_003' }, { id: 'div_002' }]; });
+      expect(problems()).toEqual([conferencesFile + '/1/divisions/1 duplicate division id "div_002" (first at /0/divisions/1)']);
+    });
+
+    test('a school in a conference without divisions must have a null division', () => {
+      editSchools((schools) => { schools[4]!.divisionId = 'div_001'; });
+      expect(problems()).toEqual([schoolsFile + 'sch_0005 division div_001 must be null: con_002 has no divisions']);
+    });
+
+    test('a school in a conference with divisions must name one', () => {
+      editSchools((schools) => { schools[0]!.divisionId = null; });
+      expect(problems()).toEqual([schoolsFile + 'sch_0001 has no division, but con_001 has divisions div_001, div_002']);
+    });
+
+    test('a school moving to its conference\'s other division passes', () => {
+      editSchools((schools) => { schools[0]!.divisionId = 'div_002'; });
+      expect(problems()).toEqual([]);
+    });
+
+    test.each([
+      ['div_003', 'a division owned by another conference'],
+      ['div_009', 'a division no conference has'],
+    ])('a school naming %s (%s) fails', (divisionId) => {
+      divideLowerConference('div_003');
+      editSchools((schools) => { schools[0]!.divisionId = divisionId; });
+      expect(problems()).toEqual([
+        schoolsFile + 'sch_0001 division ' + divisionId + ' is not a division of con_001 (its divisions are div_001, div_002)',
+      ]);
+    });
+
+    test('every names pack names every division', () => {
+      cpSync(path('names-fixture'), path('second-names'), { recursive: true });
+      editManifest('second-names', (manifest) => { manifest.id = 'second-names'; });
+      editNames((names) => { delete names.divisions.div_002; }, 'second-names');
+      expect(problems()).toEqual(['second-names/names.json: missing division div_002']);
+      editNames((names) => { delete names.divisions.div_001; });
+      expect(problems()).toEqual([
+        'names-fixture/names.json: missing division div_001',
+        'second-names/names.json: missing division div_002',
+      ]);
+    });
+
+    test('names for a division outside the universe fail once the universe is complete', () => {
+      editNames((names) => { names.divisions.div_009 = { display: 'Nowhere Division', short: 'NWD' }; });
+      expect(problems()).toEqual(['names-fixture/names.json: unknown division div_009']);
+      // With the universe itself broken, its divisions are unknown, so unknown names are not judged.
+      editSchools((schools) => { schools[0]!.regionId = ''; });
+      expect(problems()).toEqual([
+        'universe-fixture/schools.json: /0/regionId must NOT have fewer than 1 characters',
+      ]);
+    });
+
+    test('division name keys match the division pattern and use the conference name shape', () => {
+      editNames((names) => {
+        names.divisions.div_1 = { display: 'X', short: 'X' };
+        names.divisions.div_002 = { display: 'X' };
+      });
+      expect(problems()).toEqual([
+        'names-fixture/names.json: /divisions key "div_1" is not a valid id',
+        'names-fixture/names.json: /divisions/div_002 missing field "short"',
+      ]);
+      editNames((names) => { delete (names as Partial<Names>).divisions; });
+      expect(problems()).toEqual(['names-fixture/names.json: missing field "divisions"']);
+    });
+
+    test('an unknown title game (null) passes normally and fails --release, once per conference', () => {
+      editConferences((conferences) => { conferences[0]!.hasTitleGame = null; });
+      expect(problems()).toEqual([]);
+      expect(problems(true)).toEqual([conferencesFile + 'con_001' + releaseNull]);
+      editConferences((conferences) => { conferences[1]!.hasTitleGame = null; });
+      expect(problems()).toEqual([]);
+      expect(problems(true)).toEqual([conferencesFile + 'con_001' + releaseNull, conferencesFile + 'con_002' + releaseNull]);
+
+      const pass = spawnSync(process.execPath, [cli, root], { encoding: 'utf8' });
+      expect(pass.status).toBe(0);
+      expect(pass.stdout).toContain('DATA VALIDATE PASS (2 packs)');
+      const fail = spawnSync(process.execPath, [cli, '--release', root], { encoding: 'utf8' });
+      expect(fail.status).toBe(1);
+      expect(fail.stdout).toContain('FAIL ' + conferencesFile + 'con_002' + releaseNull);
+      expect(fail.stdout).toContain('DATA VALIDATE --release FAIL (2 problems, 2 packs)');
+    });
+
+    test.each([true, false])('a known title game (%s) passes --release', (hasTitleGame) => {
+      editConferences((conferences) => { conferences[0]!.hasTitleGame = hasTitleGame; });
+      expect(problems(true)).toEqual([]);
+    });
+
+    test.each([
+      [{ hasTitleGame: true }, ['con_002 group fcsIndependent is independent and must have hasTitleGame false']],
+      [{ hasTitleGame: null }, ['con_002 group fcsIndependent is independent and must have hasTitleGame false']],
+      [{ divisions: [{ id: 'div_003' }] }, ['con_002 group fcsIndependent is independent and must have no divisions']],
+      [{ hasTitleGame: true, divisions: [{ id: 'div_003' }] }, [
+        'con_002 group fcsIndependent is independent and must have no divisions',
+        'con_002 group fcsIndependent is independent and must have hasTitleGame false',
+      ]],
+    ])('an independent with %j fails in both modes', (fields, messages) => {
+      editConferences((conferences) => { Object.assign(conferences[1]!, { group: 'fcsIndependent' }, fields); });
+      const expected = messages.map((message) => conferencesFile + message);
+      expect(problems()).toEqual(expected);
+      expect(problems(true)).toEqual(expected);
+    });
+
+    test('an FBS independent with divisions and a title game fails', () => {
+      editConferences((conferences) => { conferences[0]!.group = 'fbsIndependent'; });
+      expect(problems()).toEqual([
+        conferencesFile + 'con_001 group fbsIndependent is independent and must have no divisions',
+        conferencesFile + 'con_001 group fbsIndependent is independent and must have hasTitleGame false',
+      ]);
+    });
+  });
 });
 
 describe('schemas and types stay in step', () => {
@@ -369,8 +585,9 @@ describe('schemas and types stay in step', () => {
 
   test('every content schema is registered for its kind', () => {
     expect(Object.keys(contentFiles).sort()).toEqual(['names', 'rules', 'universe']);
-    // Shared sub-schemas count once per place they are used: 7 before the rules pack, 49 in it.
-    expect(found.length).toBe(56);
+    // Shared sub-schemas count once per place they are used: 7 before the rules pack, 49 in it,
+    // and 2 for divisions (a conference's division record and a names pack's division name).
+    expect(found.length).toBe(58);
   });
 });
 
