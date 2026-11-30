@@ -46,7 +46,9 @@ One name per thing. If a doc uses a different word for any term below, the doc i
 | **NIL** | Name, image and likeness money. Schools and their supporters pay players; in the game this is a budget the coach spends. |
 | **Redshirt** | Sitting a player out for a year to save a year of eligibility. |
 | **Class year** | Freshman, sophomore, junior or senior. |
-| **FBS / FCS** | The two top divisions of college football. FBS has the biggest schools and the playoff; FCS is the tier below with its own playoff. |
+| **FBS / FCS** | The two subdivisions of Division I college football, stored as a school's `level`. FBS has the biggest schools and the playoff; FCS is the tier below with its own playoff. |
+| **Conference group** | How a conference counts for the playoff (D24, D30): Power 4, Group of 6, FBS independent, FCS, or FCS independent. |
+| **Division** | A conference's own split for football, such as the Sun Belt's East and West (D30). Never used for FBS or FCS, which are subdivisions. |
 | **Conference** | A group of schools that play each other, such as the SEC. |
 | **CFP** | The College Football Playoff that decides the national champion. 12 teams in 2026; **24 teams from 2027-28**, the format the game models (D24). |
 | **Bye week** | A week with no game. The 2027 season has 14 weeks for 12 games, so two byes. |
