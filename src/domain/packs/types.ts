@@ -45,8 +45,9 @@ export const conferenceGroupLevels: Readonly<Record<ConferenceGroup, Level>> = O
 });
 
 /**
- * The independents' pseudo-conferences (register D27): no divisions, and
- * `hasTitleGame` is `false`.
+ * The independents' pseudo-conferences (register D27). D27 says they have no
+ * title game; having no divisions follows from D27 (an independent has no
+ * conference to split) rather than being stated in it.
  */
 export const independentGroups = ['fbsIndependent', 'fcsIndependent'] as const satisfies readonly ConferenceGroup[];
 
