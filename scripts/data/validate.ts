@@ -166,8 +166,8 @@ function rulesProblems(rules: unknown, release: boolean, builtOn: string | undef
 /**
  * Checks on a schema-valid `conferences.json` that JSON Schema cannot express:
  * each group belongs to the conference's level (register D30); independents sit
- * in one pseudo-conference per level, with no divisions and no title game
- * (register D27); division ids are unique across every conference in the
+ * in one pseudo-conference per level with no title game (register D27), and
+ * with no divisions, which follows from D27; division ids are unique across every conference in the
  * universe; and, in release mode, no title game is still unknown (register D31).
  *
  * The release-only problems are returned apart (`release`) so the caller can
