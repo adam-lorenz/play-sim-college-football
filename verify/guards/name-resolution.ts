@@ -4,8 +4,8 @@ import { repositoryRoot } from './source-scan.ts';
 
 export const nameResolutionLabel = 'G6 name resolution';
 
-/** Typed domain code only. Erased boundaries (as unknown as, any, untyped JS)
- * can conceal provenance. Inspect one enclosing object, not arbitrary graphs. */
+/** Typed provenance can already be lost at an untyped JS or any boundary.
+ * Explicit casts of known naming values, including through unknown, are checked. */
 export function checkNameResolution(root = repositoryRoot): string {
   const directory = resolve(root, 'src/domain');
   const files = ts.sys.readDirectory(directory, ['.ts', '.mts', '.cts', '.tsx', '.js', '.jsx', '.mjs', '.cjs']);
@@ -22,16 +22,54 @@ export function checkNameResolution(root = repositoryRoot): string {
     }
   }
 
-  function isNamingData(type: ts.Type, depth = 0): boolean {
-    if (type.isUnionOrIntersection()) return type.types.some((part) => isNamingData(part, depth));
+  const resolver = program.getSourceFile(resolve(directory, 'names.ts'))?.statements.find(
+    (node): node is ts.FunctionDeclaration => ts.isFunctionDeclaration(node) && node.name?.text === 'resolveName',
+  );
+  function resolverCall(node: ts.Node): boolean {
+    if (!ts.isCallExpression(node) || !resolver) return false;
+    let symbol = checker.getSymbolAtLocation(node.expression);
+    if (symbol && symbol.flags & ts.SymbolFlags.Alias) symbol = checker.getAliasedSymbol(symbol);
+    return symbol?.valueDeclaration === resolver;
+  }
+
+  function resolvedEntry(node: ts.Expression): boolean {
+    if (resolverCall(node)) return true;
+    if (!ts.isIdentifier(node)) return false;
+    const declaration = checker.getSymbolAtLocation(node)?.valueDeclaration;
+    return !!declaration && ts.isVariableDeclaration(declaration) && !!declaration.initializer
+      && !!(declaration.parent.flags & ts.NodeFlags.Const) && resolverCall(declaration.initializer);
+  }
+
+  function directNaming(type: ts.Type): boolean {
+    if (type.isUnionOrIntersection()) return type.types.some(directNaming);
     if (!(type.flags & ts.TypeFlags.Object)) return false;
     if (type.symbol?.declarations?.some((node) => declarations.has(node))) return true;
-    // Mapped read-only views retain the source declarations on their properties.
-    const properties = type.getProperties();
-    if (properties.some((property) => property.declarations?.some((node) => declarations.has(node.parent)))) return true;
-    if (depth === 0) return false;
-    return checker.getIndexInfosOfType(type).some((info) => isNamingData(info.type, depth - 1))
-      || properties.some((property) => isNamingData(checker.getTypeOfSymbol(property), depth - 1));
+    // Mapped read-only views retain the original declarations on their properties.
+    return type.getProperties().some((property) => property.declarations?.some((node) => declarations.has(node.parent)));
+  }
+
+  const containsCache = new Map<ts.Type, boolean>();
+  function containsNaming(type: ts.Type): boolean {
+    const cached = containsCache.get(type);
+    if (cached !== undefined) return cached;
+    const seen = new Set<ts.Type>();
+    const pending = [type];
+    while (pending.length) {
+      const current = pending.pop()!;
+      if (seen.has(current)) continue;
+      seen.add(current);
+      if (directNaming(current)) {
+        containsCache.set(type, true);
+        return true;
+      }
+      if (current.isUnionOrIntersection()) pending.push(...current.types);
+      else if (current.flags & ts.TypeFlags.Object) {
+        for (const index of checker.getIndexInfosOfType(current)) pending.push(index.type);
+        for (const property of current.getProperties()) pending.push(checker.getTypeOfSymbol(property));
+      }
+    }
+    for (const visited of seen) containsCache.set(visited, false);
+    return false;
   }
 
   const failures: string[] = [];
@@ -41,24 +79,24 @@ export function checkNameResolution(root = repositoryRoot): string {
     const path = relative(root, file).split(sep).join('/');
     function visit(node: ts.Node): void {
       if (ts.isTypeNode(node)) return;
-      if (path === 'src/domain/names.ts' && ts.isFunctionDeclaration(node)
-        && node.name?.text === 'resolveName' && ts.isSourceFile(node.parent)) return;
-      const typed = (value: ts.Node, depth = 0) => isNamingData(checker.getTypeAtLocation(value), depth);
-      let readsName = false;
+      if (node === resolver) return;
+      const typeOf = (value: ts.Node) => checker.getTypeAtLocation(value);
+      const contains = (value: ts.Node) => containsNaming(typeOf(value));
+      const canonical = resolverCall(node);
+      const context = ts.isExpression(node) ? checker.getContextualType(node) : undefined;
+      let readsName = !!context && !canonical && !resolverCall(node.parent)
+        && contains(node) && !containsNaming(context);
       if (ts.isPropertyAccessExpression(node) || ts.isElementAccessExpression(node)) {
-        readsName = typed(node.expression) || typed(node);
+        const resolverInput = ts.isCallExpression(node.parent) && resolverCall(node.parent) && node.parent.arguments[0] === node;
+        readsName ||= !resolvedEntry(node.expression) && (directNaming(typeOf(node.expression))
+          || (!resolverInput && directNaming(typeOf(node))));
       } else if (ts.isCallExpression(node) || ts.isNewExpression(node)) {
-        readsName = typed(node) || !!node.arguments?.some((argument) => typed(argument, 1));
+        readsName ||= !canonical && (directNaming(typeOf(node)) || !!node.arguments?.some(contains));
       } else if (ts.isAsExpression(node) || ts.isTypeAssertionExpression(node)
         || ts.isSpreadAssignment(node) || ts.isSpreadElement(node)) {
-        readsName = typed(node.expression, 1);
-      } else if (ts.isVariableDeclaration(node) && node.initializer) {
-        // Check before an explicit structural annotation can erase the original type.
-        readsName = typed(node.initializer, 1) && (!!node.type || !ts.isIdentifier(node.name));
-      } else if (ts.isBinaryExpression(node) && node.operatorToken.kind === ts.SyntaxKind.EqualsToken) {
-        readsName = typed(node.right, 1);
+        readsName ||= contains(node.expression);
       } else if (ts.isObjectBindingPattern(node)) {
-        readsName = typed(node);
+        readsName ||= contains(node);
       }
       if (readsName) {
         const { line, character } = source!.getLineAndCharacterOfPosition(node.getStart(source));

@@ -10,16 +10,27 @@ test('G6 detects typed pack escapes while allowing unrelated display types and I
     const domain = join(root, 'src/domain');
     mkdirSync(join(domain, 'packs'), { recursive: true });
     copyFileSync(new URL('../src/domain/packs/types.ts', import.meta.url), join(domain, 'packs/types.ts'));
+    copyFileSync(new URL('../src/domain/names.ts', import.meta.url), join(domain, 'names.ts'));
     const prelude = [
-      "import type { NamePack, Frozen } from './packs/types.ts';",
+      "import { resolveName as nameFor } from './names.ts';",
+      "import type { NamePack, Frozen, Packs } from './packs/types.ts';",
       'declare const p: NamePack, frozen: Frozen<NamePack>, world: { names: NamePack, id: string };',
       'declare function consume(x: Record<string, Record<string, { display: string }>>): void;',
       'declare const widget: { display: string, short: string };',
     ].join('\n') + '\n';
     const probe = join(domain, 'probe.ts');
-    writeFileSync(probe, prelude + 'JSON.stringify(widget); JSON.stringify(world.id);');
+    writeFileSync(probe, prelude + 'JSON.stringify(widget); JSON.stringify(world.id); nameFor(frozen, world.id).display; const e = nameFor(world.names, world.id); e.display;');
     expect(checkNameResolution(root)).toBe('1 guard');
     const bad = [
+      'declare const w: {settings: { names: Frozen<NamePack> }}; JSON.stringify(w);',
+      'declare const all: Packs; JSON.stringify(all);',
+      'declare const many: { names: NamePack }[]; JSON.stringify(many);',
+      'declare const byId: Record<string, { names: NamePack }>; JSON.stringify(byId);',
+      'interface Cycle { next: Cycle; data: {pack: NamePack} } declare const cycle: Cycle; JSON.stringify(cycle);',
+      'function erased(): object { return p; }',
+      'const arrow = (): unknown => p;',
+      'function defaults(x: object = p) { void x; }',
+      'const double = p as unknown as object;',
       'JSON.stringify(world);',
       'JSON.stringify(p);',
       'Object.values(p)[0][world.id]!.display;',
@@ -37,7 +48,7 @@ test('G6 detects typed pack escapes while allowing unrelated display types and I
     let diagnostic = '';
     try { checkNameResolution(root); } catch (error) { diagnostic = String(error); }
     for (const [index, statement] of bad.entries()) {
-      expect(diagnostic, statement).toContain('probe.ts:' + (index + 5) + ':');
+      expect(diagnostic, statement).toContain('probe.ts:' + (index + prelude.split('\n').length) + ':');
     }
   } finally {
     rmSync(root, { recursive: true, force: true });

@@ -1,4 +1,5 @@
 import { spawnSync } from 'node:child_process';
+import { stripVTControlCharacters } from 'node:util';
 import { repositoryRoot } from '../guards/source-scan.ts';
 
 export default function proveNameInvariance(): void {
@@ -19,7 +20,7 @@ export default function proveNameInvariance(): void {
   const options = { cwd: repositoryRoot, encoding: 'utf8' as const };
   const mutated = spawnSync(process.execPath, ['--input-type=module', '--eval', child], options);
   if (mutated.error) throw mutated.error;
-  const output = mutated.stdout + mutated.stderr;
+  const output = stripVTControlCharacters(mutated.stdout + mutated.stderr);
   if (mutated.status !== 1 || !output.includes('AssertionError: name-pack replay hash mismatch')) {
     throw new Error('name sabotage expected a replay hash mismatch:\n' + output);
   }
