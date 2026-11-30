@@ -1,16 +1,25 @@
 import type { ConferenceName, NamePack } from '../../src/domain/packs/types.ts';
 
+// Generic descriptors alone do not establish a reference-name collision.
+const generic = new Set(['state', 'university', 'college', 'school', 'conference', 'of', 'the', 'and']);
+
 function tokens(value: string): string[] {
-  return value.normalize('NFKC').toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];
+  const folded = value.normalize('NFKD').replace(/\p{M}/gu, '').normalize('NFKC').toLowerCase();
+  // Treat dotted initials such as F.S.2 as an abbreviation, preserving ordinary word boundaries.
+  const initials = folded.replace(/(?<![\p{L}\p{N}])(?:[\p{L}\p{N}]\.)+[\p{L}\p{N}](?![\p{L}\p{N}])/gu,
+    (match) => match.replaceAll('.', ''));
+  return initials.match(/[\p{L}\p{N}]+/gu) ?? [];
 }
 
 function overlaps(left: string[], right: string[]): boolean {
-  if (left.join('') === right.join('')) return true;
+  if (left.join(' ') === right.join(' ')) return true;
   const a = new Set(left);
   const b = new Set(right);
-  const shared = [...a].filter((word) => b.has(word)).length;
+  const shared = [...b].filter((word) => a.has(word));
+  if (!shared.some((word) => !generic.has(word))) return false;
+  if (shared.length === b.size) return true;
   // Strict majority of distinct tokens across both labels (Jaccard > 1/2).
-  return 2 * shared > a.size + b.size - shared;
+  return 2 * shared.length > a.size + b.size - shared.length;
 }
 
 function labels(pack: NamePack) {
@@ -24,7 +33,7 @@ export function plainNameProblems(plain: NamePack, reference: NamePack): string[
   const owners = new Map<string, string>();
   const problems: string[] = [];
   for (const { id, name, words } of labels(plain)) {
-    const key = words.join('');
+    const key = words.join(' ');
     const owner = owners.get(key);
     if (!key) problems.push(id + ' has an empty normalized label ' + JSON.stringify(name));
     if (owner !== undefined && owner !== id) problems.push(id + ' duplicates plain label of ' + owner + ': ' + name);

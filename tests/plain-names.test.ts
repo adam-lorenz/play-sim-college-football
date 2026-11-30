@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { afterEach, beforeEach, expect, test } from 'vitest';
 import type { NamePack, PackManifest } from '../src/domain/packs/types.ts';
 import { packChecksum } from '../scripts/data/json.ts';
+import { plainNameProblems } from '../scripts/data/plain-names.ts';
 import { validatePacks } from '../scripts/data/validate.ts';
 
 const fixture = fileURLToPath(new URL('./fixtures/packs/valid/', import.meta.url));
@@ -41,6 +42,7 @@ test('the same seed reproduces both committed files byte for byte, preserving th
 test.each([
   ['fIxTuRe--sChOoL.ONE', 'collides with sch_0001'],
   ['One School Fixture Institute', 'collides with sch_0001'],
+  ['Fixturé School One', 'collides with sch_0001'],
   ['f.s.2', 'collides with sch_0002'],
 ])('a planted collision %s fails the validator with a matching checksum', (label, reason) => {
   cpSync(fixture, scratch, { recursive: true });
@@ -56,4 +58,20 @@ test.each([
   expect(result.status).toBe(1);
   expect(result.stdout + result.stderr).toContain(reason);
   expect(validatePacks(scratch).packs.flatMap((pack) => pack.problems)).toHaveLength(1);
+});
+
+test.each([
+  ['San Jose State', 'San José State', true],
+  ['Clemson State', 'Clemson', true],
+  ['Clemson Ridge State', 'Clemson', true],
+  ['Western Clemson Ridge State', 'Clemson Ridge', true],
+  ['Clemsonian Ridge', 'Clemson', false],
+  ['Sable Ridge', 'Sabler Idge', false],
+  ['Alder State University', 'State University', false],
+  ['Alder State University', 'University', false],
+])('plain label %s against reference %s: collision %s', (plain, reference, collision) => {
+  const pack = (label: string): NamePack => ({
+    schools: {}, conferences: { conf_01: { display: label, short: label } },
+  });
+  expect(plainNameProblems(pack(plain), pack(reference))).toHaveLength(collision ? 1 : 0);
 });
