@@ -94,7 +94,7 @@
     "id": "con_013",
     "level": "FCS",
     "group": "fcs",
-    "hasTitleGame": false,
+    "hasTitleGame": null,
     "divisions": []
   },
   {
@@ -108,63 +108,63 @@
     "id": "con_015",
     "level": "FCS",
     "group": "fcs",
-    "hasTitleGame": false,
+    "hasTitleGame": null,
     "divisions": []
   },
   {
     "id": "con_016",
     "level": "FCS",
     "group": "fcs",
-    "hasTitleGame": false,
+    "hasTitleGame": null,
     "divisions": []
   },
   {
     "id": "con_017",
     "level": "FCS",
     "group": "fcs",
-    "hasTitleGame": false,
+    "hasTitleGame": null,
     "divisions": []
   },
   {
     "id": "con_018",
     "level": "FCS",
     "group": "fcs",
-    "hasTitleGame": false,
+    "hasTitleGame": null,
     "divisions": []
   },
   {
     "id": "con_019",
     "level": "FCS",
     "group": "fcs",
-    "hasTitleGame": false,
+    "hasTitleGame": null,
     "divisions": []
   },
   {
     "id": "con_020",
     "level": "FCS",
     "group": "fcs",
-    "hasTitleGame": false,
+    "hasTitleGame": null,
     "divisions": []
   },
   {
     "id": "con_021",
     "level": "FCS",
     "group": "fcs",
-    "hasTitleGame": false,
+    "hasTitleGame": null,
     "divisions": []
   },
   {
     "id": "con_022",
     "level": "FCS",
     "group": "fcs",
-    "hasTitleGame": false,
+    "hasTitleGame": null,
     "divisions": []
   },
   {
     "id": "con_023",
     "level": "FCS",
     "group": "fcs",
-    "hasTitleGame": false,
+    "hasTitleGame": null,
     "divisions": []
   },
   {
@@ -185,7 +185,7 @@
     "id": "con_025",
     "level": "FCS",
     "group": "fcs",
-    "hasTitleGame": false,
+    "hasTitleGame": null,
     "divisions": []
   }
 ]

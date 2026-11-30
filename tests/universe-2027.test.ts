@@ -74,12 +74,15 @@ describe('the committed 2027 universe (S3.8, register D24–D31)', () => {
     expect(sizes).toEqual([6, 6]);
   });
 
-  test('title games: Power 4 none (final 2026), SWAC yes, Group of 6 not yet announced (D31)', () => {
+  test('title games: Power 4 none (final 2026), Big Sky none and SWAC yes (2027 sources), the rest not yet announced (D31, D35)', () => {
     const titleGame = (conference: Conference) => [names.conferences[conference.id]!.short, conference.hasTitleGame];
     const table = Object.fromEntries(conferences.map(titleGame));
-    for (const short of ['ACC', 'B12', 'B1G', 'SEC', 'FBS IND', 'FCS IND']) expect(table[short]).toBe(false);
-    for (const short of ['AAC', 'CUSA', 'MAC', 'MW', 'PAC12', 'SBC']) expect(table[short]).toBeNull();
+    for (const short of ['ACC', 'B12', 'B1G', 'SEC', 'FBS IND', 'FCS IND', 'Big Sky']) expect(table[short]).toBe(false);
     expect(table['SWAC']).toBe(true);
+    const unknown = ['AAC', 'CUSA', 'MAC', 'MW', 'PAC12', 'SBC',
+      'CAA Football', 'Ivy', 'MEAC', 'MVFC', 'NEC', 'OVC', 'PL', 'PFL', 'SoCon', 'Southland', 'UAC'];
+    for (const short of unknown) expect(table[short]).toBeNull();
+    expect(Object.values(table).filter((value) => value === null)).toHaveLength(unknown.length);
   });
 
   test('--release fails on exactly the unannounced title games in this universe', () => {
@@ -88,7 +91,7 @@ describe('the committed 2027 universe (S3.8, register D24–D31)', () => {
       .filter((conference) => conference.hasTitleGame === null)
       .map((conference) => 'universe-2027/conferences.json: ' + conference.id
         + ' hasTitleGame is null (--release needs every title game announced and sourced)');
-    expect(expected).toHaveLength(6);
+    expect(expected).toHaveLength(17);
     expect(result.packs.find((pack) => pack.pack === 'universe-2027')?.problems).toEqual(expected);
     // Across every committed pack, --release fails only on these and on rules-2027 nulls (S3.9).
     const others = [...result.problems, ...result.packs.flatMap((pack) => pack.problems)]
@@ -112,9 +115,10 @@ describe('the committed 2027 universe (S3.8, register D24–D31)', () => {
     }
   });
 
-  test('every manifest source is dated no later than the pack was built', () => {
+  test('every manifest source is dated no later than the pack was built, and none is Wikipedia', () => {
     for (const source of manifest.sources) {
       expect(source.retrieved <= manifest.builtOn).toBe(true);
+      expect(source.url).not.toMatch(/wikipedia\.org/);
     }
   });
 
