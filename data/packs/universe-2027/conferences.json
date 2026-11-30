@@ -1,0 +1,191 @@
+[
+  {
+    "id": "con_001",
+    "level": "FBS",
+    "group": "group6",
+    "hasTitleGame": null,
+    "divisions": []
+  },
+  {
+    "id": "con_002",
+    "level": "FBS",
+    "group": "power4",
+    "hasTitleGame": false,
+    "divisions": []
+  },
+  {
+    "id": "con_003",
+    "level": "FBS",
+    "group": "power4",
+    "hasTitleGame": false,
+    "divisions": []
+  },
+  {
+    "id": "con_004",
+    "level": "FBS",
+    "group": "power4",
+    "hasTitleGame": false,
+    "divisions": []
+  },
+  {
+    "id": "con_005",
+    "level": "FBS",
+    "group": "group6",
+    "hasTitleGame": null,
+    "divisions": []
+  },
+  {
+    "id": "con_006",
+    "level": "FBS",
+    "group": "fbsIndependent",
+    "hasTitleGame": false,
+    "divisions": []
+  },
+  {
+    "id": "con_007",
+    "level": "FBS",
+    "group": "group6",
+    "hasTitleGame": null,
+    "divisions": []
+  },
+  {
+    "id": "con_008",
+    "level": "FBS",
+    "group": "group6",
+    "hasTitleGame": null,
+    "divisions": []
+  },
+  {
+    "id": "con_009",
+    "level": "FBS",
+    "group": "group6",
+    "hasTitleGame": null,
+    "divisions": []
+  },
+  {
+    "id": "con_010",
+    "level": "FBS",
+    "group": "power4",
+    "hasTitleGame": false,
+    "divisions": []
+  },
+  {
+    "id": "con_011",
+    "level": "FBS",
+    "group": "group6",
+    "hasTitleGame": null,
+    "divisions": [
+      {
+        "id": "div_001"
+      },
+      {
+        "id": "div_002"
+      }
+    ]
+  },
+  {
+    "id": "con_012",
+    "level": "FCS",
+    "group": "fcs",
+    "hasTitleGame": false,
+    "divisions": []
+  },
+  {
+    "id": "con_013",
+    "level": "FCS",
+    "group": "fcs",
+    "hasTitleGame": null,
+    "divisions": []
+  },
+  {
+    "id": "con_014",
+    "level": "FCS",
+    "group": "fcsIndependent",
+    "hasTitleGame": false,
+    "divisions": []
+  },
+  {
+    "id": "con_015",
+    "level": "FCS",
+    "group": "fcs",
+    "hasTitleGame": null,
+    "divisions": []
+  },
+  {
+    "id": "con_016",
+    "level": "FCS",
+    "group": "fcs",
+    "hasTitleGame": null,
+    "divisions": []
+  },
+  {
+    "id": "con_017",
+    "level": "FCS",
+    "group": "fcs",
+    "hasTitleGame": null,
+    "divisions": []
+  },
+  {
+    "id": "con_018",
+    "level": "FCS",
+    "group": "fcs",
+    "hasTitleGame": null,
+    "divisions": []
+  },
+  {
+    "id": "con_019",
+    "level": "FCS",
+    "group": "fcs",
+    "hasTitleGame": null,
+    "divisions": []
+  },
+  {
+    "id": "con_020",
+    "level": "FCS",
+    "group": "fcs",
+    "hasTitleGame": null,
+    "divisions": []
+  },
+  {
+    "id": "con_021",
+    "level": "FCS",
+    "group": "fcs",
+    "hasTitleGame": null,
+    "divisions": []
+  },
+  {
+    "id": "con_022",
+    "level": "FCS",
+    "group": "fcs",
+    "hasTitleGame": null,
+    "divisions": []
+  },
+  {
+    "id": "con_023",
+    "level": "FCS",
+    "group": "fcs",
+    "hasTitleGame": null,
+    "divisions": []
+  },
+  {
+    "id": "con_024",
+    "level": "FCS",
+    "group": "fcs",
+    "hasTitleGame": true,
+    "divisions": [
+      {
+        "id": "div_003"
+      },
+      {
+        "id": "div_004"
+      }
+    ]
+  },
+  {
+    "id": "con_025",
+    "level": "FCS",
+    "group": "fcs",
+    "hasTitleGame": null,
+    "divisions": []
+  }
+]

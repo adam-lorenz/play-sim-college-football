@@ -82,11 +82,12 @@ describe('the committed rules-2027 pack (S3.7 done-when)', () => {
   test('--release fails on exactly the null rules values, one line each, and only while any remain', () => {
     const expected = nullPaths(rules).map((path) => 'rules-2027/rules.json: ' + path + releaseNull);
     const result = validatePacks(packs, { release: true });
-    expect(allProblems(result)).toEqual(expected);
-    expect(result.ok).toBe(expected.length === 0);
+    // Other packs (the universe's unannounced title games, D31) have their own release test.
+    expect(result.packs.find((pack) => pack.pack === 'rules-2027')?.problems).toEqual(expected);
+    expect(result.ok).toBe(allProblems(result).length === 0);
 
     const cliResult = spawnSync(process.execPath, [cli, '--release'], { encoding: 'utf8' });
-    expect(cliResult.status).toBe(expected.length === 0 ? 0 : 1);
+    expect(cliResult.status).toBe(result.ok ? 0 : 1);
     for (const line of expected) {
       expect(cliResult.stdout).toContain('FAIL ' + line + '\n');
     }

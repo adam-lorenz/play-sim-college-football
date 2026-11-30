@@ -1,0 +1,1986 @@
+{
+  "schools": {
+    "sch_0001": {
+      "display": "Abilene Christian",
+      "short": "ACU",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0002": {
+      "display": "Air Force",
+      "short": "AF",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0003": {
+      "display": "Akron",
+      "short": "AKR",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0004": {
+      "display": "Alabama",
+      "short": "BAMA",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0005": {
+      "display": "Alabama A&M",
+      "short": "AAMU",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0006": {
+      "display": "Alabama State",
+      "short": "ALST",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0007": {
+      "display": "Alcorn State",
+      "short": "ALCN",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0008": {
+      "display": "App State",
+      "short": "APP",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0009": {
+      "display": "Arizona",
+      "short": "ARIZ",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0010": {
+      "display": "Arizona State",
+      "short": "ASU",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0011": {
+      "display": "Arkansas",
+      "short": "ARK",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0012": {
+      "display": "Arkansas State",
+      "short": "ARST",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0013": {
+      "display": "Arkansas-Pine Bluff",
+      "short": "UAPB",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0014": {
+      "display": "Army",
+      "short": "ARMY",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0015": {
+      "display": "Auburn",
+      "short": "AUB",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0016": {
+      "display": "Austin Peay",
+      "short": "APSU",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0017": {
+      "display": "Ball State",
+      "short": "BALL",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0018": {
+      "display": "Baylor",
+      "short": "BAY",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0019": {
+      "display": "Bethune-Cookman",
+      "short": "BCU",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0020": {
+      "display": "Boise State",
+      "short": "BSU",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0021": {
+      "display": "Boston College",
+      "short": "BC",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0022": {
+      "display": "Bowling Green",
+      "short": "BGSU",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0023": {
+      "display": "Brown",
+      "short": "BRWN",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0024": {
+      "display": "Bryant",
+      "short": "BRY",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0025": {
+      "display": "Bucknell",
+      "short": "BUCK",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0026": {
+      "display": "Buffalo",
+      "short": "BUFF",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0027": {
+      "display": "Butler",
+      "short": "BUT",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0028": {
+      "display": "BYU",
+      "short": "BYU",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0029": {
+      "display": "Cal Poly",
+      "short": "CP",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0030": {
+      "display": "California",
+      "short": "CAL",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0031": {
+      "display": "Campbell",
+      "short": "CAM",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0032": {
+      "display": "Central Arkansas",
+      "short": "UCA",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0033": {
+      "display": "Central Connecticut",
+      "short": "CCSU",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0034": {
+      "display": "Central Michigan",
+      "short": "CMU",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0035": {
+      "display": "Charleston Southern",
+      "short": "CHSO",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0036": {
+      "display": "Charlotte",
+      "short": "CLT",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0037": {
+      "display": "Chattanooga",
+      "short": "UTC",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0038": {
+      "display": "Chicago State",
+      "short": "CHST",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0039": {
+      "display": "Cincinnati",
+      "short": "CIN",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0040": {
+      "display": "Clemson",
+      "short": "CLEM",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0041": {
+      "display": "Coastal Carolina",
+      "short": "CCU",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0042": {
+      "display": "Colgate",
+      "short": "COLG",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0043": {
+      "display": "Colorado",
+      "short": "COLO",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0044": {
+      "display": "Colorado State",
+      "short": "CSU",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0045": {
+      "display": "Columbia",
+      "short": "CLMB",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0046": {
+      "display": "Cornell",
+      "short": "COR",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0047": {
+      "display": "Dartmouth",
+      "short": "DART",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0048": {
+      "display": "Davidson",
+      "short": "DAV",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0049": {
+      "display": "Dayton",
+      "short": "DAY",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0050": {
+      "display": "Delaware",
+      "short": "DEL",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0051": {
+      "display": "Delaware State",
+      "short": "DSU",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0052": {
+      "display": "Drake",
+      "short": "DRKE",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0053": {
+      "display": "Duke",
+      "short": "DUKE",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0054": {
+      "display": "Duquesne",
+      "short": "DUQ",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0055": {
+      "display": "East Carolina",
+      "short": "ECU",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0056": {
+      "display": "East Texas A&M",
+      "short": "ETAM",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0057": {
+      "display": "Eastern Illinois",
+      "short": "EIU",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0058": {
+      "display": "Eastern Kentucky",
+      "short": "EKU",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0059": {
+      "display": "Eastern Michigan",
+      "short": "EMU",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0060": {
+      "display": "Eastern Washington",
+      "short": "EWU",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0061": {
+      "display": "Elon",
+      "short": "ELON",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0062": {
+      "display": "ETSU",
+      "short": "ETSU",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0063": {
+      "display": "FIU",
+      "short": "FIU",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0064": {
+      "display": "Florida",
+      "short": "UF",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0065": {
+      "display": "Florida A&M",
+      "short": "FAMU",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0066": {
+      "display": "Florida Atlantic",
+      "short": "FAU",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0067": {
+      "display": "Florida State",
+      "short": "FSU",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0068": {
+      "display": "Fordham",
+      "short": "FOR",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0069": {
+      "display": "Fresno State",
+      "short": "FRES",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0070": {
+      "display": "Furman",
+      "short": "FUR",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0071": {
+      "display": "Gardner-Webb",
+      "short": "GWEB",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0072": {
+      "display": "Georgetown",
+      "short": "GTWN",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0073": {
+      "display": "Georgia",
+      "short": "UGA",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0074": {
+      "display": "Georgia Southern",
+      "short": "GASO",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0075": {
+      "display": "Georgia State",
+      "short": "GAST",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0076": {
+      "display": "Georgia Tech",
+      "short": "GT",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0077": {
+      "display": "Grambling State",
+      "short": "GRAM",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0078": {
+      "display": "Hampton",
+      "short": "HAMP",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0079": {
+      "display": "Harvard",
+      "short": "HARV",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0080": {
+      "display": "Hawai'i",
+      "short": "HAW",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0081": {
+      "display": "Holy Cross",
+      "short": "HC",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0082": {
+      "display": "Houston",
+      "short": "HOU",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0083": {
+      "display": "Houston Christian",
+      "short": "HCU",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0084": {
+      "display": "Howard",
+      "short": "HOW",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0085": {
+      "display": "Idaho",
+      "short": "IDHO",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0086": {
+      "display": "Idaho State",
+      "short": "IDST",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0087": {
+      "display": "Illinois",
+      "short": "ILL",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0088": {
+      "display": "Illinois State",
+      "short": "ILST",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0089": {
+      "display": "Incarnate Word",
+      "short": "UIW",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0090": {
+      "display": "Indiana",
+      "short": "IU",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0091": {
+      "display": "Indiana State",
+      "short": "INST",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0092": {
+      "display": "Iowa",
+      "short": "IOWA",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0093": {
+      "display": "Iowa State",
+      "short": "ISU",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0094": {
+      "display": "Jackson State",
+      "short": "JKST",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0095": {
+      "display": "Jacksonville State",
+      "short": "JVST",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0096": {
+      "display": "James Madison",
+      "short": "JMU",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0097": {
+      "display": "Kansas",
+      "short": "KU",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0098": {
+      "display": "Kansas State",
+      "short": "KSU",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0099": {
+      "display": "Kennesaw State",
+      "short": "KENN",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0100": {
+      "display": "Kent State",
+      "short": "KENT",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0101": {
+      "display": "Kentucky",
+      "short": "UK",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0102": {
+      "display": "Lafayette",
+      "short": "LAF",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0103": {
+      "display": "Lamar",
+      "short": "LAM",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0104": {
+      "display": "Lehigh",
+      "short": "LEH",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0105": {
+      "display": "Liberty",
+      "short": "LIB",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0106": {
+      "display": "Lindenwood",
+      "short": "LIN",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0107": {
+      "display": "LIU",
+      "short": "LIU",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0108": {
+      "display": "Louisiana",
+      "short": "UL",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0109": {
+      "display": "Louisiana Tech",
+      "short": "LT",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0110": {
+      "display": "Louisville",
+      "short": "LOU",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0111": {
+      "display": "LSU",
+      "short": "LSU",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0112": {
+      "display": "Maine",
+      "short": "ME",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0113": {
+      "display": "Marist",
+      "short": "MRST",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0114": {
+      "display": "Marshall",
+      "short": "MRSH",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0115": {
+      "display": "Maryland",
+      "short": "MD",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0116": {
+      "display": "Massachusetts",
+      "short": "UMASS",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0117": {
+      "display": "McNeese",
+      "short": "MCN",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0118": {
+      "display": "Memphis",
+      "short": "MEM",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0119": {
+      "display": "Mercer",
+      "short": "MER",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0120": {
+      "display": "Mercyhurst",
+      "short": "MERC",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0121": {
+      "display": "Merrimack",
+      "short": "MRMK",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0122": {
+      "display": "Miami (FL)",
+      "short": "MIA",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0123": {
+      "display": "Miami (OH)",
+      "short": "M-OH",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0124": {
+      "display": "Michigan",
+      "short": "MICH",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0125": {
+      "display": "Michigan State",
+      "short": "MSU",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0126": {
+      "display": "Middle Tennessee",
+      "short": "MTSU",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0127": {
+      "display": "Minnesota",
+      "short": "MINN",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0128": {
+      "display": "Mississippi State",
+      "short": "MSST",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0129": {
+      "display": "Mississippi Valley State",
+      "short": "MVSU",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0130": {
+      "display": "Missouri",
+      "short": "MIZ",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0131": {
+      "display": "Missouri State",
+      "short": "MOST",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0132": {
+      "display": "Monmouth",
+      "short": "MONM",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0133": {
+      "display": "Montana",
+      "short": "MONT",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0134": {
+      "display": "Montana State",
+      "short": "MTST",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0135": {
+      "display": "Morehead State",
+      "short": "MORE",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0136": {
+      "display": "Morgan State",
+      "short": "MORG",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0137": {
+      "display": "Murray State",
+      "short": "MUR",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0138": {
+      "display": "Navy",
+      "short": "NAVY",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0139": {
+      "display": "NC State",
+      "short": "NCSU",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0140": {
+      "display": "Nebraska",
+      "short": "NEB",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0141": {
+      "display": "Nevada",
+      "short": "NEV",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0142": {
+      "display": "New Hampshire",
+      "short": "UNH",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0143": {
+      "display": "New Haven",
+      "short": "UNHV",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0144": {
+      "display": "New Mexico",
+      "short": "UNM",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0145": {
+      "display": "New Mexico State",
+      "short": "NMSU",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0146": {
+      "display": "Nicholls",
+      "short": "NICH",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0147": {
+      "display": "NIU",
+      "short": "NIU",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0148": {
+      "display": "Norfolk State",
+      "short": "NSU",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0149": {
+      "display": "North Alabama",
+      "short": "UNA",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0150": {
+      "display": "North Carolina",
+      "short": "UNC",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0151": {
+      "display": "North Carolina A&T",
+      "short": "NCAT",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0152": {
+      "display": "North Carolina Central",
+      "short": "NCCU",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0153": {
+      "display": "North Dakota",
+      "short": "UND",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0154": {
+      "display": "North Dakota State",
+      "short": "NDSU",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0155": {
+      "display": "North Texas",
+      "short": "UNT",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0156": {
+      "display": "Northern Arizona",
+      "short": "NAU",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0157": {
+      "display": "Northern Colorado",
+      "short": "UNCO",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0158": {
+      "display": "Northern Iowa",
+      "short": "UNI",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0159": {
+      "display": "Northwestern",
+      "short": "NU",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0160": {
+      "display": "Northwestern State",
+      "short": "NWST",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0161": {
+      "display": "Notre Dame",
+      "short": "ND",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0162": {
+      "display": "Ohio",
+      "short": "OHIO",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0163": {
+      "display": "Ohio State",
+      "short": "OHST",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0164": {
+      "display": "Oklahoma",
+      "short": "OU",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0165": {
+      "display": "Oklahoma State",
+      "short": "OKST",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0166": {
+      "display": "Old Dominion",
+      "short": "ODU",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0167": {
+      "display": "Ole Miss",
+      "short": "MISS",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0168": {
+      "display": "Oregon",
+      "short": "ORE",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0169": {
+      "display": "Oregon State",
+      "short": "ORST",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0170": {
+      "display": "Penn",
+      "short": "PENN",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0171": {
+      "display": "Penn State",
+      "short": "PSU",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0172": {
+      "display": "Pitt",
+      "short": "PITT",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0173": {
+      "display": "Portland State",
+      "short": "PRST",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0174": {
+      "display": "Prairie View A&M",
+      "short": "PVAM",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0175": {
+      "display": "Presbyterian",
+      "short": "PRES",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0176": {
+      "display": "Princeton",
+      "short": "PRIN",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0177": {
+      "display": "Purdue",
+      "short": "PUR",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0178": {
+      "display": "Rhode Island",
+      "short": "URI",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0179": {
+      "display": "Rice",
+      "short": "RICE",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0180": {
+      "display": "Richmond",
+      "short": "RICH",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0181": {
+      "display": "Robert Morris",
+      "short": "RMU",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0182": {
+      "display": "Rutgers",
+      "short": "RUTG",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0183": {
+      "display": "Sacramento State",
+      "short": "SAC",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0184": {
+      "display": "Sacred Heart",
+      "short": "SHU",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0185": {
+      "display": "Sam Houston",
+      "short": "SHSU",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0186": {
+      "display": "Samford",
+      "short": "SAM",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0187": {
+      "display": "San Diego",
+      "short": "USD",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0188": {
+      "display": "San Diego State",
+      "short": "SDSU",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0189": {
+      "display": "San José State",
+      "short": "SJSU",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0190": {
+      "display": "SMU",
+      "short": "SMU",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0191": {
+      "display": "South Alabama",
+      "short": "USA",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0192": {
+      "display": "South Carolina",
+      "short": "SCAR",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0193": {
+      "display": "South Carolina State",
+      "short": "SCST",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0194": {
+      "display": "South Dakota",
+      "short": "SDAK",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0195": {
+      "display": "South Dakota State",
+      "short": "SDST",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0196": {
+      "display": "South Florida",
+      "short": "USF",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0197": {
+      "display": "Southeast Missouri",
+      "short": "SEMO",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0198": {
+      "display": "Southeastern Louisiana",
+      "short": "SELA",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0199": {
+      "display": "Southern",
+      "short": "SOU",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0200": {
+      "display": "Southern Illinois",
+      "short": "SIU",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0201": {
+      "display": "Southern Miss",
+      "short": "USM",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0202": {
+      "display": "Southern Utah",
+      "short": "SUU",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0203": {
+      "display": "St. Thomas",
+      "short": "STMN",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0204": {
+      "display": "Stanford",
+      "short": "STAN",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0205": {
+      "display": "Stephen F. Austin",
+      "short": "SFA",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0206": {
+      "display": "Stetson",
+      "short": "STET",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0207": {
+      "display": "Stonehill",
+      "short": "STO",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0208": {
+      "display": "Stony Brook",
+      "short": "STBK",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0209": {
+      "display": "Syracuse",
+      "short": "SYR",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0210": {
+      "display": "Tarleton State",
+      "short": "TAR",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0211": {
+      "display": "TCU",
+      "short": "TCU",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0212": {
+      "display": "Temple",
+      "short": "TEM",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0213": {
+      "display": "Tennessee",
+      "short": "TENN",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0214": {
+      "display": "Tennessee State",
+      "short": "TNST",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0215": {
+      "display": "Tennessee Tech",
+      "short": "TNTC",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0216": {
+      "display": "Texas",
+      "short": "TEX",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0217": {
+      "display": "Texas A&M",
+      "short": "TAMU",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0218": {
+      "display": "Texas Southern",
+      "short": "TXSO",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0219": {
+      "display": "Texas State",
+      "short": "TXST",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0220": {
+      "display": "Texas Tech",
+      "short": "TTU",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0221": {
+      "display": "The Citadel",
+      "short": "CIT",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0222": {
+      "display": "Toledo",
+      "short": "TOL",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0223": {
+      "display": "Towson",
+      "short": "TOW",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0224": {
+      "display": "Troy",
+      "short": "TROY",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0225": {
+      "display": "Tulane",
+      "short": "TULN",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0226": {
+      "display": "Tulsa",
+      "short": "TLSA",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0227": {
+      "display": "UAB",
+      "short": "UAB",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0228": {
+      "display": "UAlbany",
+      "short": "ALB",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0229": {
+      "display": "UC Davis",
+      "short": "UCD",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0230": {
+      "display": "UCF",
+      "short": "UCF",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0231": {
+      "display": "UCLA",
+      "short": "UCLA",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0232": {
+      "display": "UConn",
+      "short": "UCONN",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0233": {
+      "display": "ULM",
+      "short": "ULM",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0234": {
+      "display": "UNLV",
+      "short": "UNLV",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0235": {
+      "display": "USC",
+      "short": "USC",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0236": {
+      "display": "UT Martin",
+      "short": "UTM",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0237": {
+      "display": "UT Rio Grande Valley",
+      "short": "UTRGV",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0238": {
+      "display": "Utah",
+      "short": "UTAH",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0239": {
+      "display": "Utah State",
+      "short": "USU",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0240": {
+      "display": "Utah Tech",
+      "short": "UTU",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0241": {
+      "display": "UTEP",
+      "short": "UTEP",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0242": {
+      "display": "UTSA",
+      "short": "UTSA",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0243": {
+      "display": "Valparaiso",
+      "short": "VALP",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0244": {
+      "display": "Vanderbilt",
+      "short": "VAN",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0245": {
+      "display": "Villanova",
+      "short": "VILL",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0246": {
+      "display": "Virginia",
+      "short": "UVA",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0247": {
+      "display": "Virginia Tech",
+      "short": "VT",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0248": {
+      "display": "VMI",
+      "short": "VMI",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0249": {
+      "display": "Wagner",
+      "short": "WAG",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0250": {
+      "display": "Wake Forest",
+      "short": "WAKE",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0251": {
+      "display": "Washington",
+      "short": "UW",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0252": {
+      "display": "Washington State",
+      "short": "WSU",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0253": {
+      "display": "Weber State",
+      "short": "WEB",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0254": {
+      "display": "West Florida",
+      "short": "UWF",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0255": {
+      "display": "West Georgia",
+      "short": "UWG",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0256": {
+      "display": "West Virginia",
+      "short": "WVU",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0257": {
+      "display": "Western Carolina",
+      "short": "WCU",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0258": {
+      "display": "Western Illinois",
+      "short": "WIU",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0259": {
+      "display": "Western Michigan",
+      "short": "WMU",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0260": {
+      "display": "William & Mary",
+      "short": "W&M",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0261": {
+      "display": "Wisconsin",
+      "short": "WIS",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0262": {
+      "display": "WKU",
+      "short": "WKU",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0263": {
+      "display": "Wofford",
+      "short": "WOF",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0264": {
+      "display": "Wyoming",
+      "short": "WYO",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0265": {
+      "display": "Yale",
+      "short": "YALE",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0266": {
+      "display": "Youngstown State",
+      "short": "YSU",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    }
+  },
+  "conferences": {
+    "con_001": {
+      "display": "American Conference",
+      "short": "AAC"
+    },
+    "con_002": {
+      "display": "Atlantic Coast Conference",
+      "short": "ACC"
+    },
+    "con_003": {
+      "display": "Big 12 Conference",
+      "short": "B12"
+    },
+    "con_004": {
+      "display": "Big Ten Conference",
+      "short": "B1G"
+    },
+    "con_005": {
+      "display": "Conference USA",
+      "short": "CUSA"
+    },
+    "con_006": {
+      "display": "FBS Independents",
+      "short": "FBS IND"
+    },
+    "con_007": {
+      "display": "Mid-American Conference",
+      "short": "MAC"
+    },
+    "con_008": {
+      "display": "Mountain West Conference",
+      "short": "MW"
+    },
+    "con_009": {
+      "display": "Pac-12 Conference",
+      "short": "PAC12"
+    },
+    "con_010": {
+      "display": "Southeastern Conference",
+      "short": "SEC"
+    },
+    "con_011": {
+      "display": "Sun Belt Conference",
+      "short": "SBC"
+    },
+    "con_012": {
+      "display": "Big Sky Conference",
+      "short": "Big Sky"
+    },
+    "con_013": {
+      "display": "Coastal Athletic Association Football Conference",
+      "short": "CAA Football"
+    },
+    "con_014": {
+      "display": "FCS Independents",
+      "short": "FCS IND"
+    },
+    "con_015": {
+      "display": "Ivy League",
+      "short": "Ivy"
+    },
+    "con_016": {
+      "display": "Mid-Eastern Athletic Conference",
+      "short": "MEAC"
+    },
+    "con_017": {
+      "display": "Missouri Valley Football Conference",
+      "short": "MVFC"
+    },
+    "con_018": {
+      "display": "Northeast Conference",
+      "short": "NEC"
+    },
+    "con_019": {
+      "display": "Ohio Valley Conference",
+      "short": "OVC"
+    },
+    "con_020": {
+      "display": "Patriot League",
+      "short": "PL"
+    },
+    "con_021": {
+      "display": "Pioneer Football League",
+      "short": "PFL"
+    },
+    "con_022": {
+      "display": "Southern Conference",
+      "short": "SoCon"
+    },
+    "con_023": {
+      "display": "Southland Conference",
+      "short": "Southland"
+    },
+    "con_024": {
+      "display": "Southwestern Athletic Conference",
+      "short": "SWAC"
+    },
+    "con_025": {
+      "display": "United Athletic Conference",
+      "short": "UAC"
+    }
+  },
+  "divisions": {
+    "div_001": {
+      "display": "East",
+      "short": "East"
+    },
+    "div_002": {
+      "display": "West",
+      "short": "West"
+    },
+    "div_003": {
+      "display": "East",
+      "short": "East"
+    },
+    "div_004": {
+      "display": "West",
+      "short": "West"
+    }
+  }
+}

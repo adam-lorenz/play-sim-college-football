@@ -1,0 +1,1864 @@
+[
+  {
+    "id": "sch_0001",
+    "level": "FCS",
+    "conferenceId": "con_025",
+    "divisionId": null,
+    "regionId": "US-TX"
+  },
+  {
+    "id": "sch_0002",
+    "level": "FBS",
+    "conferenceId": "con_008",
+    "divisionId": null,
+    "regionId": "US-CO"
+  },
+  {
+    "id": "sch_0003",
+    "level": "FBS",
+    "conferenceId": "con_007",
+    "divisionId": null,
+    "regionId": "US-OH"
+  },
+  {
+    "id": "sch_0004",
+    "level": "FBS",
+    "conferenceId": "con_010",
+    "divisionId": null,
+    "regionId": "US-AL"
+  },
+  {
+    "id": "sch_0005",
+    "level": "FCS",
+    "conferenceId": "con_024",
+    "divisionId": "div_003",
+    "regionId": "US-AL"
+  },
+  {
+    "id": "sch_0006",
+    "level": "FCS",
+    "conferenceId": "con_024",
+    "divisionId": "div_003",
+    "regionId": "US-AL"
+  },
+  {
+    "id": "sch_0007",
+    "level": "FCS",
+    "conferenceId": "con_024",
+    "divisionId": "div_004",
+    "regionId": "US-MS"
+  },
+  {
+    "id": "sch_0008",
+    "level": "FBS",
+    "conferenceId": "con_011",
+    "divisionId": "div_001",
+    "regionId": "US-NC"
+  },
+  {
+    "id": "sch_0009",
+    "level": "FBS",
+    "conferenceId": "con_003",
+    "divisionId": null,
+    "regionId": "US-AZ"
+  },
+  {
+    "id": "sch_0010",
+    "level": "FBS",
+    "conferenceId": "con_003",
+    "divisionId": null,
+    "regionId": "US-AZ"
+  },
+  {
+    "id": "sch_0011",
+    "level": "FBS",
+    "conferenceId": "con_010",
+    "divisionId": null,
+    "regionId": "US-AR"
+  },
+  {
+    "id": "sch_0012",
+    "level": "FBS",
+    "conferenceId": "con_011",
+    "divisionId": "div_002",
+    "regionId": "US-AR"
+  },
+  {
+    "id": "sch_0013",
+    "level": "FCS",
+    "conferenceId": "con_024",
+    "divisionId": "div_004",
+    "regionId": "US-AR"
+  },
+  {
+    "id": "sch_0014",
+    "level": "FBS",
+    "conferenceId": "con_001",
+    "divisionId": null,
+    "regionId": "US-NY"
+  },
+  {
+    "id": "sch_0015",
+    "level": "FBS",
+    "conferenceId": "con_010",
+    "divisionId": null,
+    "regionId": "US-AL"
+  },
+  {
+    "id": "sch_0016",
+    "level": "FCS",
+    "conferenceId": "con_025",
+    "divisionId": null,
+    "regionId": "US-TN"
+  },
+  {
+    "id": "sch_0017",
+    "level": "FBS",
+    "conferenceId": "con_007",
+    "divisionId": null,
+    "regionId": "US-IN"
+  },
+  {
+    "id": "sch_0018",
+    "level": "FBS",
+    "conferenceId": "con_003",
+    "divisionId": null,
+    "regionId": "US-TX"
+  },
+  {
+    "id": "sch_0019",
+    "level": "FCS",
+    "conferenceId": "con_024",
+    "divisionId": "div_003",
+    "regionId": "US-FL"
+  },
+  {
+    "id": "sch_0020",
+    "level": "FBS",
+    "conferenceId": "con_009",
+    "divisionId": null,
+    "regionId": "US-ID"
+  },
+  {
+    "id": "sch_0021",
+    "level": "FBS",
+    "conferenceId": "con_002",
+    "divisionId": null,
+    "regionId": "US-MA"
+  },
+  {
+    "id": "sch_0022",
+    "level": "FBS",
+    "conferenceId": "con_007",
+    "divisionId": null,
+    "regionId": "US-OH"
+  },
+  {
+    "id": "sch_0023",
+    "level": "FCS",
+    "conferenceId": "con_015",
+    "divisionId": null,
+    "regionId": "US-RI"
+  },
+  {
+    "id": "sch_0024",
+    "level": "FCS",
+    "conferenceId": "con_013",
+    "divisionId": null,
+    "regionId": "US-RI"
+  },
+  {
+    "id": "sch_0025",
+    "level": "FCS",
+    "conferenceId": "con_020",
+    "divisionId": null,
+    "regionId": "US-PA"
+  },
+  {
+    "id": "sch_0026",
+    "level": "FBS",
+    "conferenceId": "con_007",
+    "divisionId": null,
+    "regionId": "US-NY"
+  },
+  {
+    "id": "sch_0027",
+    "level": "FCS",
+    "conferenceId": "con_021",
+    "divisionId": null,
+    "regionId": "US-IN"
+  },
+  {
+    "id": "sch_0028",
+    "level": "FBS",
+    "conferenceId": "con_003",
+    "divisionId": null,
+    "regionId": "US-UT"
+  },
+  {
+    "id": "sch_0029",
+    "level": "FCS",
+    "conferenceId": "con_012",
+    "divisionId": null,
+    "regionId": "US-CA"
+  },
+  {
+    "id": "sch_0030",
+    "level": "FBS",
+    "conferenceId": "con_002",
+    "divisionId": null,
+    "regionId": "US-CA"
+  },
+  {
+    "id": "sch_0031",
+    "level": "FCS",
+    "conferenceId": "con_013",
+    "divisionId": null,
+    "regionId": "US-NC"
+  },
+  {
+    "id": "sch_0032",
+    "level": "FCS",
+    "conferenceId": "con_025",
+    "divisionId": null,
+    "regionId": "US-AR"
+  },
+  {
+    "id": "sch_0033",
+    "level": "FCS",
+    "conferenceId": "con_018",
+    "divisionId": null,
+    "regionId": "US-CT"
+  },
+  {
+    "id": "sch_0034",
+    "level": "FBS",
+    "conferenceId": "con_007",
+    "divisionId": null,
+    "regionId": "US-MI"
+  },
+  {
+    "id": "sch_0035",
+    "level": "FCS",
+    "conferenceId": "con_019",
+    "divisionId": null,
+    "regionId": "US-SC"
+  },
+  {
+    "id": "sch_0036",
+    "level": "FBS",
+    "conferenceId": "con_001",
+    "divisionId": null,
+    "regionId": "US-NC"
+  },
+  {
+    "id": "sch_0037",
+    "level": "FCS",
+    "conferenceId": "con_022",
+    "divisionId": null,
+    "regionId": "US-TN"
+  },
+  {
+    "id": "sch_0038",
+    "level": "FCS",
+    "conferenceId": "con_018",
+    "divisionId": null,
+    "regionId": "US-IL"
+  },
+  {
+    "id": "sch_0039",
+    "level": "FBS",
+    "conferenceId": "con_003",
+    "divisionId": null,
+    "regionId": "US-OH"
+  },
+  {
+    "id": "sch_0040",
+    "level": "FBS",
+    "conferenceId": "con_002",
+    "divisionId": null,
+    "regionId": "US-SC"
+  },
+  {
+    "id": "sch_0041",
+    "level": "FBS",
+    "conferenceId": "con_011",
+    "divisionId": "div_001",
+    "regionId": "US-SC"
+  },
+  {
+    "id": "sch_0042",
+    "level": "FCS",
+    "conferenceId": "con_020",
+    "divisionId": null,
+    "regionId": "US-NY"
+  },
+  {
+    "id": "sch_0043",
+    "level": "FBS",
+    "conferenceId": "con_003",
+    "divisionId": null,
+    "regionId": "US-CO"
+  },
+  {
+    "id": "sch_0044",
+    "level": "FBS",
+    "conferenceId": "con_009",
+    "divisionId": null,
+    "regionId": "US-CO"
+  },
+  {
+    "id": "sch_0045",
+    "level": "FCS",
+    "conferenceId": "con_015",
+    "divisionId": null,
+    "regionId": "US-NY"
+  },
+  {
+    "id": "sch_0046",
+    "level": "FCS",
+    "conferenceId": "con_015",
+    "divisionId": null,
+    "regionId": "US-NY"
+  },
+  {
+    "id": "sch_0047",
+    "level": "FCS",
+    "conferenceId": "con_015",
+    "divisionId": null,
+    "regionId": "US-NH"
+  },
+  {
+    "id": "sch_0048",
+    "level": "FCS",
+    "conferenceId": "con_021",
+    "divisionId": null,
+    "regionId": "US-NC"
+  },
+  {
+    "id": "sch_0049",
+    "level": "FCS",
+    "conferenceId": "con_021",
+    "divisionId": null,
+    "regionId": "US-OH"
+  },
+  {
+    "id": "sch_0050",
+    "level": "FBS",
+    "conferenceId": "con_005",
+    "divisionId": null,
+    "regionId": "US-DE"
+  },
+  {
+    "id": "sch_0051",
+    "level": "FCS",
+    "conferenceId": "con_016",
+    "divisionId": null,
+    "regionId": "US-DE"
+  },
+  {
+    "id": "sch_0052",
+    "level": "FCS",
+    "conferenceId": "con_021",
+    "divisionId": null,
+    "regionId": "US-IA"
+  },
+  {
+    "id": "sch_0053",
+    "level": "FBS",
+    "conferenceId": "con_002",
+    "divisionId": null,
+    "regionId": "US-NC"
+  },
+  {
+    "id": "sch_0054",
+    "level": "FCS",
+    "conferenceId": "con_018",
+    "divisionId": null,
+    "regionId": "US-PA"
+  },
+  {
+    "id": "sch_0055",
+    "level": "FBS",
+    "conferenceId": "con_001",
+    "divisionId": null,
+    "regionId": "US-NC"
+  },
+  {
+    "id": "sch_0056",
+    "level": "FCS",
+    "conferenceId": "con_023",
+    "divisionId": null,
+    "regionId": "US-TX"
+  },
+  {
+    "id": "sch_0057",
+    "level": "FCS",
+    "conferenceId": "con_019",
+    "divisionId": null,
+    "regionId": "US-IL"
+  },
+  {
+    "id": "sch_0058",
+    "level": "FCS",
+    "conferenceId": "con_025",
+    "divisionId": null,
+    "regionId": "US-KY"
+  },
+  {
+    "id": "sch_0059",
+    "level": "FBS",
+    "conferenceId": "con_007",
+    "divisionId": null,
+    "regionId": "US-MI"
+  },
+  {
+    "id": "sch_0060",
+    "level": "FCS",
+    "conferenceId": "con_012",
+    "divisionId": null,
+    "regionId": "US-WA"
+  },
+  {
+    "id": "sch_0061",
+    "level": "FCS",
+    "conferenceId": "con_013",
+    "divisionId": null,
+    "regionId": "US-NC"
+  },
+  {
+    "id": "sch_0062",
+    "level": "FCS",
+    "conferenceId": "con_022",
+    "divisionId": null,
+    "regionId": "US-TN"
+  },
+  {
+    "id": "sch_0063",
+    "level": "FBS",
+    "conferenceId": "con_005",
+    "divisionId": null,
+    "regionId": "US-FL"
+  },
+  {
+    "id": "sch_0064",
+    "level": "FBS",
+    "conferenceId": "con_010",
+    "divisionId": null,
+    "regionId": "US-FL"
+  },
+  {
+    "id": "sch_0065",
+    "level": "FCS",
+    "conferenceId": "con_024",
+    "divisionId": "div_003",
+    "regionId": "US-FL"
+  },
+  {
+    "id": "sch_0066",
+    "level": "FBS",
+    "conferenceId": "con_001",
+    "divisionId": null,
+    "regionId": "US-FL"
+  },
+  {
+    "id": "sch_0067",
+    "level": "FBS",
+    "conferenceId": "con_002",
+    "divisionId": null,
+    "regionId": "US-FL"
+  },
+  {
+    "id": "sch_0068",
+    "level": "FCS",
+    "conferenceId": "con_020",
+    "divisionId": null,
+    "regionId": "US-NY"
+  },
+  {
+    "id": "sch_0069",
+    "level": "FBS",
+    "conferenceId": "con_009",
+    "divisionId": null,
+    "regionId": "US-CA"
+  },
+  {
+    "id": "sch_0070",
+    "level": "FCS",
+    "conferenceId": "con_022",
+    "divisionId": null,
+    "regionId": "US-SC"
+  },
+  {
+    "id": "sch_0071",
+    "level": "FCS",
+    "conferenceId": "con_019",
+    "divisionId": null,
+    "regionId": "US-NC"
+  },
+  {
+    "id": "sch_0072",
+    "level": "FCS",
+    "conferenceId": "con_020",
+    "divisionId": null,
+    "regionId": "US-DC"
+  },
+  {
+    "id": "sch_0073",
+    "level": "FBS",
+    "conferenceId": "con_010",
+    "divisionId": null,
+    "regionId": "US-GA"
+  },
+  {
+    "id": "sch_0074",
+    "level": "FBS",
+    "conferenceId": "con_011",
+    "divisionId": "div_001",
+    "regionId": "US-GA"
+  },
+  {
+    "id": "sch_0075",
+    "level": "FBS",
+    "conferenceId": "con_011",
+    "divisionId": "div_001",
+    "regionId": "US-GA"
+  },
+  {
+    "id": "sch_0076",
+    "level": "FBS",
+    "conferenceId": "con_002",
+    "divisionId": null,
+    "regionId": "US-GA"
+  },
+  {
+    "id": "sch_0077",
+    "level": "FCS",
+    "conferenceId": "con_024",
+    "divisionId": "div_004",
+    "regionId": "US-LA"
+  },
+  {
+    "id": "sch_0078",
+    "level": "FCS",
+    "conferenceId": "con_013",
+    "divisionId": null,
+    "regionId": "US-VA"
+  },
+  {
+    "id": "sch_0079",
+    "level": "FCS",
+    "conferenceId": "con_015",
+    "divisionId": null,
+    "regionId": "US-MA"
+  },
+  {
+    "id": "sch_0080",
+    "level": "FBS",
+    "conferenceId": "con_008",
+    "divisionId": null,
+    "regionId": "US-HI"
+  },
+  {
+    "id": "sch_0081",
+    "level": "FCS",
+    "conferenceId": "con_020",
+    "divisionId": null,
+    "regionId": "US-MA"
+  },
+  {
+    "id": "sch_0082",
+    "level": "FBS",
+    "conferenceId": "con_003",
+    "divisionId": null,
+    "regionId": "US-TX"
+  },
+  {
+    "id": "sch_0083",
+    "level": "FCS",
+    "conferenceId": "con_023",
+    "divisionId": null,
+    "regionId": "US-TX"
+  },
+  {
+    "id": "sch_0084",
+    "level": "FCS",
+    "conferenceId": "con_016",
+    "divisionId": null,
+    "regionId": "US-DC"
+  },
+  {
+    "id": "sch_0085",
+    "level": "FCS",
+    "conferenceId": "con_012",
+    "divisionId": null,
+    "regionId": "US-ID"
+  },
+  {
+    "id": "sch_0086",
+    "level": "FCS",
+    "conferenceId": "con_012",
+    "divisionId": null,
+    "regionId": "US-ID"
+  },
+  {
+    "id": "sch_0087",
+    "level": "FBS",
+    "conferenceId": "con_004",
+    "divisionId": null,
+    "regionId": "US-IL"
+  },
+  {
+    "id": "sch_0088",
+    "level": "FCS",
+    "conferenceId": "con_017",
+    "divisionId": null,
+    "regionId": "US-IL"
+  },
+  {
+    "id": "sch_0089",
+    "level": "FCS",
+    "conferenceId": "con_023",
+    "divisionId": null,
+    "regionId": "US-TX"
+  },
+  {
+    "id": "sch_0090",
+    "level": "FBS",
+    "conferenceId": "con_004",
+    "divisionId": null,
+    "regionId": "US-IN"
+  },
+  {
+    "id": "sch_0091",
+    "level": "FCS",
+    "conferenceId": "con_017",
+    "divisionId": null,
+    "regionId": "US-IN"
+  },
+  {
+    "id": "sch_0092",
+    "level": "FBS",
+    "conferenceId": "con_004",
+    "divisionId": null,
+    "regionId": "US-IA"
+  },
+  {
+    "id": "sch_0093",
+    "level": "FBS",
+    "conferenceId": "con_003",
+    "divisionId": null,
+    "regionId": "US-IA"
+  },
+  {
+    "id": "sch_0094",
+    "level": "FCS",
+    "conferenceId": "con_024",
+    "divisionId": "div_003",
+    "regionId": "US-MS"
+  },
+  {
+    "id": "sch_0095",
+    "level": "FBS",
+    "conferenceId": "con_005",
+    "divisionId": null,
+    "regionId": "US-AL"
+  },
+  {
+    "id": "sch_0096",
+    "level": "FBS",
+    "conferenceId": "con_001",
+    "divisionId": null,
+    "regionId": "US-VA"
+  },
+  {
+    "id": "sch_0097",
+    "level": "FBS",
+    "conferenceId": "con_003",
+    "divisionId": null,
+    "regionId": "US-KS"
+  },
+  {
+    "id": "sch_0098",
+    "level": "FBS",
+    "conferenceId": "con_003",
+    "divisionId": null,
+    "regionId": "US-KS"
+  },
+  {
+    "id": "sch_0099",
+    "level": "FBS",
+    "conferenceId": "con_005",
+    "divisionId": null,
+    "regionId": "US-GA"
+  },
+  {
+    "id": "sch_0100",
+    "level": "FBS",
+    "conferenceId": "con_007",
+    "divisionId": null,
+    "regionId": "US-OH"
+  },
+  {
+    "id": "sch_0101",
+    "level": "FBS",
+    "conferenceId": "con_010",
+    "divisionId": null,
+    "regionId": "US-KY"
+  },
+  {
+    "id": "sch_0102",
+    "level": "FCS",
+    "conferenceId": "con_020",
+    "divisionId": null,
+    "regionId": "US-PA"
+  },
+  {
+    "id": "sch_0103",
+    "level": "FCS",
+    "conferenceId": "con_023",
+    "divisionId": null,
+    "regionId": "US-TX"
+  },
+  {
+    "id": "sch_0104",
+    "level": "FCS",
+    "conferenceId": "con_020",
+    "divisionId": null,
+    "regionId": "US-PA"
+  },
+  {
+    "id": "sch_0105",
+    "level": "FBS",
+    "conferenceId": "con_005",
+    "divisionId": null,
+    "regionId": "US-VA"
+  },
+  {
+    "id": "sch_0106",
+    "level": "FCS",
+    "conferenceId": "con_019",
+    "divisionId": null,
+    "regionId": "US-MO"
+  },
+  {
+    "id": "sch_0107",
+    "level": "FCS",
+    "conferenceId": "con_018",
+    "divisionId": null,
+    "regionId": "US-NY"
+  },
+  {
+    "id": "sch_0108",
+    "level": "FBS",
+    "conferenceId": "con_011",
+    "divisionId": "div_002",
+    "regionId": "US-LA"
+  },
+  {
+    "id": "sch_0109",
+    "level": "FBS",
+    "conferenceId": "con_011",
+    "divisionId": "div_002",
+    "regionId": "US-LA"
+  },
+  {
+    "id": "sch_0110",
+    "level": "FBS",
+    "conferenceId": "con_002",
+    "divisionId": null,
+    "regionId": "US-KY"
+  },
+  {
+    "id": "sch_0111",
+    "level": "FBS",
+    "conferenceId": "con_010",
+    "divisionId": null,
+    "regionId": "US-LA"
+  },
+  {
+    "id": "sch_0112",
+    "level": "FCS",
+    "conferenceId": "con_013",
+    "divisionId": null,
+    "regionId": "US-ME"
+  },
+  {
+    "id": "sch_0113",
+    "level": "FCS",
+    "conferenceId": "con_021",
+    "divisionId": null,
+    "regionId": "US-NY"
+  },
+  {
+    "id": "sch_0114",
+    "level": "FBS",
+    "conferenceId": "con_011",
+    "divisionId": "div_001",
+    "regionId": "US-WV"
+  },
+  {
+    "id": "sch_0115",
+    "level": "FBS",
+    "conferenceId": "con_004",
+    "divisionId": null,
+    "regionId": "US-MD"
+  },
+  {
+    "id": "sch_0116",
+    "level": "FBS",
+    "conferenceId": "con_007",
+    "divisionId": null,
+    "regionId": "US-MA"
+  },
+  {
+    "id": "sch_0117",
+    "level": "FCS",
+    "conferenceId": "con_023",
+    "divisionId": null,
+    "regionId": "US-LA"
+  },
+  {
+    "id": "sch_0118",
+    "level": "FBS",
+    "conferenceId": "con_001",
+    "divisionId": null,
+    "regionId": "US-TN"
+  },
+  {
+    "id": "sch_0119",
+    "level": "FCS",
+    "conferenceId": "con_022",
+    "divisionId": null,
+    "regionId": "US-GA"
+  },
+  {
+    "id": "sch_0120",
+    "level": "FCS",
+    "conferenceId": "con_018",
+    "divisionId": null,
+    "regionId": "US-PA"
+  },
+  {
+    "id": "sch_0121",
+    "level": "FCS",
+    "conferenceId": "con_014",
+    "divisionId": null,
+    "regionId": "US-MA"
+  },
+  {
+    "id": "sch_0122",
+    "level": "FBS",
+    "conferenceId": "con_002",
+    "divisionId": null,
+    "regionId": "US-FL"
+  },
+  {
+    "id": "sch_0123",
+    "level": "FBS",
+    "conferenceId": "con_007",
+    "divisionId": null,
+    "regionId": "US-OH"
+  },
+  {
+    "id": "sch_0124",
+    "level": "FBS",
+    "conferenceId": "con_004",
+    "divisionId": null,
+    "regionId": "US-MI"
+  },
+  {
+    "id": "sch_0125",
+    "level": "FBS",
+    "conferenceId": "con_004",
+    "divisionId": null,
+    "regionId": "US-MI"
+  },
+  {
+    "id": "sch_0126",
+    "level": "FBS",
+    "conferenceId": "con_005",
+    "divisionId": null,
+    "regionId": "US-TN"
+  },
+  {
+    "id": "sch_0127",
+    "level": "FBS",
+    "conferenceId": "con_004",
+    "divisionId": null,
+    "regionId": "US-MN"
+  },
+  {
+    "id": "sch_0128",
+    "level": "FBS",
+    "conferenceId": "con_010",
+    "divisionId": null,
+    "regionId": "US-MS"
+  },
+  {
+    "id": "sch_0129",
+    "level": "FCS",
+    "conferenceId": "con_024",
+    "divisionId": "div_003",
+    "regionId": "US-MS"
+  },
+  {
+    "id": "sch_0130",
+    "level": "FBS",
+    "conferenceId": "con_010",
+    "divisionId": null,
+    "regionId": "US-MO"
+  },
+  {
+    "id": "sch_0131",
+    "level": "FBS",
+    "conferenceId": "con_005",
+    "divisionId": null,
+    "regionId": "US-MO"
+  },
+  {
+    "id": "sch_0132",
+    "level": "FCS",
+    "conferenceId": "con_013",
+    "divisionId": null,
+    "regionId": "US-NJ"
+  },
+  {
+    "id": "sch_0133",
+    "level": "FCS",
+    "conferenceId": "con_012",
+    "divisionId": null,
+    "regionId": "US-MT"
+  },
+  {
+    "id": "sch_0134",
+    "level": "FCS",
+    "conferenceId": "con_012",
+    "divisionId": null,
+    "regionId": "US-MT"
+  },
+  {
+    "id": "sch_0135",
+    "level": "FCS",
+    "conferenceId": "con_021",
+    "divisionId": null,
+    "regionId": "US-KY"
+  },
+  {
+    "id": "sch_0136",
+    "level": "FCS",
+    "conferenceId": "con_016",
+    "divisionId": null,
+    "regionId": "US-MD"
+  },
+  {
+    "id": "sch_0137",
+    "level": "FCS",
+    "conferenceId": "con_017",
+    "divisionId": null,
+    "regionId": "US-KY"
+  },
+  {
+    "id": "sch_0138",
+    "level": "FBS",
+    "conferenceId": "con_001",
+    "divisionId": null,
+    "regionId": "US-MD"
+  },
+  {
+    "id": "sch_0139",
+    "level": "FBS",
+    "conferenceId": "con_002",
+    "divisionId": null,
+    "regionId": "US-NC"
+  },
+  {
+    "id": "sch_0140",
+    "level": "FBS",
+    "conferenceId": "con_004",
+    "divisionId": null,
+    "regionId": "US-NE"
+  },
+  {
+    "id": "sch_0141",
+    "level": "FBS",
+    "conferenceId": "con_008",
+    "divisionId": null,
+    "regionId": "US-NV"
+  },
+  {
+    "id": "sch_0142",
+    "level": "FCS",
+    "conferenceId": "con_013",
+    "divisionId": null,
+    "regionId": "US-NH"
+  },
+  {
+    "id": "sch_0143",
+    "level": "FCS",
+    "conferenceId": "con_018",
+    "divisionId": null,
+    "regionId": "US-CT"
+  },
+  {
+    "id": "sch_0144",
+    "level": "FBS",
+    "conferenceId": "con_008",
+    "divisionId": null,
+    "regionId": "US-NM"
+  },
+  {
+    "id": "sch_0145",
+    "level": "FBS",
+    "conferenceId": "con_005",
+    "divisionId": null,
+    "regionId": "US-NM"
+  },
+  {
+    "id": "sch_0146",
+    "level": "FCS",
+    "conferenceId": "con_023",
+    "divisionId": null,
+    "regionId": "US-LA"
+  },
+  {
+    "id": "sch_0147",
+    "level": "FBS",
+    "conferenceId": "con_008",
+    "divisionId": null,
+    "regionId": "US-IL"
+  },
+  {
+    "id": "sch_0148",
+    "level": "FCS",
+    "conferenceId": "con_016",
+    "divisionId": null,
+    "regionId": "US-VA"
+  },
+  {
+    "id": "sch_0149",
+    "level": "FCS",
+    "conferenceId": "con_025",
+    "divisionId": null,
+    "regionId": "US-AL"
+  },
+  {
+    "id": "sch_0150",
+    "level": "FBS",
+    "conferenceId": "con_002",
+    "divisionId": null,
+    "regionId": "US-NC"
+  },
+  {
+    "id": "sch_0151",
+    "level": "FCS",
+    "conferenceId": "con_013",
+    "divisionId": null,
+    "regionId": "US-NC"
+  },
+  {
+    "id": "sch_0152",
+    "level": "FCS",
+    "conferenceId": "con_016",
+    "divisionId": null,
+    "regionId": "US-NC"
+  },
+  {
+    "id": "sch_0153",
+    "level": "FCS",
+    "conferenceId": "con_017",
+    "divisionId": null,
+    "regionId": "US-ND"
+  },
+  {
+    "id": "sch_0154",
+    "level": "FBS",
+    "conferenceId": "con_008",
+    "divisionId": null,
+    "regionId": "US-ND"
+  },
+  {
+    "id": "sch_0155",
+    "level": "FBS",
+    "conferenceId": "con_001",
+    "divisionId": null,
+    "regionId": "US-TX"
+  },
+  {
+    "id": "sch_0156",
+    "level": "FCS",
+    "conferenceId": "con_012",
+    "divisionId": null,
+    "regionId": "US-AZ"
+  },
+  {
+    "id": "sch_0157",
+    "level": "FCS",
+    "conferenceId": "con_012",
+    "divisionId": null,
+    "regionId": "US-CO"
+  },
+  {
+    "id": "sch_0158",
+    "level": "FCS",
+    "conferenceId": "con_017",
+    "divisionId": null,
+    "regionId": "US-IA"
+  },
+  {
+    "id": "sch_0159",
+    "level": "FBS",
+    "conferenceId": "con_004",
+    "divisionId": null,
+    "regionId": "US-IL"
+  },
+  {
+    "id": "sch_0160",
+    "level": "FCS",
+    "conferenceId": "con_023",
+    "divisionId": null,
+    "regionId": "US-LA"
+  },
+  {
+    "id": "sch_0161",
+    "level": "FBS",
+    "conferenceId": "con_006",
+    "divisionId": null,
+    "regionId": "US-IN"
+  },
+  {
+    "id": "sch_0162",
+    "level": "FBS",
+    "conferenceId": "con_007",
+    "divisionId": null,
+    "regionId": "US-OH"
+  },
+  {
+    "id": "sch_0163",
+    "level": "FBS",
+    "conferenceId": "con_004",
+    "divisionId": null,
+    "regionId": "US-OH"
+  },
+  {
+    "id": "sch_0164",
+    "level": "FBS",
+    "conferenceId": "con_010",
+    "divisionId": null,
+    "regionId": "US-OK"
+  },
+  {
+    "id": "sch_0165",
+    "level": "FBS",
+    "conferenceId": "con_003",
+    "divisionId": null,
+    "regionId": "US-OK"
+  },
+  {
+    "id": "sch_0166",
+    "level": "FBS",
+    "conferenceId": "con_011",
+    "divisionId": "div_001",
+    "regionId": "US-VA"
+  },
+  {
+    "id": "sch_0167",
+    "level": "FBS",
+    "conferenceId": "con_010",
+    "divisionId": null,
+    "regionId": "US-MS"
+  },
+  {
+    "id": "sch_0168",
+    "level": "FBS",
+    "conferenceId": "con_004",
+    "divisionId": null,
+    "regionId": "US-OR"
+  },
+  {
+    "id": "sch_0169",
+    "level": "FBS",
+    "conferenceId": "con_009",
+    "divisionId": null,
+    "regionId": "US-OR"
+  },
+  {
+    "id": "sch_0170",
+    "level": "FCS",
+    "conferenceId": "con_015",
+    "divisionId": null,
+    "regionId": "US-PA"
+  },
+  {
+    "id": "sch_0171",
+    "level": "FBS",
+    "conferenceId": "con_004",
+    "divisionId": null,
+    "regionId": "US-PA"
+  },
+  {
+    "id": "sch_0172",
+    "level": "FBS",
+    "conferenceId": "con_002",
+    "divisionId": null,
+    "regionId": "US-PA"
+  },
+  {
+    "id": "sch_0173",
+    "level": "FCS",
+    "conferenceId": "con_012",
+    "divisionId": null,
+    "regionId": "US-OR"
+  },
+  {
+    "id": "sch_0174",
+    "level": "FCS",
+    "conferenceId": "con_024",
+    "divisionId": "div_004",
+    "regionId": "US-TX"
+  },
+  {
+    "id": "sch_0175",
+    "level": "FCS",
+    "conferenceId": "con_021",
+    "divisionId": null,
+    "regionId": "US-SC"
+  },
+  {
+    "id": "sch_0176",
+    "level": "FCS",
+    "conferenceId": "con_015",
+    "divisionId": null,
+    "regionId": "US-NJ"
+  },
+  {
+    "id": "sch_0177",
+    "level": "FBS",
+    "conferenceId": "con_004",
+    "divisionId": null,
+    "regionId": "US-IN"
+  },
+  {
+    "id": "sch_0178",
+    "level": "FCS",
+    "conferenceId": "con_013",
+    "divisionId": null,
+    "regionId": "US-RI"
+  },
+  {
+    "id": "sch_0179",
+    "level": "FBS",
+    "conferenceId": "con_001",
+    "divisionId": null,
+    "regionId": "US-TX"
+  },
+  {
+    "id": "sch_0180",
+    "level": "FCS",
+    "conferenceId": "con_020",
+    "divisionId": null,
+    "regionId": "US-VA"
+  },
+  {
+    "id": "sch_0181",
+    "level": "FCS",
+    "conferenceId": "con_018",
+    "divisionId": null,
+    "regionId": "US-PA"
+  },
+  {
+    "id": "sch_0182",
+    "level": "FBS",
+    "conferenceId": "con_004",
+    "divisionId": null,
+    "regionId": "US-NJ"
+  },
+  {
+    "id": "sch_0183",
+    "level": "FBS",
+    "conferenceId": "con_007",
+    "divisionId": null,
+    "regionId": "US-CA"
+  },
+  {
+    "id": "sch_0184",
+    "level": "FCS",
+    "conferenceId": "con_013",
+    "divisionId": null,
+    "regionId": "US-CT"
+  },
+  {
+    "id": "sch_0185",
+    "level": "FBS",
+    "conferenceId": "con_005",
+    "divisionId": null,
+    "regionId": "US-TX"
+  },
+  {
+    "id": "sch_0186",
+    "level": "FCS",
+    "conferenceId": "con_022",
+    "divisionId": null,
+    "regionId": "US-AL"
+  },
+  {
+    "id": "sch_0187",
+    "level": "FCS",
+    "conferenceId": "con_021",
+    "divisionId": null,
+    "regionId": "US-CA"
+  },
+  {
+    "id": "sch_0188",
+    "level": "FBS",
+    "conferenceId": "con_009",
+    "divisionId": null,
+    "regionId": "US-CA"
+  },
+  {
+    "id": "sch_0189",
+    "level": "FBS",
+    "conferenceId": "con_008",
+    "divisionId": null,
+    "regionId": "US-CA"
+  },
+  {
+    "id": "sch_0190",
+    "level": "FBS",
+    "conferenceId": "con_002",
+    "divisionId": null,
+    "regionId": "US-TX"
+  },
+  {
+    "id": "sch_0191",
+    "level": "FBS",
+    "conferenceId": "con_011",
+    "divisionId": "div_002",
+    "regionId": "US-AL"
+  },
+  {
+    "id": "sch_0192",
+    "level": "FBS",
+    "conferenceId": "con_010",
+    "divisionId": null,
+    "regionId": "US-SC"
+  },
+  {
+    "id": "sch_0193",
+    "level": "FCS",
+    "conferenceId": "con_016",
+    "divisionId": null,
+    "regionId": "US-SC"
+  },
+  {
+    "id": "sch_0194",
+    "level": "FCS",
+    "conferenceId": "con_017",
+    "divisionId": null,
+    "regionId": "US-SD"
+  },
+  {
+    "id": "sch_0195",
+    "level": "FCS",
+    "conferenceId": "con_017",
+    "divisionId": null,
+    "regionId": "US-SD"
+  },
+  {
+    "id": "sch_0196",
+    "level": "FBS",
+    "conferenceId": "con_001",
+    "divisionId": null,
+    "regionId": "US-FL"
+  },
+  {
+    "id": "sch_0197",
+    "level": "FCS",
+    "conferenceId": "con_019",
+    "divisionId": null,
+    "regionId": "US-MO"
+  },
+  {
+    "id": "sch_0198",
+    "level": "FCS",
+    "conferenceId": "con_023",
+    "divisionId": null,
+    "regionId": "US-LA"
+  },
+  {
+    "id": "sch_0199",
+    "level": "FCS",
+    "conferenceId": "con_024",
+    "divisionId": "div_004",
+    "regionId": "US-LA"
+  },
+  {
+    "id": "sch_0200",
+    "level": "FCS",
+    "conferenceId": "con_017",
+    "divisionId": null,
+    "regionId": "US-IL"
+  },
+  {
+    "id": "sch_0201",
+    "level": "FBS",
+    "conferenceId": "con_011",
+    "divisionId": "div_002",
+    "regionId": "US-MS"
+  },
+  {
+    "id": "sch_0202",
+    "level": "FCS",
+    "conferenceId": "con_012",
+    "divisionId": null,
+    "regionId": "US-UT"
+  },
+  {
+    "id": "sch_0203",
+    "level": "FCS",
+    "conferenceId": "con_021",
+    "divisionId": null,
+    "regionId": "US-MN"
+  },
+  {
+    "id": "sch_0204",
+    "level": "FBS",
+    "conferenceId": "con_002",
+    "divisionId": null,
+    "regionId": "US-CA"
+  },
+  {
+    "id": "sch_0205",
+    "level": "FCS",
+    "conferenceId": "con_023",
+    "divisionId": null,
+    "regionId": "US-TX"
+  },
+  {
+    "id": "sch_0206",
+    "level": "FCS",
+    "conferenceId": "con_021",
+    "divisionId": null,
+    "regionId": "US-FL"
+  },
+  {
+    "id": "sch_0207",
+    "level": "FCS",
+    "conferenceId": "con_018",
+    "divisionId": null,
+    "regionId": "US-MA"
+  },
+  {
+    "id": "sch_0208",
+    "level": "FCS",
+    "conferenceId": "con_013",
+    "divisionId": null,
+    "regionId": "US-NY"
+  },
+  {
+    "id": "sch_0209",
+    "level": "FBS",
+    "conferenceId": "con_002",
+    "divisionId": null,
+    "regionId": "US-NY"
+  },
+  {
+    "id": "sch_0210",
+    "level": "FCS",
+    "conferenceId": "con_025",
+    "divisionId": null,
+    "regionId": "US-TX"
+  },
+  {
+    "id": "sch_0211",
+    "level": "FBS",
+    "conferenceId": "con_003",
+    "divisionId": null,
+    "regionId": "US-TX"
+  },
+  {
+    "id": "sch_0212",
+    "level": "FBS",
+    "conferenceId": "con_001",
+    "divisionId": null,
+    "regionId": "US-PA"
+  },
+  {
+    "id": "sch_0213",
+    "level": "FBS",
+    "conferenceId": "con_010",
+    "divisionId": null,
+    "regionId": "US-TN"
+  },
+  {
+    "id": "sch_0214",
+    "level": "FCS",
+    "conferenceId": "con_019",
+    "divisionId": null,
+    "regionId": "US-TN"
+  },
+  {
+    "id": "sch_0215",
+    "level": "FCS",
+    "conferenceId": "con_022",
+    "divisionId": null,
+    "regionId": "US-TN"
+  },
+  {
+    "id": "sch_0216",
+    "level": "FBS",
+    "conferenceId": "con_010",
+    "divisionId": null,
+    "regionId": "US-TX"
+  },
+  {
+    "id": "sch_0217",
+    "level": "FBS",
+    "conferenceId": "con_010",
+    "divisionId": null,
+    "regionId": "US-TX"
+  },
+  {
+    "id": "sch_0218",
+    "level": "FCS",
+    "conferenceId": "con_024",
+    "divisionId": "div_004",
+    "regionId": "US-TX"
+  },
+  {
+    "id": "sch_0219",
+    "level": "FBS",
+    "conferenceId": "con_009",
+    "divisionId": null,
+    "regionId": "US-TX"
+  },
+  {
+    "id": "sch_0220",
+    "level": "FBS",
+    "conferenceId": "con_003",
+    "divisionId": null,
+    "regionId": "US-TX"
+  },
+  {
+    "id": "sch_0221",
+    "level": "FCS",
+    "conferenceId": "con_022",
+    "divisionId": null,
+    "regionId": "US-SC"
+  },
+  {
+    "id": "sch_0222",
+    "level": "FBS",
+    "conferenceId": "con_007",
+    "divisionId": null,
+    "regionId": "US-OH"
+  },
+  {
+    "id": "sch_0223",
+    "level": "FCS",
+    "conferenceId": "con_013",
+    "divisionId": null,
+    "regionId": "US-MD"
+  },
+  {
+    "id": "sch_0224",
+    "level": "FBS",
+    "conferenceId": "con_011",
+    "divisionId": "div_002",
+    "regionId": "US-AL"
+  },
+  {
+    "id": "sch_0225",
+    "level": "FBS",
+    "conferenceId": "con_001",
+    "divisionId": null,
+    "regionId": "US-LA"
+  },
+  {
+    "id": "sch_0226",
+    "level": "FBS",
+    "conferenceId": "con_001",
+    "divisionId": null,
+    "regionId": "US-OK"
+  },
+  {
+    "id": "sch_0227",
+    "level": "FBS",
+    "conferenceId": "con_001",
+    "divisionId": null,
+    "regionId": "US-AL"
+  },
+  {
+    "id": "sch_0228",
+    "level": "FCS",
+    "conferenceId": "con_013",
+    "divisionId": null,
+    "regionId": "US-NY"
+  },
+  {
+    "id": "sch_0229",
+    "level": "FCS",
+    "conferenceId": "con_012",
+    "divisionId": null,
+    "regionId": "US-CA"
+  },
+  {
+    "id": "sch_0230",
+    "level": "FBS",
+    "conferenceId": "con_003",
+    "divisionId": null,
+    "regionId": "US-FL"
+  },
+  {
+    "id": "sch_0231",
+    "level": "FBS",
+    "conferenceId": "con_004",
+    "divisionId": null,
+    "regionId": "US-CA"
+  },
+  {
+    "id": "sch_0232",
+    "level": "FBS",
+    "conferenceId": "con_006",
+    "divisionId": null,
+    "regionId": "US-CT"
+  },
+  {
+    "id": "sch_0233",
+    "level": "FBS",
+    "conferenceId": "con_011",
+    "divisionId": "div_002",
+    "regionId": "US-LA"
+  },
+  {
+    "id": "sch_0234",
+    "level": "FBS",
+    "conferenceId": "con_008",
+    "divisionId": null,
+    "regionId": "US-NV"
+  },
+  {
+    "id": "sch_0235",
+    "level": "FBS",
+    "conferenceId": "con_004",
+    "divisionId": null,
+    "regionId": "US-CA"
+  },
+  {
+    "id": "sch_0236",
+    "level": "FCS",
+    "conferenceId": "con_019",
+    "divisionId": null,
+    "regionId": "US-TN"
+  },
+  {
+    "id": "sch_0237",
+    "level": "FCS",
+    "conferenceId": "con_023",
+    "divisionId": null,
+    "regionId": "US-TX"
+  },
+  {
+    "id": "sch_0238",
+    "level": "FBS",
+    "conferenceId": "con_003",
+    "divisionId": null,
+    "regionId": "US-UT"
+  },
+  {
+    "id": "sch_0239",
+    "level": "FBS",
+    "conferenceId": "con_009",
+    "divisionId": null,
+    "regionId": "US-UT"
+  },
+  {
+    "id": "sch_0240",
+    "level": "FCS",
+    "conferenceId": "con_012",
+    "divisionId": null,
+    "regionId": "US-UT"
+  },
+  {
+    "id": "sch_0241",
+    "level": "FBS",
+    "conferenceId": "con_008",
+    "divisionId": null,
+    "regionId": "US-TX"
+  },
+  {
+    "id": "sch_0242",
+    "level": "FBS",
+    "conferenceId": "con_001",
+    "divisionId": null,
+    "regionId": "US-TX"
+  },
+  {
+    "id": "sch_0243",
+    "level": "FCS",
+    "conferenceId": "con_021",
+    "divisionId": null,
+    "regionId": "US-IN"
+  },
+  {
+    "id": "sch_0244",
+    "level": "FBS",
+    "conferenceId": "con_010",
+    "divisionId": null,
+    "regionId": "US-TN"
+  },
+  {
+    "id": "sch_0245",
+    "level": "FCS",
+    "conferenceId": "con_020",
+    "divisionId": null,
+    "regionId": "US-PA"
+  },
+  {
+    "id": "sch_0246",
+    "level": "FBS",
+    "conferenceId": "con_002",
+    "divisionId": null,
+    "regionId": "US-VA"
+  },
+  {
+    "id": "sch_0247",
+    "level": "FBS",
+    "conferenceId": "con_002",
+    "divisionId": null,
+    "regionId": "US-VA"
+  },
+  {
+    "id": "sch_0248",
+    "level": "FCS",
+    "conferenceId": "con_022",
+    "divisionId": null,
+    "regionId": "US-VA"
+  },
+  {
+    "id": "sch_0249",
+    "level": "FCS",
+    "conferenceId": "con_018",
+    "divisionId": null,
+    "regionId": "US-NY"
+  },
+  {
+    "id": "sch_0250",
+    "level": "FBS",
+    "conferenceId": "con_002",
+    "divisionId": null,
+    "regionId": "US-NC"
+  },
+  {
+    "id": "sch_0251",
+    "level": "FBS",
+    "conferenceId": "con_004",
+    "divisionId": null,
+    "regionId": "US-WA"
+  },
+  {
+    "id": "sch_0252",
+    "level": "FBS",
+    "conferenceId": "con_009",
+    "divisionId": null,
+    "regionId": "US-WA"
+  },
+  {
+    "id": "sch_0253",
+    "level": "FCS",
+    "conferenceId": "con_012",
+    "divisionId": null,
+    "regionId": "US-UT"
+  },
+  {
+    "id": "sch_0254",
+    "level": "FCS",
+    "conferenceId": "con_025",
+    "divisionId": null,
+    "regionId": "US-FL"
+  },
+  {
+    "id": "sch_0255",
+    "level": "FCS",
+    "conferenceId": "con_025",
+    "divisionId": null,
+    "regionId": "US-GA"
+  },
+  {
+    "id": "sch_0256",
+    "level": "FBS",
+    "conferenceId": "con_003",
+    "divisionId": null,
+    "regionId": "US-WV"
+  },
+  {
+    "id": "sch_0257",
+    "level": "FCS",
+    "conferenceId": "con_022",
+    "divisionId": null,
+    "regionId": "US-NC"
+  },
+  {
+    "id": "sch_0258",
+    "level": "FCS",
+    "conferenceId": "con_019",
+    "divisionId": null,
+    "regionId": "US-IL"
+  },
+  {
+    "id": "sch_0259",
+    "level": "FBS",
+    "conferenceId": "con_007",
+    "divisionId": null,
+    "regionId": "US-MI"
+  },
+  {
+    "id": "sch_0260",
+    "level": "FCS",
+    "conferenceId": "con_020",
+    "divisionId": null,
+    "regionId": "US-VA"
+  },
+  {
+    "id": "sch_0261",
+    "level": "FBS",
+    "conferenceId": "con_004",
+    "divisionId": null,
+    "regionId": "US-WI"
+  },
+  {
+    "id": "sch_0262",
+    "level": "FBS",
+    "conferenceId": "con_005",
+    "divisionId": null,
+    "regionId": "US-KY"
+  },
+  {
+    "id": "sch_0263",
+    "level": "FCS",
+    "conferenceId": "con_022",
+    "divisionId": null,
+    "regionId": "US-SC"
+  },
+  {
+    "id": "sch_0264",
+    "level": "FBS",
+    "conferenceId": "con_008",
+    "divisionId": null,
+    "regionId": "US-WY"
+  },
+  {
+    "id": "sch_0265",
+    "level": "FCS",
+    "conferenceId": "con_015",
+    "divisionId": null,
+    "regionId": "US-CT"
+  },
+  {
+    "id": "sch_0266",
+    "level": "FCS",
+    "conferenceId": "con_017",
+    "divisionId": null,
+    "regionId": "US-OH"
+  }
+]
