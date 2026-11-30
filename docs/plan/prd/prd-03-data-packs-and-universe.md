@@ -34,7 +34,7 @@ RulesPack   { seasonWeeks, regularSeasonGames, byesPerTeam, rosterLimit, … ; p
 ```
 - **Ids are stable and never reused or renumbered.** A school's id is its identity for ever, even if it changes conference or name. Ids match `^sch_[0-9]{4}$`, `^con_[0-9]{3}$` and `^div_[0-9]{3}$`.
 - No `tier` or other starting-strength field (register D23). Starting strength is a separate design decision, keyed by school id when it is made.
-- Optional fields (`nickname`, `mascot`, `stadium`) are `null` by default and **must stay `null` until counsel clears them** (D20); a validator rule fails if any is non-null in the shipped pack unless the manifest has `"cleared": true` with a note and date.
+- Optional fields (`nickname`, `mascot`, `stadium`) are `null` by default and **must stay `null` until counsel clears them** (D20); a validator rule fails if any is non-null in the shipped pack unless the manifest has `"cleared": true` with a nonblank `note` and real `date` (`YYYY-MM-DD`) in that names manifest.
 - **Rules pack values are sourced.** Each value carries its source and retrieval date. Values not yet sourced are `null`, and the validator fails any `null` when run with `--release`, so nothing ships on a guess. Verified facts so far: the FBS season is 14 weeks with 12 games and two byes starting 2027 (NCAA, June 2026); playoff size is 12 in 2026 and **24 from 2027-28**, the format the game models (D24; NCAA.com, Nov 11 2026).
 
 ### 3.3 `resolveName` (`src/domain/names.ts`)

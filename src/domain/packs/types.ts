@@ -43,7 +43,9 @@ export interface PackManifestFields {
 /** Universe manifests declare the school count independently of their content checksum. */
 export type PackManifest = PackManifestFields & (
   | { kind: 'universe'; expectedSchoolCount: number }
-  | { kind: Exclude<PackKind, 'universe'> }
+  | { kind: 'names'; cleared?: false }
+  | { kind: 'names'; cleared: true; note: string; date: string }
+  | { kind: Exclude<PackKind, 'universe' | 'names'> }
 );
 
 /**

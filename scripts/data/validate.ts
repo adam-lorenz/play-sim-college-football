@@ -4,7 +4,7 @@ import { Ajv2020 } from 'ajv/dist/2020.js';
 import type { ErrorObject, ValidateFunction } from 'ajv/dist/2020.js';
 import type { Conference, NamePack, PackKind, PackManifest, School, SourcedValue } from '../../src/domain/packs/types.ts';
 import { findDuplicateKeys, packChecksum } from './json.ts';
-import { contentFiles, manifestSchema, universeManifestSchema } from './schemas.ts';
+import { clearedNamesManifestSchema, contentFiles, manifestSchema, unclearedNamesManifestSchema, universeManifestSchema } from './schemas.ts';
 import type { ContentFile } from './schemas.ts';
 
 export const manifestFile = 'manifest.json';
@@ -163,7 +163,13 @@ function rulesProblems(rules: unknown, release: boolean, builtOn: string | undef
 
 function validateManifest(pack: string, manifest: unknown, problems: string[]): manifest is PackManifest {
   const label = pack + '/' + manifestFile;
-  const schema = (manifest as { kind?: unknown } | null)?.kind === 'universe' ? universeManifestSchema : manifestSchema;
+  const fields = manifest as { kind?: unknown; cleared?: unknown } | null;
+  let schema: object = manifestSchema;
+  if (fields?.kind === 'universe') {
+    schema = universeManifestSchema;
+  } else if (fields?.kind === 'names' && Object.hasOwn(fields, 'cleared')) {
+    schema = fields.cleared === true ? clearedNamesManifestSchema : unclearedNamesManifestSchema;
+  }
   const schemaErrors = schemaProblems(schema, manifest);
   problems.push(...schemaErrors.map((problem) => label + ': ' + problem));
   if (schemaErrors.length > 0) {
@@ -176,6 +182,9 @@ function validateManifest(pack: string, manifest: unknown, problems: string[]): 
   }
   if (!isCalendarDate(valid.builtOn)) {
     problems.push(label + ': /builtOn ' + JSON.stringify(valid.builtOn) + ' is not a real date');
+  }
+  if (valid.kind === 'names' && valid.cleared && !isCalendarDate(valid.date)) {
+    problems.push(label + ': /date ' + JSON.stringify(valid.date) + ' is not a real date');
   }
   valid.sources.forEach((source, index) => {
     if (!isCalendarDate(source.retrieved)) {
@@ -238,6 +247,18 @@ export function validatePack(directory: string, pack: string, options: ValidateO
     const before = problems.length;
     problems.push(...schemaProblems(file.schema, data.value).map((problem) => label + ': ' + problem));
     problems.push(...duplicateIds(file, data.value).map((problem) => label + ': ' + problem));
+    if (kind === 'names' && manifestValid && problems.length === before) {
+      const namesManifest = manifest.value as Extract<PackManifest, { kind: 'names' }>;
+      if (!namesManifest.cleared) {
+        for (const [id, school] of Object.entries((data.value as NamePack).schools)) {
+          for (const field of ['nickname', 'mascot', 'stadium'] as const) {
+            if (school[field] !== null) {
+              problems.push(label + ': /schools/' + id + '/' + field + ' must be null without documented clearance');
+            }
+          }
+        }
+      }
+    }
     if (kind === 'rules' && problems.length === before) {
       problems.push(...rulesProblems(data.value, options.release === true,
         manifestValid ? (manifest.value as PackManifest).builtOn : undefined).map((problem) => label + ': ' + problem));
