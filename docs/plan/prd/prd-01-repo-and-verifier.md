@@ -45,6 +45,7 @@ Flags: `--quick` (skip V4's long suite), `--sabotage` (§3.3), `--json` (writes 
 | G3 banned math | No `Math.exp`, `Math.log*`, `Math.sin`, `Math.cos`, `Math.tan`, `Math.pow` or `**` with a non-integer exponent in `src/domain/**` except inside `src/domain/det-math.ts` | Source scan |
 | G4 env reads | No `process.env` outside `src/server/api/config.ts` | Source scan |
 | G5 stored names | No display name strings used as keys or ids; ids match `^[a-z]{3}_[0-9a-z]+$` (enforced where data lands; stub until PRD-03) | PRD-03 |
+| G6 name resolution | In `src/domain/**`, `resolveName` (`src/domain/names.ts`) is the only path from an id to display text: no other read of name-pack entries, and no name-pack data passed to serialization or hashing. Calls to `resolveName` itself do not trip it | Type-aware source scan (PRD-03 S3.6 and its acceptance line on `resolveName`) |
 
 ### 3.3 Sabotage runner
 `pnpm verify --sabotage` runs one script per guard in `verify/sabotage/`. Each: (1) writes a throwaway file that breaks the rule (for example `src/domain/__sabotage__/uses-random.ts` containing `Math.random()`), (2) runs the guard and **requires FAIL**, (3) deletes the file, (4) runs the guard and **requires PASS**, (5) requires `git status --porcelain` to be empty. It fails if any guard has no sabotage script. A check that cannot fail is not a check.
