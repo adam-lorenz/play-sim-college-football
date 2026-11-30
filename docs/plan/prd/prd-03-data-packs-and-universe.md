@@ -1,6 +1,6 @@
 # PRD-03: Data packs and the school universe
 
-**Status:** draft 1, 2026-11-28. **Phase:** P0 (Dec 7–18). **Decisions:** D6, D18, D19, D20, D21, D23; research R1, R3. **Needs:** PRD-01 through S1.2. **Open:** Q8 (exact name-pack rules). **Milestone:** M0.
+**Status:** draft 1, 2026-11-28. **Phase:** P0 (Dec 7–18). **Decisions:** D6, D18, D19, D20, D21, D23, D24–D31; research R1, R3. **Needs:** PRD-01 through S1.2. **Open:** Q8 (exact name-pack rules). **Milestone:** M0.
 
 **In one sentence:** define the data-pack format and build the school universe (about 260 FBS and FCS schools with conferences) with two swappable name packs, real and plain, so a single setting changes what every school is called and nothing else.
 
@@ -50,16 +50,17 @@ Fictional but plausible school names (for example "North Ridge State"), built by
 | S3.2 | Loader: `loadPacks(dir)` returns typed, frozen objects; `resolveName` | Tests: unknown id throws; the loader returns objects that throw when mutated | S3.1 |
 | S3.3 | Cross-pack validation: every school has a conference; each school matches its conference level; membership follows sourced alignment without a universal minimum (D25); **every school has an entry in every names pack**; ids unique and match patterns; counts match `manifest.expectedSchoolCount` | `pnpm data:validate` PASS on the fixture universe; each rule has a failing fixture | S3.2 |
 | S3.4 | Optional-field guard: non-null `nickname`/`mascot`/`stadium` fails unless `cleared: true` with note and date | Failing fixture shown; sabotage script added to PRD-01's runner | S3.3 |
-| S3.5 | Plain-name tool and committed `names-plain` pack for the fixture universe, with collision check against the real pack | Tool is deterministic (same seed, same output); a planted collision is rejected | S3.3 |
+| S3.5 | Plain-name tool and committed `names-plain` pack for the fixture universe, with collision check against the real pack; if S3.8a has landed, the pack also names every division | Tool is deterministic (same seed, same output); a planted collision is rejected | S3.3 |
 | S3.6 | **Name-invariance test:** a stub simulation that hashes only ids; run under both name packs | Hash identical under `real` and `plain`; sabotage: make the stub read a display name and the test goes red | S3.5 |
 | S3.7 | Rules pack skeleton with `null` for every unsourced value and a `--release` flag that fails on any `null` | `pnpm data:validate` PASS without `--release`; fails with it until Claude fills the values | S3.1 |
-| S3.8a | Universe schema for D26–D31: conference `group` and `divisions`, school `divisionId`, nullable `hasTitleGame` that `--release` fails, division names in every names pack, with cross-checks | Each new rule has a failing case; the fixture universe still passes | S3.4 |
+| S3.8a | Universe schema for D26–D31. Conference `group` agrees with its level (`power4`, `group6`, `fbsIndependent` are FBS; `fcs`, `fcsIndependent` are FCS), and each independents group appears at most once per universe (D27). Conference `divisions` with ids `^div_[0-9]{3}$`, unique per universe; a school's `divisionId` is non-null exactly when its conference has divisions, and names one of them. `hasTitleGame` is `null | boolean`; `--release` fails on `null` (D31); independents have `hasTitleGame: false` and no divisions. `regionId` matches `^US-[A-Z]{2}$` (D26), with fixtures migrated. Every names pack names every division | Each rule has a failing and a passing case; the fixture universe still passes | S3.4 (validator PRs stay in sequence; functionally S3.3) |
 | S3.8 | **Real universe:** compile about 260 FBS and FCS schools and their conferences, as aligned for 2027-28 (D24), frozen at a dated cutoff, with sources and retrieval dates in the manifest; add `names-real` | `pnpm data:validate` PASS; `--release` fails only on the rules values S3.9 owns and the title games not yet announced (D31); counts match; a spot check of 20 schools against the cited sources is attached | S3.8a; **Claude** (research; counsel reviews names per Q8) |
 | S3.9 | **Rules pack values** sourced and dated (R1): roster limits, scholarship or roster-cap rules, overtime format, playoff size and automatic bids, season structure | No `null` remains; every value has a source and a date | **Claude** (research) |
 | S3.10 | Plain-name pack for the real universe | Validator PASS; no collision with `names-real` | S3.5, S3.8 |
+| S3.11 | **February recheck** (D29, D31): recheck membership against dated sources, record moves as `conferenceId` edits with a dated note in the research file, fill in title games as conferences announce them | Research note updated with sources; `--release` reports no unknown title game that has since been announced | **Claude**, early Feb 2027 |
 
 ## 5. Acceptance criteria
-- [ ] `pnpm data:validate --release` exits 0 on the real universe: unique ids, every school in a conference, every school in both name packs, no `null` in the rules pack, optional fields null.
+- [ ] `pnpm data:validate --release` exits 0 on the real universe: unique ids, every school in a conference, every school in both name packs, no `null` in the rules pack, optional fields null. *(Can't be met until S3.9 fills the rules values and S3.11 fills the title games, which some conferences won't announce before early 2027.)*
 - [ ] **Name invariance:** the id-only simulation hash is identical under `real` and `plain`.
 - [ ] A planted real-name collision in the plain pack fails the validator.
 - [ ] Setting a school's `nickname` to a string without `cleared: true` fails the validator.
@@ -68,6 +69,7 @@ Fictional but plausible school names (for example "North Ridge State"), built by
 
 ## 6. Traps
 - **Do not store a display name anywhere that a result depends on.** Not in the event log, not in a hash, not as a map key.
+- **Flags and dated notes live in the research file, not the pack.** The school schema has no note or flag field. A school flagged under D28 (Stonehill) and every dated realignment note (D29) go in that universe's research file under `docs/research/`, which the manifest's sources point to.
 - **Do not renumber ids** when a conference realigns. Realignment is a change to `conferenceId` on the school, with a dated note.
 - **Do not paste conference lists from memory.** Alignments change; every list needs a source and a date (S3.8).
 - Any future starting-strength value (D23) is not a rating of the real school and must never be described as one in any text a player sees.
