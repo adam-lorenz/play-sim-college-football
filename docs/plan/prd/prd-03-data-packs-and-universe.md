@@ -26,8 +26,8 @@ data/packs/rules-2027/rules.json
 
 ### 3.2 Schemas (illustrative; the validator is the authority)
 ```ts
-School      { id: "sch_0001", level: "FBS" | "FCS", conferenceId: "con_001", regionId: string }
-Conference  { id: "con_001", level: "FBS" | "FCS", hasTitleGame: boolean }   // hasTitleGame: does the real conference play a title game in 2027-28 (D24), sourced
+School      { id: "sch_0001", level: "FBS" | "FCS", conferenceId: "con_001", divisionId: null | "div_001", regionId: "US-OH" }   // regionId: campus state (D26)
+Conference  { id: "con_001", level: "FBS" | "FCS", group: "power4" | "group6" | "fbsIndependent" | "fcs" | "fcsIndependent", hasTitleGame: null | boolean, divisions: [{ id: "div_001" }] }   // D30; hasTitleGame null = not yet announced (D31), sourced (D24)
 NameEntry   { display: string, short: string, nickname: null | string, mascot: null | string, stadium: null | string }
 NamePack    { schools: Record<SchoolId, NameEntry>, conferences: Record<ConferenceId, {display, short}> }
 RulesPack   { seasonWeeks, regularSeasonGames, byesPerTeam, rosterLimit, … ; playoff: { field, autoBids } }
@@ -53,7 +53,8 @@ Fictional but plausible school names (for example "North Ridge State"), built by
 | S3.5 | Plain-name tool and committed `names-plain` pack for the fixture universe, with collision check against the real pack | Tool is deterministic (same seed, same output); a planted collision is rejected | S3.3 |
 | S3.6 | **Name-invariance test:** a stub simulation that hashes only ids; run under both name packs | Hash identical under `real` and `plain`; sabotage: make the stub read a display name and the test goes red | S3.5 |
 | S3.7 | Rules pack skeleton with `null` for every unsourced value and a `--release` flag that fails on any `null` | `pnpm data:validate` PASS without `--release`; fails with it until Claude fills the values | S3.1 |
-| S3.8 | **Real universe:** compile about 260 FBS and FCS schools and their conferences, as aligned for 2027-28 (D24), frozen at a dated cutoff, with sources and retrieval dates in the manifest; add `names-real` | `pnpm data:validate --release` PASS; counts match; a spot check of 20 schools against the cited sources is attached | **Claude** (research; counsel reviews names per Q8) |
+| S3.8a | Universe schema for D26–D31: conference `group` and `divisions`, school `divisionId`, nullable `hasTitleGame` that `--release` fails, division names in every names pack, with cross-checks | Each new rule has a failing case; the fixture universe still passes | S3.4 |
+| S3.8 | **Real universe:** compile about 260 FBS and FCS schools and their conferences, as aligned for 2027-28 (D24), frozen at a dated cutoff, with sources and retrieval dates in the manifest; add `names-real` | `pnpm data:validate` PASS; `--release` fails only on the rules values S3.9 owns and the title games not yet announced (D31); counts match; a spot check of 20 schools against the cited sources is attached | S3.8a; **Claude** (research; counsel reviews names per Q8) |
 | S3.9 | **Rules pack values** sourced and dated (R1): roster limits, scholarship or roster-cap rules, overtime format, playoff size and automatic bids, season structure | No `null` remains; every value has a source and a date | **Claude** (research) |
 | S3.10 | Plain-name pack for the real universe | Validator PASS; no collision with `names-real` | S3.5, S3.8 |
 
