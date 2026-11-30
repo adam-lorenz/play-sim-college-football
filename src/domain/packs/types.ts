@@ -27,7 +27,7 @@ export interface PackSource {
 }
 
 /** `data/packs/<pack-id>/manifest.json`. */
-export interface PackManifest {
+export interface PackManifestFields {
   /** Equal to the pack's directory name. */
   id: string;
   kind: PackKind;
@@ -39,6 +39,12 @@ export interface PackManifest {
   /** `sha256:<hex>` of the pack's content files; see `packChecksum`. */
   checksum: string;
 }
+
+/** Universe manifests declare the school count independently of their content checksum. */
+export type PackManifest = PackManifestFields & (
+  | { kind: 'universe'; expectedSchoolCount: number }
+  | { kind: Exclude<PackKind, 'universe'> }
+);
 
 /**
  * One school: identity and membership only (register D23). There is no tier or

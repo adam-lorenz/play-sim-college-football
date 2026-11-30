@@ -138,6 +138,14 @@ describe('loadPacks refuses anything the validator fails', () => {
       rmSync(root, { recursive: true });
     });
 
+    test('a cross-pack count failure is refused by the loader', () => {
+      const path = join(root, 'universe-fixture', 'manifest.json');
+      const manifest = JSON.parse(readFileSync(path, 'utf8'));
+      manifest.expectedSchoolCount = 7;
+      writeFileSync(path, JSON.stringify(manifest));
+      expect(() => loadPacks(root)).toThrow('expectedSchoolCount 7 differs from schools.json count 8');
+    });
+
     test('a content edit after sealing (checksum mismatch) is refused, so no unvalidated data loads', () => {
       const path = join(root, 'names-fixture', 'names.json');
       const names = JSON.parse(readFileSync(path, 'utf8')) as NamePack;

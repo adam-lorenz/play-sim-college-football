@@ -2,9 +2,9 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { Ajv2020 } from 'ajv/dist/2020.js';
 import type { ErrorObject, ValidateFunction } from 'ajv/dist/2020.js';
-import type { PackKind, PackManifest, SourcedValue } from '../../src/domain/packs/types.ts';
+import type { Conference, NamePack, PackKind, PackManifest, School, SourcedValue } from '../../src/domain/packs/types.ts';
 import { findDuplicateKeys, packChecksum } from './json.ts';
-import { contentFiles, manifestSchema } from './schemas.ts';
+import { contentFiles, manifestSchema, universeManifestSchema } from './schemas.ts';
 import type { ContentFile } from './schemas.ts';
 
 export const manifestFile = 'manifest.json';
@@ -163,7 +163,8 @@ function rulesProblems(rules: unknown, release: boolean, builtOn: string | undef
 
 function validateManifest(pack: string, manifest: unknown, problems: string[]): manifest is PackManifest {
   const label = pack + '/' + manifestFile;
-  const schemaErrors = schemaProblems(manifestSchema, manifest);
+  const schema = (manifest as { kind?: unknown } | null)?.kind === 'universe' ? universeManifestSchema : manifestSchema;
+  const schemaErrors = schemaProblems(schema, manifest);
   problems.push(...schemaErrors.map((problem) => label + ': ' + problem));
   if (schemaErrors.length > 0) {
     return false;
@@ -255,6 +256,50 @@ export function validatePack(directory: string, pack: string, options: ValidateO
   return { pack, kind, problems, data: { manifest: manifest.value as PackManifest, content } };
 }
 
+/** Cross-check already parsed, individually valid packs. Each universe owns its conference IDs. */
+function validateRelationships(packs: PackResult[]): void {
+  const schoolIds = new Set<string>();
+  const universes = packs.filter((pack) => pack.kind === 'universe');
+  const haveCompleteUniverse = universes.length > 0 && universes.every((pack) => pack.data !== undefined);
+  for (const pack of packs) {
+    const data = pack.data;
+    if (!data || data.manifest.kind !== 'universe') continue;
+    const schools = data.content['schools.json'] as School[];
+    const conferences = data.content['conferences.json'] as Conference[];
+    const levelsById = new Map(conferences.map((conference) => [conference.id, conference.level]));
+    if (schools.length !== data.manifest.expectedSchoolCount) {
+      pack.problems.push(pack.pack + '/manifest.json: expectedSchoolCount ' + data.manifest.expectedSchoolCount
+        + ' differs from schools.json count ' + schools.length);
+    }
+    for (const school of schools) {
+      schoolIds.add(school.id);
+      const level = levelsById.get(school.conferenceId);
+      const label = pack.pack + '/schools.json: ' + school.id;
+      if (level === undefined) {
+        pack.problems.push(label + ' references unknown conference ' + school.conferenceId);
+      } else if (school.level !== level) {
+        pack.problems.push(label + ' level ' + school.level + ' differs from ' + school.conferenceId + ' level ' + level);
+      }
+    }
+  }
+
+  for (const pack of packs) {
+    if (pack.data?.manifest.kind !== 'names') continue;
+    const names = pack.data.content['names.json'] as NamePack;
+    for (const id of schoolIds) {
+      if (!Object.hasOwn(names.schools, id)) pack.problems.push(pack.pack + '/names.json: missing school ' + id);
+    }
+    if (haveCompleteUniverse) {
+      for (const id of Object.keys(names.schools).sort()) {
+        if (!schoolIds.has(id)) pack.problems.push(pack.pack + '/names.json: unknown school ' + id);
+      }
+    }
+  }
+  for (const pack of packs) {
+    if (pack.problems.length > 0) delete pack.data;
+  }
+}
+
 /** Validate every pack in a packs directory (`data/packs` by default in the CLI). */
 export function validatePacks(directory: string, options: ValidateOptions = {}): ValidationResult {
   if (!existsSync(directory) || !statSync(directory).isDirectory()) {
@@ -274,6 +319,7 @@ export function validatePacks(directory: string, options: ValidateOptions = {}):
   if (packs.length === 0 && problems.length === 0) {
     problems.push(directory + ': no data packs found');
   }
+  validateRelationships(packs);
   const ok = problems.length === 0 && packs.every((pack) => pack.problems.length === 0);
   return { packs, problems, ok };
 }

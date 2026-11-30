@@ -9,6 +9,7 @@ import type {
   OvertimeRules,
   PackKind,
   PackManifest,
+  PackManifestFields,
   PackSource,
   PlayoffRules,
   RulesPack,
@@ -43,7 +44,7 @@ const sourceSchema: JSONSchemaType<PackSource> = {
   },
 };
 
-export const manifestSchema: JSONSchemaType<PackManifest> = {
+export const manifestSchema = {
   $schema: dialect,
   $id: base + 'manifest.json',
   type: 'object',
@@ -56,6 +57,17 @@ export const manifestSchema: JSONSchemaType<PackManifest> = {
     builtOn: { type: 'string', pattern: datePattern },
     sources: { type: 'array', items: sourceSchema },
     checksum: { type: 'string', pattern: checksumPattern },
+  },
+} as const satisfies JSONSchemaType<PackManifestFields>;
+
+export const universeManifestSchema: JSONSchemaType<Extract<PackManifest, { kind: 'universe' }>> = {
+  ...manifestSchema,
+  $id: base + 'universe/manifest.json',
+  required: [...manifestSchema.required, 'expectedSchoolCount'],
+  properties: {
+    ...manifestSchema.properties,
+    kind: { type: 'string', const: 'universe' },
+    expectedSchoolCount: { type: 'integer', minimum: 0 },
   },
 };
 
