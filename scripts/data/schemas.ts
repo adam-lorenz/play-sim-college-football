@@ -71,6 +71,31 @@ export const universeManifestSchema: JSONSchemaType<Extract<PackManifest, { kind
   },
 };
 
+// An omitted flag uses the original manifest; explicit false is equally restrictive.
+export const unclearedNamesManifestSchema = {
+  ...manifestSchema,
+  $id: base + 'names/uncleared-manifest.json',
+  required: [...manifestSchema.required, 'cleared'],
+  properties: {
+    ...manifestSchema.properties,
+    kind: { type: 'string', const: 'names' },
+    cleared: { type: 'boolean', const: false },
+  },
+} as const;
+
+export const clearedNamesManifestSchema: JSONSchemaType<Extract<PackManifest, { cleared: true }>> = {
+  ...manifestSchema,
+  $id: base + 'names/cleared-manifest.json',
+  required: [...manifestSchema.required, 'cleared', 'note', 'date'],
+  properties: {
+    ...manifestSchema.properties,
+    kind: { type: 'string', const: 'names' },
+    cleared: { type: 'boolean', const: true },
+    note: { type: 'string', pattern: '\\S' },
+    date: { type: 'string', pattern: datePattern },
+  },
+};
+
 const schoolSchema: JSONSchemaType<School> = {
   type: 'object',
   additionalProperties: false,

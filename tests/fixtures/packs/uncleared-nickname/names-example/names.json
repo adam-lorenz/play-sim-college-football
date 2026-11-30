@@ -1,0 +1,12 @@
+{
+  "schools": {
+    "sch_0001": {
+      "display": "Fixture School",
+      "short": "FS",
+      "nickname": "Fixture nickname",
+      "mascot": null,
+      "stadium": null
+    }
+  },
+  "conferences": {}
+}
