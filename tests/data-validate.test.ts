@@ -103,6 +103,33 @@ describe('validator rules on a scratch copy of the valid fixture', () => {
     return allProblems(validatePacks(root));
   }
 
+  test.each(['nickname', 'mascot', 'stadium'] as const)('%s needs clearance in its own manifest', (field) => {
+    editContent('names-fixture', 'names.json', (value) => {
+      const names = value as { schools: Record<string, Record<string, unknown>> };
+      names.schools.sch_0001![field] = 'Fictional test value';
+      return names;
+    });
+    const expected = ['names-fixture/names.json: /schools/sch_0001/' + field + ' must be null without documented clearance'];
+    expect(problems()).toEqual(expected);
+    editManifest('names-fixture', (manifest) => { manifest.cleared = false; });
+    expect(problems()).toEqual(expected);
+    editManifest('names-fixture', (manifest) => {
+      Object.assign(manifest, { cleared: true, note: 'Synthetic test only', date: '2024-02-29' });
+    });
+    expect(problems()).toEqual([]);
+  });
+
+  test.each([
+    { cleared: true },
+    { cleared: true, note: '   ', date: '2024-02-29' },
+    { cleared: true, note: 'Synthetic test only', date: '2023-02-29' },
+    { cleared: true, note: 'Synthetic test only', date: 'yesterday' },
+    { cleared: 'true', note: 'Synthetic test only', date: '2024-02-29' },
+  ])('rejects malformed clearance %j', (metadata) => {
+    editManifest('names-fixture', (manifest) => { Object.assign(manifest, metadata); });
+    expect(problems().some((problem) => problem.startsWith('names-fixture/manifest.json:'))).toBe(true);
+  });
+
   test('re-sealing an unchanged pack keeps it valid', () => {
     editContent('universe-fixture', 'schools.json', (value) => value);
     expect(problems()).toEqual([]);
