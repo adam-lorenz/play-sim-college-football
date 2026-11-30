@@ -88,7 +88,7 @@ describe('validator rules on a scratch copy of the valid fixture', () => {
   function editContent(pack: string, file: string, edit: (value: unknown) => unknown): void {
     writeJson(edit(readJson(pack, file)), pack, file);
     const manifest = readJson(pack, 'manifest.json') as Record<string, unknown>;
-    const files = pack === 'names-fixture' ? ['names.json'] : ['conferences.json', 'schools.json'];
+    const files = file === 'names.json' ? ['names.json'] : ['conferences.json', 'schools.json'];
     manifest.checksum = packChecksum(Object.fromEntries(files.map((name) => [name, readJson(pack, name)])));
     writeJson(manifest, pack, 'manifest.json');
   }
@@ -106,6 +106,56 @@ describe('validator rules on a scratch copy of the valid fixture', () => {
   test('re-sealing an unchanged pack keeps it valid', () => {
     editContent('universe-fixture', 'schools.json', (value) => value);
     expect(problems()).toEqual([]);
+  });
+
+  test('a single school in a conference passes with a matching declared count', () => {
+    editContent('universe-fixture', 'schools.json', (value) => (value as unknown[]).slice(0, 1));
+    editManifest('universe-fixture', (manifest) => { manifest.expectedSchoolCount = 1; });
+    editContent('names-fixture', 'names.json', (value) => {
+      const names = value as { schools: Record<string, unknown> };
+      names.schools = { sch_0001: names.schools.sch_0001 };
+      return names;
+    });
+    expect(problems()).toEqual([]);
+  });
+
+  test('a name referencing a school outside the loaded universes fails', () => {
+    editContent('names-fixture', 'names.json', (value) => {
+      const names = value as { schools: Record<string, unknown> };
+      names.schools.sch_9999 = names.schools.sch_0001;
+      return names;
+    });
+    expect(problems()).toEqual(['names-fixture/names.json: unknown school sch_9999']);
+  });
+
+  test.each([
+    ['con_999', 'sch_0001 references unknown conference con_999'],
+    ['con_002', 'sch_0001 level FBS differs from con_002 level FCS'],
+  ])('checks conference reference and level for %s', (conferenceId, message) => {
+    editContent('universe-fixture', 'schools.json', (value) => {
+      const schools = value as Array<Record<string, unknown>>;
+      schools[0]!.conferenceId = conferenceId;
+      return schools;
+    });
+    expect(problems()).toEqual(['universe-fixture/schools.json: ' + message]);
+  });
+
+  test('checks every names pack even when the first covers every school', () => {
+    cpSync(path('names-fixture'), path('second-names'), { recursive: true });
+    editManifest('second-names', (manifest) => { manifest.id = 'second-names'; });
+    editContent('second-names', 'names.json', (value) => {
+      const names = value as { schools: Record<string, unknown> };
+      delete names.schools.sch_0002;
+      return names;
+    });
+    expect(problems()).toEqual(['second-names/names.json: missing school sch_0002']);
+  });
+
+  test('requires the declared universe count to exist and agree', () => {
+    editManifest('universe-fixture', (manifest) => { delete manifest.expectedSchoolCount; });
+    expect(problems()).toEqual(['universe-fixture/manifest.json: missing field "expectedSchoolCount"']);
+    editManifest('universe-fixture', (manifest) => { manifest.expectedSchoolCount = 7; });
+    expect(problems()).toEqual(['universe-fixture/manifest.json: expectedSchoolCount 7 differs from schools.json count 8']);
   });
 
   test('a content edit without a new checksum fails', () => {
@@ -183,7 +233,7 @@ describe('validator rules on a scratch copy of the valid fixture', () => {
   });
 
   test('a kind that does not match the files present reports missing and unexpected files', () => {
-    editManifest('universe-fixture', (manifest) => { manifest.kind = 'names'; });
+    editManifest('universe-fixture', (manifest) => { manifest.kind = 'names'; delete manifest.expectedSchoolCount; });
     expect(problems()).toEqual([
       'universe-fixture/conferences.json: unexpected file for kind names',
       'universe-fixture/schools.json: unexpected file for kind names',
