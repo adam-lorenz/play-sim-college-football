@@ -28,6 +28,7 @@ describe('the committed fixtures (S3.1 done-when)', () => {
   });
 
   test.each([
+    ['uncleared-nickname', 'names-example/names.json: /schools/sch_0001/nickname must be null without documented clearance'],
     ['bad-id', 'universe-fixture/schools.json: /2/id must match pattern "^sch_[0-9]{4}$"'],
     ['duplicate-id', 'universe-fixture/schools.json: /3 duplicate id "sch_0003" (first at /2)'],
     ['missing-manifest', 'universe-fixture: missing manifest.json'],
