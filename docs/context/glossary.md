@@ -48,7 +48,7 @@ One name per thing. If a doc uses a different word for any term below, the doc i
 | **Class year** | Freshman, sophomore, junior or senior. |
 | **FBS / FCS** | The two subdivisions of Division I college football, stored as a school's `level`. FBS has the biggest schools and the playoff; FCS is the tier below with its own playoff. |
 | **Conference group** | How a conference counts for the playoff (D24, D30): Power 4, Group of 6, FBS independent, FCS, or FCS independent. |
-| **Division** | A conference's own split for football, such as an East and a West (D30). Never used for FBS or FCS, which are subdivisions. The exception is "Division I", the NCAA's name for the level that contains both FBS and FCS. |
+| **Division** | A conference's own split for football, such as an East and a West (D30). Never used for FBS or FCS, which are subdivisions. The exception is "Division I", the NCAA grouping that contains both subdivisions, FBS and FCS. |
 | **Conference** | A group of schools that play each other, such as the SEC. |
 | **CFP** | The College Football Playoff that decides the national champion. 12 teams in 2026; **24 teams from 2027-28**, the format the game models (D24). |
 | **Bye week** | A week with no game. The 2027 season has 14 weeks for 12 games, so two byes. |

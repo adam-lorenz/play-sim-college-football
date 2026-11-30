@@ -60,7 +60,7 @@ Fictional but plausible school names (for example "North Ridge State"), built by
 | S3.11 | **February recheck** (D29, D31): recheck membership against dated sources, record moves as `conferenceId` edits with a dated note in the research file, fill in title games as conferences announce them | Research note updated with sources; `--release` reports no unknown title game that has since been announced | **Claude**, early Feb 2027 |
 
 ## 5. Acceptance criteria
-- [ ] `pnpm data:validate --release` exits 0 on the real universe: unique ids, every school in a conference, every school in both name packs, no `null` in the rules pack, optional fields null. *(Can't be met until S3.9 fills the rules values and S3.11 fills the title games, which some conferences won't announce before early 2027.)*
+- [ ] `pnpm data:validate --release` exits 0 on the real universe: unique ids, every school in a conference, every school in both name packs, no `null` in the rules pack, optional fields null. *(Can't be met until S3.9 fills the rules values and every conference has announced its 2027 title game; S3.11 fills them in as they do, which may be after February.)*
 - [ ] **Name invariance:** the id-only simulation hash is identical under `real` and `plain`.
 - [ ] A planted real-name collision in the plain pack fails the validator.
 - [ ] Setting a school's `nickname` to a string without `cleared: true` fails the validator.
