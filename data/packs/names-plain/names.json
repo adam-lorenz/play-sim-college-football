@@ -1,0 +1,1986 @@
+{
+  "schools": {
+    "sch_0001": {
+      "display": "Taylor County",
+      "short": "TC",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0002": {
+      "display": "Rampart Range",
+      "short": "RR",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0003": {
+      "display": "Rubber City",
+      "short": "RUC",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0004": {
+      "display": "Tuscaloosa",
+      "short": "TUC",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0005": {
+      "display": "Normal",
+      "short": "NORM",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0006": {
+      "display": "Centennial Hill",
+      "short": "CH",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0007": {
+      "display": "Lorman",
+      "short": "LORM",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0008": {
+      "display": "Boone",
+      "short": "BOO",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0009": {
+      "display": "Tucson",
+      "short": "TUCS",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0010": {
+      "display": "Salt River",
+      "short": "SALT",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0011": {
+      "display": "Ozark Plateau",
+      "short": "OP",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0012": {
+      "display": "Jonesboro",
+      "short": "JON",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0013": {
+      "display": "Saracen Landing",
+      "short": "SAA",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0014": {
+      "display": "Hudson Highlands",
+      "short": "HH",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0015": {
+      "display": "Loveliest Village",
+      "short": "LOV",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0016": {
+      "display": "Clarksville",
+      "short": "CLR",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0017": {
+      "display": "Muncie",
+      "short": "MUN",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0018": {
+      "display": "Waco",
+      "short": "WACO",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0019": {
+      "display": "Volusia",
+      "short": "VOL",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0020": {
+      "display": "Treasure Valley",
+      "short": "TRV",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0021": {
+      "display": "Commonwealth Avenue",
+      "short": "COM",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0022": {
+      "display": "Black Swamp",
+      "short": "BLC",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0023": {
+      "display": "Narragansett Bay",
+      "short": "NB",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0024": {
+      "display": "Smithfield",
+      "short": "SMI",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0025": {
+      "display": "Lewisburg",
+      "short": "LES",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0026": {
+      "display": "Tonawanda",
+      "short": "TON",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0027": {
+      "display": "Meridian Kessler",
+      "short": "MK",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0028": {
+      "display": "Provo",
+      "short": "PRV",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0029": {
+      "display": "San Luis Obispo",
+      "short": "SLO",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0030": {
+      "display": "Berkeley",
+      "short": "BERK",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0031": {
+      "display": "Buies Creek",
+      "short": "BUI",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0032": {
+      "display": "Conway",
+      "short": "CONW",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0033": {
+      "display": "New Britain",
+      "short": "NER",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0034": {
+      "display": "Mount Pleasant",
+      "short": "MP",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0035": {
+      "display": "Goose Creek",
+      "short": "GOC",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0036": {
+      "display": "Queen City",
+      "short": "QUC",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0037": {
+      "display": "Scenic City",
+      "short": "SCC",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0038": {
+      "display": "Roseland",
+      "short": "ROE",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0039": {
+      "display": "Clifton Heights",
+      "short": "CLH",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0040": {
+      "display": "Upcountry",
+      "short": "UPC",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0041": {
+      "display": "Waccamaw",
+      "short": "WACC",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0042": {
+      "display": "Chenango Valley",
+      "short": "CHV",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0043": {
+      "display": "Boulder",
+      "short": "BOU",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0044": {
+      "display": "Cache la Poudre",
+      "short": "CLP",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0045": {
+      "display": "Morningside Heights",
+      "short": "MH",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0046": {
+      "display": "Finger Lakes",
+      "short": "FIL",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0047": {
+      "display": "Upper Valley",
+      "short": "UPPE",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0048": {
+      "display": "Lake Norman",
+      "short": "LN",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0049": {
+      "display": "Mad River",
+      "short": "MR",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0050": {
+      "display": "White Clay Creek",
+      "short": "WHCC",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0051": {
+      "display": "Dover",
+      "short": "DOV",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0052": {
+      "display": "Des Moines",
+      "short": "DEM",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0053": {
+      "display": "Durham",
+      "short": "DUR",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0054": {
+      "display": "Uptown",
+      "short": "UPT",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0055": {
+      "display": "Inner Banks",
+      "short": "IB",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0056": {
+      "display": "Hunt County",
+      "short": "HUT",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0057": {
+      "display": "Coles County",
+      "short": "COC",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0058": {
+      "display": "Bluegrass Foothills",
+      "short": "BF",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0059": {
+      "display": "Ypsilanti",
+      "short": "YPS",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0060": {
+      "display": "Cheney",
+      "short": "CHEN",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0061": {
+      "display": "Alamance",
+      "short": "ALN",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0062": {
+      "display": "Tri-Cities",
+      "short": "TRC",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0063": {
+      "display": "Sweetwater",
+      "short": "SWE",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0064": {
+      "display": "Gainesville",
+      "short": "GAI",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0065": {
+      "display": "Tallahassee",
+      "short": "TAL",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0066": {
+      "display": "Boca Raton",
+      "short": "BOR",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0067": {
+      "display": "Leon County",
+      "short": "LEON",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0068": {
+      "display": "Bronx",
+      "short": "BRON",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0069": {
+      "display": "Kings River",
+      "short": "KIR",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0070": {
+      "display": "Paris Mountain",
+      "short": "PM",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0071": {
+      "display": "Boiling Springs",
+      "short": "BOIL",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0072": {
+      "display": "Key Bridge",
+      "short": "KB",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0073": {
+      "display": "Classic City",
+      "short": "CLC",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0074": {
+      "display": "Statesboro",
+      "short": "SAE",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0075": {
+      "display": "Five Points",
+      "short": "FIP",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0076": {
+      "display": "Atlantic Station",
+      "short": "ATS",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0077": {
+      "display": "Piney Hills",
+      "short": "PIH",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0078": {
+      "display": "Phoebus",
+      "short": "PHOE",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0079": {
+      "display": "Cambridge",
+      "short": "CAMB",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0080": {
+      "display": "Manoa",
+      "short": "MANO",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0081": {
+      "display": "Packachoag",
+      "short": "PACK",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0082": {
+      "display": "MacGregor",
+      "short": "MACG",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0083": {
+      "display": "Sharpstown",
+      "short": "SHAR",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0084": {
+      "display": "Hilltop",
+      "short": "HIT",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0085": {
+      "display": "Moscow",
+      "short": "MOSC",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0086": {
+      "display": "Pocatello",
+      "short": "POCA",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0087": {
+      "display": "Champaign",
+      "short": "CHM",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0088": {
+      "display": "McLean County",
+      "short": "MCC",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0089": {
+      "display": "San Antonio",
+      "short": "SANA",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0090": {
+      "display": "Bloomington",
+      "short": "BLM",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0091": {
+      "display": "Terre Haute",
+      "short": "TH",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0092": {
+      "display": "Coralville",
+      "short": "CORA",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0093": {
+      "display": "Ames",
+      "short": "AMES",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0094": {
+      "display": "Lynch Street",
+      "short": "LYS",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0095": {
+      "display": "Chief Ladiga",
+      "short": "CHL",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0096": {
+      "display": "Massanutten",
+      "short": "MAA",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0097": {
+      "display": "Kaw Valley",
+      "short": "KAV",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0098": {
+      "display": "Little Apple",
+      "short": "LIA",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0099": {
+      "display": "Cobb County",
+      "short": "COB",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0100": {
+      "display": "Tree City",
+      "short": "TREE",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0101": {
+      "display": "Lexington",
+      "short": "LEX",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0102": {
+      "display": "Easton",
+      "short": "EAT",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0103": {
+      "display": "Beaumont",
+      "short": "BEA",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0104": {
+      "display": "Bethlehem",
+      "short": "BEH",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0105": {
+      "display": "Candlers Mountain",
+      "short": "CAND",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0106": {
+      "display": "St. Charles",
+      "short": "STCH",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0107": {
+      "display": "Brookville",
+      "short": "BRV",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0108": {
+      "display": "Acadiana",
+      "short": "ACA",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0109": {
+      "display": "Ruston",
+      "short": "RUST",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0110": {
+      "display": "Belknap",
+      "short": "BELK",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0111": {
+      "display": "Baton Rouge",
+      "short": "BATO",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0112": {
+      "display": "Orono",
+      "short": "ORO",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0113": {
+      "display": "Poughkeepsie",
+      "short": "POU",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0114": {
+      "display": "Guyandotte",
+      "short": "GUY",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0115": {
+      "display": "Paint Branch",
+      "short": "PAB",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0116": {
+      "display": "Hadley",
+      "short": "HAD",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0117": {
+      "display": "Lake Charles",
+      "short": "LAL",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0118": {
+      "display": "Mid-South",
+      "short": "MIDS",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0119": {
+      "display": "Ocmulgee",
+      "short": "OCM",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0120": {
+      "display": "Glenwood",
+      "short": "GLW",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0121": {
+      "display": "North Andover",
+      "short": "NOA",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0122": {
+      "display": "Coral Gables",
+      "short": "COG",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0123": {
+      "display": "Oxford",
+      "short": "OXF",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0124": {
+      "display": "Ann Arbor",
+      "short": "ANA",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0125": {
+      "display": "East Lansing",
+      "short": "EL",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0126": {
+      "display": "Stones River",
+      "short": "STN",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0127": {
+      "display": "Dinkytown",
+      "short": "DIN",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0128": {
+      "display": "Starkville",
+      "short": "STAR",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0129": {
+      "display": "Itta Bena",
+      "short": "ITB",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0130": {
+      "display": "Boone County",
+      "short": "BOON",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0131": {
+      "display": "Sac River",
+      "short": "SCI",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0132": {
+      "display": "West Long Branch",
+      "short": "WLB",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0133": {
+      "display": "Missoula",
+      "short": "MIU",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0134": {
+      "display": "Bozeman",
+      "short": "BOZ",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0135": {
+      "display": "Cave Run",
+      "short": "CAVE",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0136": {
+      "display": "Hillen Road",
+      "short": "HIE",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0137": {
+      "display": "Calloway",
+      "short": "CALL",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0138": {
+      "display": "Annapolis",
+      "short": "ANP",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0139": {
+      "display": "Raleigh",
+      "short": "RAL",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0140": {
+      "display": "Lancaster Plains",
+      "short": "LAT",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0141": {
+      "display": "Reno",
+      "short": "RENO",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0142": {
+      "display": "Strafford",
+      "short": "STRA",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0143": {
+      "display": "Savin Rock",
+      "short": "SAVI",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0144": {
+      "display": "Albuquerque",
+      "short": "ALBU",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0145": {
+      "display": "Las Cruces",
+      "short": "LASC",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0146": {
+      "display": "Thibodaux",
+      "short": "THIB",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0147": {
+      "display": "DeKalb",
+      "short": "DEK",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0148": {
+      "display": "Brambleton",
+      "short": "BRAM",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0149": {
+      "display": "Muscle Shoals",
+      "short": "MUSC",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0150": {
+      "display": "Chapel Hill",
+      "short": "CHH",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0151": {
+      "display": "East Market Street",
+      "short": "EAMS",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0152": {
+      "display": "Hayti",
+      "short": "HAYT",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0153": {
+      "display": "English Coulee",
+      "short": "ENC",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0154": {
+      "display": "Fargo",
+      "short": "FARG",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0155": {
+      "display": "Denton",
+      "short": "DENT",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0156": {
+      "display": "Flagstaff",
+      "short": "FLT",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0157": {
+      "display": "Greeley",
+      "short": "GRL",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0158": {
+      "display": "Cedar Falls",
+      "short": "CEF",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0159": {
+      "display": "Evanston",
+      "short": "EVN",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0160": {
+      "display": "Natchitoches",
+      "short": "NAT",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0161": {
+      "display": "South Bend",
+      "short": "SOT",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0162": {
+      "display": "Hocking Valley",
+      "short": "HOV",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0163": {
+      "display": "Olentangy",
+      "short": "OLEN",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0164": {
+      "display": "Norman",
+      "short": "NOM",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0165": {
+      "display": "Stillwater",
+      "short": "STI",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0166": {
+      "display": "Larchmont",
+      "short": "LARC",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0167": {
+      "display": "Yoknapatawpha",
+      "short": "YOK",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0168": {
+      "display": "Eugene",
+      "short": "EUG",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0169": {
+      "display": "Corvallis",
+      "short": "CORV",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0170": {
+      "display": "Schuylkill Banks",
+      "short": "SCB",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0171": {
+      "display": "Happy Valley",
+      "short": "HAP",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0172": {
+      "display": "Cathedral Hill",
+      "short": "CAH",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0173": {
+      "display": "Goose Hollow",
+      "short": "GH",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0174": {
+      "display": "Waller County",
+      "short": "WALL",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0175": {
+      "display": "Laurens County",
+      "short": "LAU",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0176": {
+      "display": "Millstone River",
+      "short": "MIV",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0177": {
+      "display": "Tippecanoe",
+      "short": "TIP",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0178": {
+      "display": "Kingston",
+      "short": "KIS",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0179": {
+      "display": "Museum District",
+      "short": "MUD",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0180": {
+      "display": "Westhampton",
+      "short": "WEH",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0181": {
+      "display": "Moon Township",
+      "short": "MOO",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0182": {
+      "display": "Piscataway",
+      "short": "PISC",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0183": {
+      "display": "Arden Arcade",
+      "short": "ARDE",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0184": {
+      "display": "Pequonnock",
+      "short": "PEQ",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0185": {
+      "display": "Walker County",
+      "short": "WALK",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0186": {
+      "display": "Birmingham",
+      "short": "BIRM",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0187": {
+      "display": "Linda Vista",
+      "short": "LID",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0188": {
+      "display": "Mission Valley",
+      "short": "MIY",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0189": {
+      "display": "Silicon Valley",
+      "short": "SIV",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0190": {
+      "display": "Turtle Creek",
+      "short": "TURT",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0191": {
+      "display": "Mobile",
+      "short": "MOB",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0192": {
+      "display": "The Horseshoe",
+      "short": "THH",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0193": {
+      "display": "Edisto",
+      "short": "EDIS",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0194": {
+      "display": "Vermillion",
+      "short": "VEM",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0195": {
+      "display": "Brookings",
+      "short": "BRG",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0196": {
+      "display": "Hillsborough",
+      "short": "HIS",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0197": {
+      "display": "Cape Girardeau",
+      "short": "CAG",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0198": {
+      "display": "Tangipahoa",
+      "short": "TAN",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0199": {
+      "display": "Scotlandville",
+      "short": "SCO",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0200": {
+      "display": "Carbondale",
+      "short": "CARB",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0201": {
+      "display": "Hattiesburg",
+      "short": "HATT",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0202": {
+      "display": "Cedar City",
+      "short": "CEC",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0203": {
+      "display": "Ramsey Hill",
+      "short": "RAH",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0204": {
+      "display": "Palo Alto",
+      "short": "PAA",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0205": {
+      "display": "Nacogdoches",
+      "short": "NACO",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0206": {
+      "display": "DeLand",
+      "short": "DED",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0207": {
+      "display": "Borderland",
+      "short": "BORD",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0208": {
+      "display": "Three Village",
+      "short": "THV",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0209": {
+      "display": "Onondaga",
+      "short": "ONO",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0210": {
+      "display": "Stephenville",
+      "short": "STV",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0211": {
+      "display": "Cowtown",
+      "short": "COWT",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0212": {
+      "display": "North Broad",
+      "short": "NRT",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0213": {
+      "display": "Knoxville",
+      "short": "KNX",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0214": {
+      "display": "Jefferson Street",
+      "short": "JEF",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0215": {
+      "display": "Cookeville",
+      "short": "COOK",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0216": {
+      "display": "Forty Acres",
+      "short": "FOA",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0217": {
+      "display": "College Station",
+      "short": "CLL",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0218": {
+      "display": "Emancipation",
+      "short": "EMA",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0219": {
+      "display": "Aquarena",
+      "short": "AQU",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0220": {
+      "display": "South Plains",
+      "short": "SOP",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0221": {
+      "display": "Ashley River",
+      "short": "ASR",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0222": {
+      "display": "Glass City",
+      "short": "GLC",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0223": {
+      "display": "Cromwell Valley",
+      "short": "CROM",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0224": {
+      "display": "Pike County",
+      "short": "PIK",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0225": {
+      "display": "Broadmoor",
+      "short": "BROA",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0226": {
+      "display": "Brady Arts",
+      "short": "BRD",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0227": {
+      "display": "Southside",
+      "short": "SOI",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0228": {
+      "display": "Pine Bush",
+      "short": "PIB",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0229": {
+      "display": "Yolo County",
+      "short": "YOC",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0230": {
+      "display": "Orlando",
+      "short": "ORLA",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0231": {
+      "display": "Westwood",
+      "short": "WEW",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0232": {
+      "display": "Storrs",
+      "short": "STOR",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0233": {
+      "display": "Monroe",
+      "short": "MONR",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0234": {
+      "display": "Paradise",
+      "short": "PARA",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0235": {
+      "display": "Figueroa Corridor",
+      "short": "FIG",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0236": {
+      "display": "Weakley County",
+      "short": "WEC",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0237": {
+      "display": "Edinburg",
+      "short": "EDN",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0238": {
+      "display": "Salt Lake City",
+      "short": "SALC",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0239": {
+      "display": "Logan",
+      "short": "LOGA",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0240": {
+      "display": "Red Rock",
+      "short": "REDR",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0241": {
+      "display": "El Paso",
+      "short": "EP",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0242": {
+      "display": "Alamo City",
+      "short": "ALI",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0243": {
+      "display": "Porter County",
+      "short": "POO",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0244": {
+      "display": "Music Row",
+      "short": "MUSI",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0245": {
+      "display": "Main Line",
+      "short": "MAE",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0246": {
+      "display": "Charlottesville",
+      "short": "CRT",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0247": {
+      "display": "Blue Ridge Plateau",
+      "short": "BRP",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0248": {
+      "display": "Rockbridge",
+      "short": "ROR",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0249": {
+      "display": "Grymes Hill",
+      "short": "GRH",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0250": {
+      "display": "Reynolda",
+      "short": "REY",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0251": {
+      "display": "Montlake",
+      "short": "MOK",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0252": {
+      "display": "Pullman",
+      "short": "PULL",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0253": {
+      "display": "Ogden",
+      "short": "OGD",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0254": {
+      "display": "Pensacola",
+      "short": "PENS",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0255": {
+      "display": "Carrollton",
+      "short": "CRR",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0256": {
+      "display": "Morgantown",
+      "short": "MOW",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0257": {
+      "display": "Cullowhee",
+      "short": "CUL",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0258": {
+      "display": "Macomb",
+      "short": "MACO",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0259": {
+      "display": "Asylum Lake",
+      "short": "ASL",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0260": {
+      "display": "Williamsburg",
+      "short": "WIM",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0261": {
+      "display": "Mendota",
+      "short": "MEND",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0262": {
+      "display": "Barren River",
+      "short": "BAE",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0263": {
+      "display": "Hub City",
+      "short": "HUB",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0264": {
+      "display": "Laramie",
+      "short": "LARA",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0265": {
+      "display": "Elm City",
+      "short": "ELT",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    },
+    "sch_0266": {
+      "display": "Mahoning Valley",
+      "short": "MAV",
+      "nickname": null,
+      "mascot": null,
+      "stadium": null
+    }
+  },
+  "conferences": {
+    "con_001": {
+      "display": "Meridian Crossroads Conference",
+      "short": "Meridian Crossroads"
+    },
+    "con_002": {
+      "display": "Tidewater Reach Conference",
+      "short": "Tidewater Reach"
+    },
+    "con_003": {
+      "display": "Cross Timbers Conference",
+      "short": "Cross Timbers"
+    },
+    "con_004": {
+      "display": "Inland Waters Conference",
+      "short": "Inland Waters"
+    },
+    "con_005": {
+      "display": "Copper Trail Conference",
+      "short": "Copper Trail"
+    },
+    "con_006": {
+      "display": "Summit Independents",
+      "short": "Summit Independents"
+    },
+    "con_007": {
+      "display": "Foundry Belt Conference",
+      "short": "Foundry Belt"
+    },
+    "con_008": {
+      "display": "Continental Divide Conference",
+      "short": "Continental Divide"
+    },
+    "con_009": {
+      "display": "Ocean Crest Conference",
+      "short": "Ocean Crest"
+    },
+    "con_010": {
+      "display": "Magnolia Circle Conference",
+      "short": "Magnolia Circle"
+    },
+    "con_011": {
+      "display": "Longleaf Circuit Conference",
+      "short": "Longleaf Circuit"
+    },
+    "con_012": {
+      "display": "Granite Peaks Conference",
+      "short": "Granite Peaks"
+    },
+    "con_013": {
+      "display": "Harbor Sound Conference",
+      "short": "Harbor Sound"
+    },
+    "con_014": {
+      "display": "Foothill Independents",
+      "short": "Foothill Independents"
+    },
+    "con_015": {
+      "display": "Old Charter Conference",
+      "short": "Old Charter"
+    },
+    "con_016": {
+      "display": "Tidewater Union Conference",
+      "short": "Tidewater Union"
+    },
+    "con_017": {
+      "display": "Heartland Rivers Conference",
+      "short": "Heartland Rivers"
+    },
+    "con_018": {
+      "display": "Millstone Circuit Conference",
+      "short": "Millstone Circuit"
+    },
+    "con_019": {
+      "display": "Sycamore Trail Conference",
+      "short": "Sycamore Trail"
+    },
+    "con_020": {
+      "display": "Lantern Hill Conference",
+      "short": "Lantern Hill"
+    },
+    "con_021": {
+      "display": "Prairie Crossing Conference",
+      "short": "Prairie Crossing"
+    },
+    "con_022": {
+      "display": "Blue Ridge Foothills Conference",
+      "short": "Blue Ridge Foothills"
+    },
+    "con_023": {
+      "display": "Cypress Bend Conference",
+      "short": "Cypress Bend"
+    },
+    "con_024": {
+      "display": "Delta Pines Conference",
+      "short": "Delta Pines"
+    },
+    "con_025": {
+      "display": "Painted Mesa Conference",
+      "short": "Painted Mesa"
+    }
+  },
+  "divisions": {
+    "div_001": {
+      "display": "East",
+      "short": "East"
+    },
+    "div_002": {
+      "display": "West",
+      "short": "West"
+    },
+    "div_003": {
+      "display": "East",
+      "short": "East"
+    },
+    "div_004": {
+      "display": "West",
+      "short": "West"
+    }
+  }
+}
