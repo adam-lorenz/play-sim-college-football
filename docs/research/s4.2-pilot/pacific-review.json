@@ -1,0 +1,16 @@
+{
+  "components": {
+    "Hawaiian given": ["Ikaika", "Kaimana", "Kainalu", "Kainoa", "Nāinoa", "Kalawaiʻa"],
+    "Hawaiian surname": ["Kealoha", "Kamaka", "Māhoe"],
+    "Samoan given": ["Ioane", "Iosefa", "Uili", "Tevita"],
+    "Samoan surname": ["Tupuola", "Enari"]
+  },
+  "examples": {
+    "p01": ["Hawaiian given", "Hawaiian surname"],
+    "p02": ["Samoan given", "FAMILY"],
+    "p03": ["HI", "Hawaiian surname"],
+    "p05": ["HI", "Samoan surname"],
+    "p09": ["Hawaiian given", "FAMILY"],
+    "p11": ["Samoan given", "Samoan surname"]
+  }
+}
