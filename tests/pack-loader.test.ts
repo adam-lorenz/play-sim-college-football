@@ -22,7 +22,7 @@ describe('loadPacks on the valid fixture', () => {
   const packs = loadPacks(join(fixtures, 'valid'));
 
   test('returns every pack, typed and keyed by pack id', () => {
-    expect(Object.keys(packs.manifests).sort()).toEqual(['names-fixture', 'universe-fixture']);
+    expect(Object.keys(packs.manifests).sort()).toEqual(['names-fixture', 'names-plain', 'universe-fixture']);
     expect(packs.manifests['universe-fixture']?.kind).toBe('universe');
     expect(packs.manifests['names-fixture']?.checksum).toMatch(/^sha256:[0-9a-f]{64}$/);
 
@@ -42,7 +42,7 @@ describe('loadPacks on the valid fixture', () => {
       { id: 'con_002', level: 'FCS', group: 'fcs', hasTitleGame: false, divisions: [] },
     ]);
 
-    expect(Object.keys(packs.names)).toEqual(['names-fixture']);
+    expect(Object.keys(packs.names)).toEqual(['names-fixture', 'names-plain']);
     expect(Object.keys(packs.names['names-fixture']?.schools ?? {})).toHaveLength(8);
     expect(packs.names['names-fixture']?.conferences.con_002).toEqual({ display: 'Fixture Lower Conference', short: 'FLC' });
     expect(packs.names['names-fixture']?.divisions).toEqual({
@@ -84,7 +84,7 @@ describe('loadPacks on the valid fixture', () => {
     expect(packs.names['names-fixture']?.schools.sch_0001).toEqual({
       display: 'Fixture School One', short: 'FS1', nickname: null, mascot: null, stadium: null,
     });
-    expect(Object.keys(packs.names)).toEqual(['names-fixture']);
+    expect(Object.keys(packs.names)).toEqual(['names-fixture', 'names-plain']);
   });
 
   test('a missing pack id reads as undefined, never as an inherited Object member', () => {
@@ -128,6 +128,7 @@ describe('loadPacks refuses anything the validator fails', () => {
   test('the validator hands over parsed data only for a pack with no problems', () => {
     const valid = validatePacks(join(fixtures, 'valid')).packs;
     expect(valid.map((pack) => Object.keys(pack.data?.content ?? {}))).toEqual([
+      ['names.json'],
       ['names.json'],
       ['conferences.json', 'schools.json'],
     ]);
