@@ -57,7 +57,8 @@ with (root / "nsw.csv").open(encoding="utf-8-sig") as source:
 with (root / "surnames.csv").open(encoding="utf-8-sig") as source:
     for row in csv.DictReader(source):
         if row["rank"].isdigit() and 1 <= int(row["rank"]) <= 4096:
-            pools["FAMILY"][row["name"].title()] += int(row["count"])
+            display = {"MCKAY": "McKay", "MCCARTHY": "McCarthy"}.get(row["name"].upper(), row["name"].title())
+            pools["FAMILY"][display] += int(row["count"])
 
 with (here / "vocabulary.csv").open("w", newline="", encoding="utf-8") as output:
     writer = csv.writer(output, lineterminator="\n")

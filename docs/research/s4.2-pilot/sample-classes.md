@@ -6,9 +6,9 @@ The same six recruiting routes and seed are shown below. Independent draws assem
 
 ## What changed in the Hawaiʻi class
 
-| Recruiting route | Previous sample | Revised sample |
+| Recruiting route | Birth-table comparison | Revised sample |
 |---|---|---|
-| Honolulu, Oʻahu | Sage Mckay | Nālani Keliʻi |
+| Honolulu, Oʻahu | Sage Mcintyre | Nālani Keliʻi |
 | Kailua, Oʻahu | Christopher Crespo | Tavita Crespo |
 | Hilo, Hawaiʻi Island | Kalai Farrington | Kalai Mahelona |
 | Waiʻanae, Oʻahu | Cade Williams | Cade Vaifale |
@@ -31,7 +31,7 @@ The same six recruiting routes and seed are shown below. Independent draws assem
 | Denterial Taylor | Honolulu, Oʻahu | CA / football mixture |
 | Uili Tuilagi | Tafuna, American Samoa | Samoan given + Samoan surname |
 | Joel Schneider | Calgary, Canada | CAN |
-| Tyler Smith | Sydney, Australia → U.S. junior college | NSW |
+| Oliver Boykin | Sydney, Australia → U.S. junior college | NSW |
 | Darryl Barber | San Antonio, Texas | TX / football mixture |
 | Alexander Butler | Reno, Nevada | NV / football mixture |
 | Corbin Stephens | Auckland, New Zealand → California high school | CA / football mixture |
@@ -40,7 +40,7 @@ The same six recruiting routes and seed are shown below. Independent draws assem
 
 | Fictional recruit | Recruiting route | Naming sources |
 |---|---|---|
-| Austin Anderson | Houston, Texas | TX / football mixture |
+| Peyton Link | Houston, Texas | TX / football mixture |
 | Tywan Vaughan | San Antonio, Texas | TX / football mixture |
 | Caleb Ontiveros | Dallas, Texas | TX / football mixture |
 | Demetrius Zhao | El Paso, Texas | TX / football mixture |
@@ -51,7 +51,7 @@ The same six recruiting routes and seed are shown below. Independent draws assem
 | Michael Grimes | Las Vegas, Nevada | NV / football mixture |
 | Liam Hu | Fort Worth, Texas | CAN |
 | Gabriel Castro | Sydney, Australia | NSW |
-| Ryan Mccarthy | Tucson, Arizona → Texas high school | TX / football mixture |
+| Ryan Mccain | Tucson, Arizona → Texas high school | TX / football mixture |
 | Dalton Sandoval | San Diego, California | CA / football mixture |
 | Sydney Low | St. Louis, Missouri | MO / football mixture |
 | Gabriel Dixon | Corpus Christi, Texas | TX / football mixture |
@@ -82,7 +82,7 @@ The same six recruiting routes and seed are shown below. Independent draws assem
 
 HI, NV, CA, TX, MO, IL, IA, LA and KY are U.S. state birth tables. TR combines four U.S. territories. CAN covers Canada. NSW covers popular given names in New South Wales, Australia. The five birth years are 2005–09. Birth tables describe vocabulary in a place and time. They cannot determine a particular family’s naming tradition.
 
-The birth tables supply 6,808 distinct given names. The national surname pool contains 4,097 entries. Hawaiian exhibits draw from 20 given and 20 family names, Samoan exhibits from 12 given and 14 family names. All 48 people have distinct names, screened against 43 explicit exclusions and 1343 normalized roster names. Accidental matches elsewhere remain possible.
+The birth tables supply 6,808 distinct given names. The national surname pool contains 4,097 entries. Hawaiian exhibits draw from 20 given and 20 family names, Samoan exhibits from 12 given and 14 family names. All 48 people have distinct names, screened against 44 explicit exclusions and 6299 normalized roster names across the 2025 study rosters, 32 current NFL teams, and the current AP Top 25 FBS teams. Accidental matches elsewhere remain possible.
 
 For review: Do the same-tradition and mixed-source examples in the Hawaiʻi class read plausibly? Which combinations or spellings would you change before expanding the pools?
 
@@ -90,7 +90,7 @@ Adapted from Statistics Canada, First names at birth by sex at birth, selected i
 
 ## Can this run for a dynasty?
 
-The previous six-slot fixture returned 9,300, 9,269 and 9,274 distinct full names. Cycling the same routes and seeds now yields 9,699, 9,696, 9,650 per 10,000 draws. The draft bar is 9,500 overall. Small same-tradition pools repeat more frequently. A full-name pair can also occur in multiple routes.
+The previous six-slot fixture returned 9,300, 9,269 and 9,274 distinct full names. Cycling the same routes and seeds now yields 9,701, 9,698, 9,659 per 10,000 draws. The draft bar is 9,500 overall. Small same-tradition pools repeat more frequently. A full-name pair can also occur in multiple routes.
 
 | Seed | Fixed exhibit | Distinct / draws | Most appearances of one full name |
 |---|---|---|---|
