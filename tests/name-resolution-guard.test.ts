@@ -2,6 +2,7 @@ import { copyFileSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { expect, test } from 'vitest';
+import { checkImportBoundary } from '../verify/guards/import-boundary.ts';
 import { checkNameResolution } from '../verify/guards/name-resolution.ts';
 
 test('G6 detects typed pack escapes while allowing unrelated display types and ID reads', () => {
@@ -32,11 +33,17 @@ test('G6 detects typed pack escapes while allowing unrelated display types and I
       'worlds.map(w => w.seed); worlds.map((w: World) => w.seed);',
       'register(nameFor); [1, 2].map(String); Promise.resolve("seed").then(JSON.stringify);',
       'declare const clean: Map<string, Set<number>>; hashState(clean);',
+      'function cleanKey<T extends { id: string }, K extends keyof T>(v: T, k: K) { return JSON.stringify(v[k]); }',
       'let mutable = nameFor(frozen, world.id); mutable.display;',
     ];
     writeFileSync(probe, prelude + allowed.join('\n'));
     expect(checkNameResolution(root)).toBe('1 guard');
     const bad = [
+      "export function s<T extends NamePack>(e: T['schools'][string]): string { return e.display; }",
+      "export function i<T extends { names: NamePack }>(w: T['names']): string { return JSON.stringify(w); }",
+      'export function h<T extends { names: NamePack }, K extends keyof T>(w: T, k: K) { return JSON.stringify(w[k]); }',
+      'export function conditional<T>(w: T extends string ? NamePack : NamePack) { return JSON.stringify(w); }',
+      'export function keyed<W extends World, K extends keyof W>(w: W, k: K) { return canonicalize(w[k]); }',
       'worlds.map(canonicalize);',
       'worlds.map(w => canonicalize(w));',
       'ps.map(JSON.stringify);',
@@ -78,6 +85,35 @@ test('G6 detects typed pack escapes while allowing unrelated display types and I
     for (const [index, statement] of bad.entries()) {
       expect(diagnostic, statement).toContain('probe.ts:' + (index + prelude.split('\n').length) + ':');
     }
+    writeFileSync(join(domain, 'names.ts'), '');
+    expect(() => checkNameResolution(root)).toThrow('missing resolver declaration');
+    writeFileSync(join(domain, 'packs/types.ts'), 'export type NamePack = object;');
+    expect(() => checkNameResolution(root)).toThrow('missing pack interface');
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+}, 30_000);
+
+test('G1 rejects JSON imports and imports resolving into data from domain code', () => {
+  const root = mkdtempSync(join(tmpdir(), 'gridiron-pack-imports-'));
+  try {
+    const domain = join(root, 'src/domain');
+    mkdirSync(domain, { recursive: true });
+    mkdirSync(join(root, 'data'));
+    writeFileSync(join(root, 'data/source.ts'), 'export default {};');
+    writeFileSync(join(root, 'tsconfig.json'), JSON.stringify({ compilerOptions: { paths: { '@content': ['./data/source.ts'] } } }));
+    const probe = join(domain, 'probe.ts');
+    writeFileSync(probe, "export { value } from './local.ts';");
+    expect(checkImportBoundary(root)).toBe('1 guard');
+    const specifier = '../../data/packs/names-real/names.json';
+    writeFileSync(probe, [
+      `import names from '${specifier}' with { type: 'json' };`,
+      `await import('${specifier}', { with: { type: 'json' } });`,
+      `export { default as names } from '${specifier}';`,
+      "require('./local.json');",
+      "import '@content';",
+    ].join('\n'));
+    expect(() => checkImportBoundary(root)).toThrow(/probe\.ts:1:.*probe\.ts:2:.*probe\.ts:3:.*probe\.ts:4:.*probe\.ts:5:/);
   } finally {
     rmSync(root, { recursive: true, force: true });
   }

@@ -4,8 +4,10 @@ import { repositoryRoot } from './source-scan.ts';
 
 export const nameResolutionLabel = 'G6 name resolution';
 
-/** Typed provenance can already be lost at an untyped JS or any boundary.
- * Explicit casts of known naming values, including through unknown, are checked. */
+/** Domain code passes world.names directly to resolveName. Aliases, membership tests,
+ * wrappers and whole-world calls can be rejected conservatively. G1 blocks raw data imports.
+ * G6 does not track resolved strings or provenance lost through any, untyped JS,
+ * throw/catch or arguments. Replay invariance is independently tested on the fixture. */
 export function checkNameResolution(root = repositoryRoot): string {
   const directory = resolve(root, 'src/domain');
   const files = ts.sys.readDirectory(directory, ['.ts', '.mts', '.cts', '.tsx', '.js', '.jsx', '.mjs', '.cjs']);
@@ -16,17 +18,19 @@ export function checkNameResolution(root = repositoryRoot): string {
   const declarations = new Set<ts.Node>();
   const types = program.getSourceFile(resolve(directory, 'packs/types.ts'));
   if (!types) throw new Error(nameResolutionLabel + ': cannot read pack declarations');
+  const missing = new Set(['NamePack', 'NameEntry', 'ConferenceName']);
   for (const node of types.statements) {
-    if (ts.isInterfaceDeclaration(node) && ['NamePack', 'NameEntry', 'ConferenceName'].includes(node.name.text)) {
+    if (ts.isInterfaceDeclaration(node) && missing.delete(node.name.text)) {
       declarations.add(node);
     }
   }
 
+  if (missing.size) throw new Error(nameResolutionLabel + ': missing pack interface ' + [...missing].join(', '));
   const resolver = program.getSourceFile(resolve(directory, 'names.ts'))?.statements.find(
     (node): node is ts.FunctionDeclaration => ts.isFunctionDeclaration(node) && node.name?.text === 'resolveName',
   );
+  if (!resolver) throw new Error(nameResolutionLabel + ': missing resolver declaration in src/domain/names.ts');
   function isResolver(node: ts.Node): boolean {
-    if (!resolver) return false;
     let symbol = checker.getSymbolAtLocation(node);
     if (symbol && symbol.flags & ts.SymbolFlags.Alias) symbol = checker.getAliasedSymbol(symbol);
     return symbol?.valueDeclaration === resolver;
@@ -68,9 +72,9 @@ export function checkNameResolution(root = repositoryRoot): string {
   }
 
   function directNaming(type: ts.Type): boolean {
-    if (type.flags & ts.TypeFlags.TypeParameter) {
+    if (type.flags & ts.TypeFlags.Instantiable) {
       const constraint = checker.getBaseConstraintOfType(type);
-      return !!constraint && directNaming(constraint);
+      return !!constraint && constraint !== type && directNaming(constraint);
     }
     if (type.isUnionOrIntersection()) return type.types.some(directNaming);
     if (!(type.flags & ts.TypeFlags.Object)) return false;
@@ -93,7 +97,8 @@ export function checkNameResolution(root = repositoryRoot): string {
         containsCache.set(type, true);
         return true;
       }
-      if (current.flags & ts.TypeFlags.TypeParameter) {
+      if (current.flags & ts.TypeFlags.Instantiable) {
+        if (current.flags & ts.TypeFlags.IndexedAccess) pending.push((current as ts.IndexedAccessType).objectType);
         const constraint = checker.getBaseConstraintOfType(current);
         if (constraint) pending.push(constraint);
       } else if (current.isUnionOrIntersection()) pending.push(...current.types);
