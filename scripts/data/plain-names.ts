@@ -1,4 +1,4 @@
-import type { ConferenceName, NamePack } from '../../src/domain/packs/types.ts';
+import type { Conference, ConferenceName, NamePack } from '../../src/domain/packs/types.ts';
 
 // Generic descriptors alone do not establish a reference-name collision.
 const generic = new Set(['state', 'university', 'college', 'school', 'conference', 'of', 'the', 'and']);
@@ -32,7 +32,15 @@ function labels(pack: NamePack) {
     [...new Set([entry.display, entry.short])].map((name) => ({ id, name, forms: tokenForms(name) })));
 }
 
-export function plainNameProblems(plain: NamePack, reference: NamePack): string[] {
+// D38 permits these exact pairs only, against the real school's short label.
+function approvedHoopsMatch(id: string, name: string, realId: string, realName: string, reference: NamePack): boolean {
+  const real = reference.schools[realId];
+  if (!real || real.short !== realName || real.display === realName) return false;
+  return (id === 'sch_0023' && name === 'Narragansett Bay' && realId === 'sch_0018' && realName === 'BAY')
+    || (id === 'sch_0131' && name === 'Sac River' && realId === 'sch_0183' && realName === 'SAC');
+}
+
+export function plainNameProblems(plain: NamePack, reference: NamePack, allowD38 = false): string[] {
   const reserved = labels(reference);
   const owners = new Map<string, string>();
   const problems: string[] = [];
@@ -48,9 +56,30 @@ export function plainNameProblems(plain: NamePack, reference: NamePack): string[
     }
     for (const key of keys) owners.set(key, id);
     const match = reserved.find((other) =>
-      forms.some((left) => other.forms.some((right) => overlaps(left, right))));
+      forms.some((left) => other.forms.some((right) => overlaps(left, right)))
+      && !(allowD38 && approvedHoopsMatch(id, name, other.id, other.name, reference)));
     if (match) problems.push(id + ' label ' + JSON.stringify(name) + ' collides with '
       + match.id + ' ' + JSON.stringify(match.name));
+  }
+  return problems;
+}
+
+export function geographicDivisionProblems(plain: NamePack, reference: NamePack, conferences: Conference[]): string[] {
+  const problems: string[] = [];
+  for (const conference of conferences) {
+    const used = new Set<string>();
+    for (const { id } of conference.divisions) {
+      const real = reference.divisions[id];
+      const entry = plain.divisions[id];
+      if (!real || !entry || !['East', 'West'].includes(real.display) || real.short !== real.display
+        || entry.display !== real.display || entry.short !== real.short) {
+        problems.push(id + ' must preserve a sourced East/West display and short label');
+      } else if (used.has(entry.short)) {
+        problems.push(conference.id + ' repeats division label ' + entry.short);
+      } else {
+        used.add(entry.short);
+      }
+    }
   }
   return problems;
 }
