@@ -8,7 +8,7 @@ The same six recruiting routes and seed are shown below. Independent draws assem
 
 | Recruiting route | Birth-table comparison | Revised sample |
 |---|---|---|
-| Honolulu, Oʻahu | Sage Mcintyre | Nālani Keliʻi |
+| Honolulu, Oʻahu | Sage McKay | Nālani Keliʻi |
 | Kailua, Oʻahu | Christopher Crespo | Tavita Crespo |
 | Hilo, Hawaiʻi Island | Kalai Farrington | Kalai Mahelona |
 | Waiʻanae, Oʻahu | Cade Williams | Cade Vaifale |
@@ -51,7 +51,7 @@ The same six recruiting routes and seed are shown below. Independent draws assem
 | Michael Grimes | Las Vegas, Nevada | NV / football mixture |
 | Liam Hu | Fort Worth, Texas | CAN |
 | Gabriel Castro | Sydney, Australia | NSW |
-| Ryan Mccain | Tucson, Arizona → Texas high school | TX / football mixture |
+| Ryan McCarthy | Tucson, Arizona → Texas high school | TX / football mixture |
 | Dalton Sandoval | San Diego, California | CA / football mixture |
 | Sydney Low | St. Louis, Missouri | MO / football mixture |
 | Gabriel Dixon | Corpus Christi, Texas | TX / football mixture |
@@ -90,7 +90,7 @@ Adapted from Statistics Canada, First names at birth by sex at birth, selected i
 
 ## Can this run for a dynasty?
 
-The previous six-slot fixture returned 9,300, 9,269 and 9,274 distinct full names. Cycling the same routes and seeds now yields 9,701, 9,698, 9,659 per 10,000 draws. The draft bar is 9,500 overall. Small same-tradition pools repeat more frequently. A full-name pair can also occur in multiple routes.
+The previous six-slot fixture returned 9,300, 9,269 and 9,274 distinct full names. Cycling the same routes and seeds now yields 9,702, 9,699, 9,659 per 10,000 draws. The draft bar is 9,500 overall. Small same-tradition pools repeat more frequently. A full-name pair can also occur in multiple routes.
 
 | Seed | Fixed exhibit | Distinct / draws | Most appearances of one full name |
 |---|---|---|---|

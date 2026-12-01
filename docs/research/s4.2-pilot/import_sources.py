@@ -46,7 +46,7 @@ with zipfile.ZipFile(root / "canada.zip") as archive:
                     and row["Indicator"] == "Frequency" and row["GEO"] == "Canada"
                     and row["VALUE"].isdigit() and int(row["VALUE"]) > 0):
                 name = row["First name at birth"]
-                if name == name.upper() and all(c.isalpha() or c in " -'’" for c in name):
+                if name == name.upper() and all(c.isalpha() or c in " -'â€™" for c in name):
                     pools["CAN"][name.title()] += int(row["VALUE"])
 
 with (root / "nsw.csv").open(encoding="utf-8-sig") as source:
@@ -64,7 +64,8 @@ with (here / "vocabulary.csv").open("w", newline="", encoding="utf-8") as output
     writer = csv.writer(output, lineterminator="\n")
     writer.writerow(("pool", "name", "count"))
     for pool, counts in sorted(pools.items()):
-        for name, count in sorted(counts.items()):
+        order = (lambda entry: entry[0].title()) if pool == "FAMILY" else None
+        for name, count in sorted(counts.items(), key=order):
             if name.casefold() in {"baby", "babyboy", "babygirl", "boy", "infant", "unknown", "unnamed", "noname"}:
                 continue
             assert "," not in name and '"' not in name and count > 0
