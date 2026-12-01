@@ -12,6 +12,7 @@
     "test": "vitest run --reporter=dot",
     "wt": "node scripts/worktree.mjs",
     "verify": "node verify/run.ts",
+    "data:plain-names": "node scripts/generate-plain-names.ts",
     "data:validate": "node scripts/data-validate.ts",
     "hooks:install": "node scripts/install-hooks.mjs"
   },

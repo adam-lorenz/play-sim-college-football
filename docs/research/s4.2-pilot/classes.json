@@ -1,0 +1,33 @@
+{
+  "Hawaiʻi · island FBS": [
+    ["p01","Honolulu, Oʻahu","HI"], ["p02","Kailua, Oʻahu","HI"],
+    ["p03","Hilo, Hawaiʻi Island","HI"], ["p04","Kahului, Maui","HI"],
+    ["p05","Waiʻanae, Oʻahu","HI"], ["p06","Kapaʻa, Kauaʻi","HI"],
+    ["p07","Las Vegas, Nevada","NV"], ["p08","Sacramento, California","CA"],
+    ["p09","Los Angeles, California","HI"], ["p10","Honolulu, Oʻahu","CA"],
+    ["p11","Tafuna, American Samoa","TR"], ["p12","Calgary, Canada","CAN"],
+    ["p13","Sydney, Australia → U.S. junior college","NSW"],
+    ["p14","San Antonio, Texas","TX"], ["p15","Reno, Nevada","NV"],
+    ["p16","Auckland, New Zealand → California high school","CA"]
+  ],
+  "Texas · mainland FBS": [
+    ["t01","Houston, Texas","TX"], ["t02","San Antonio, Texas","TX"],
+    ["t03","Dallas, Texas","TX"], ["t04","El Paso, Texas","TX"],
+    ["t05","Austin, Texas","TX"], ["t06","Shreveport, Louisiana","LA"],
+    ["t07","Baton Rouge, Louisiana","LA"], ["t08","Oakland, California","CA"],
+    ["t09","Las Vegas, Nevada","NV"], ["t10","Fort Worth, Texas","CAN"],
+    ["t11","Sydney, Australia","NSW"], ["t12","Tucson, Arizona → Texas high school","TX"],
+    ["t13","San Diego, California","CA"], ["t14","St. Louis, Missouri","MO"],
+    ["t15","Corpus Christi, Texas","TX"], ["t16","New Orleans, Louisiana","LA"]
+  ],
+  "Southeast Missouri · mainland FCS": [
+    ["m01","St. Louis, Missouri","MO"], ["m02","Cape Girardeau, Missouri","MO"],
+    ["m03","Springfield, Missouri","MO"], ["m04","Columbia, Missouri","MO"],
+    ["m05","Sikeston, Missouri","MO"], ["m06","East St. Louis, Illinois","IL"],
+    ["m07","Carbondale, Illinois","IL"], ["m08","Paducah, Kentucky","KY"],
+    ["m09","Louisville, Kentucky","KY"], ["m10","Des Moines, Iowa","IA"],
+    ["m11","Calgary, Canada","CAN"], ["m12","Kansas City, Missouri","IA"],
+    ["m13","Chicago, Illinois","IL"], ["m14","Davenport, Iowa","IA"],
+    ["m15","Lake Charles, Louisiana","LA"], ["m16","Houston, Texas → Missouri junior college","TX"]
+  ]
+}
