@@ -8,81 +8,81 @@ The same six recruiting routes and seed are shown below. Independent draws assem
 
 | Recruiting route | Previous sample | Revised sample |
 |---|---|---|
-| Honolulu, Oʻahu | Sage Mckay | Nāinoa Māhoe |
-| Kailua, Oʻahu | Christopher Crespo | Ioane Crespo |
-| Hilo, Hawaiʻi Island | Kalai Farrington | Kalai Māhoe |
-| Waiʻanae, Oʻahu | Cade Williams | Cade Enari |
-| Los Angeles, California | Cameron Henry | Ikaika Henry |
-| Tafuna, American Samoa | Antonio Hansen | Uili Tupuola |
+| Honolulu, Oʻahu | Sage Mckay | Nālani Keliʻi |
+| Kailua, Oʻahu | Christopher Crespo | Tavita Crespo |
+| Hilo, Hawaiʻi Island | Kalai Farrington | Kalai Mahelona |
+| Waiʻanae, Oʻahu | Cade Williams | Cade Vaifale |
+| Los Angeles, California | Cameron Henry | Nāinoa Henry |
+| Tafuna, American Samoa | Antonio Hansen | Uili Tuilagi |
 
 ## Hawaiʻi · island FBS
 
 | Fictional recruit | Recruiting route | Naming sources |
 |---|---|---|
-| Nāinoa Māhoe | Honolulu, Oʻahu | Hawaiian given + Hawaiian surname |
-| Ioane Crespo | Kailua, Oʻahu | Samoan given + U.S. surname |
-| Kalai Māhoe | Hilo, Hawaiʻi Island | HI + Hawaiian surname |
+| Nālani Keliʻi | Honolulu, Oʻahu | Hawaiian given + Hawaiian surname |
+| Tavita Crespo | Kailua, Oʻahu | Samoan given + U.S. surname |
+| Kalai Mahelona | Hilo, Hawaiʻi Island | HI + Hawaiian surname |
 | Alexander Brown | Kahului, Maui | HI |
-| Cade Enari | Waiʻanae, Oʻahu | HI + Samoan surname |
+| Cade Vaifale | Waiʻanae, Oʻahu | HI + Samoan surname |
 | Cole Spencer | Kapaʻa, Kauaʻi | HI |
-| Erik Bratton | Las Vegas, Nevada | NV |
-| Ethan Hickman | Sacramento, California | CA |
-| Ikaika Henry | Los Angeles, California | Hawaiian given + U.S. surname |
-| Carlos Taylor | Honolulu, Oʻahu | CA |
-| Uili Tupuola | Tafuna, American Samoa | Samoan given + Samoan surname |
+| Rip Bratton | Las Vegas, Nevada | NV / football mixture |
+| Quaveon Hickman | Sacramento, California | CA / football mixture |
+| Nāinoa Henry | Los Angeles, California | Hawaiian given + U.S. surname |
+| Denterial Taylor | Honolulu, Oʻahu | CA / football mixture |
+| Uili Tuilagi | Tafuna, American Samoa | Samoan given + Samoan surname |
 | Joel Schneider | Calgary, Canada | CAN |
 | Tyler Smith | Sydney, Australia → U.S. junior college | NSW |
-| Abraham Barber | San Antonio, Texas | TX |
-| Jake Butler | Reno, Nevada | NV |
-| Corbin Stephens | Auckland, New Zealand → California high school | CA |
+| Darryl Barber | San Antonio, Texas | TX / football mixture |
+| Alexander Butler | Reno, Nevada | NV / football mixture |
+| Corbin Stephens | Auckland, New Zealand → California high school | CA / football mixture |
 
 ## Texas · mainland FBS
 
 | Fictional recruit | Recruiting route | Naming sources |
 |---|---|---|
-| Austin Anderson | Houston, Texas | TX |
-| Angel Vaughan | San Antonio, Texas | TX |
-| Caleb Ontiveros | Dallas, Texas | TX |
-| Michael Zhao | El Paso, Texas | TX |
-| Andrew Smith | Austin, Texas | TX |
-| Noah Moss | Shreveport, Louisiana | LA |
-| Bryce Turner | Baton Rouge, Louisiana | LA |
-| Edward Robinson | Oakland, California | CA |
-| Michael Grimes | Las Vegas, Nevada | NV |
+| Austin Anderson | Houston, Texas | TX / football mixture |
+| Tywan Vaughan | San Antonio, Texas | TX / football mixture |
+| Caleb Ontiveros | Dallas, Texas | TX / football mixture |
+| Demetrius Zhao | El Paso, Texas | TX / football mixture |
+| Nick Smith | Austin, Texas | TX / football mixture |
+| Noah Moss | Shreveport, Louisiana | LA / football mixture |
+| Vince Turner | Baton Rouge, Louisiana | LA / football mixture |
+| Edward Robinson | Oakland, California | CA / football mixture |
+| Michael Grimes | Las Vegas, Nevada | NV / football mixture |
 | Liam Hu | Fort Worth, Texas | CAN |
 | Gabriel Castro | Sydney, Australia | NSW |
-| Rodrigo Mccarthy | Tucson, Arizona → Texas high school | TX |
-| Dalton Sandoval | San Diego, California | CA |
-| Xavier Low | St. Louis, Missouri | MO |
-| Gabriel Dixon | Corpus Christi, Texas | TX |
-| Blake Johnson | New Orleans, Louisiana | LA |
+| Ryan Mccarthy | Tucson, Arizona → Texas high school | TX / football mixture |
+| Dalton Sandoval | San Diego, California | CA / football mixture |
+| Sydney Low | St. Louis, Missouri | MO / football mixture |
+| Gabriel Dixon | Corpus Christi, Texas | TX / football mixture |
+| Blake Johnson | New Orleans, Louisiana | LA / football mixture |
 
 ## Southeast Missouri · mainland FCS
 
 | Fictional recruit | Recruiting route | Naming sources |
 |---|---|---|
-| Mason Johnson | St. Louis, Missouri | MO |
-| Oliver Windham | Cape Girardeau, Missouri | MO |
-| Malcolm Carlson | Springfield, Missouri | MO |
-| Jackson Miller | Columbia, Missouri | MO |
-| Donald Hinton | Sikeston, Missouri | MO |
-| Nathan Moore | East St. Louis, Illinois | IL |
-| Hayden Johnston | Carbondale, Illinois | IL |
-| James Pratt | Paducah, Kentucky | KY |
-| Anthony Talbot | Louisville, Kentucky | KY |
-| Alexis Beavers | Des Moines, Iowa | IA |
+| John Johnson | St. Louis, Missouri | MO / football mixture |
+| Markus Windham | Cape Girardeau, Missouri | MO / football mixture |
+| Malcolm Carlson | Springfield, Missouri | MO / football mixture |
+| Aaron Miller | Columbia, Missouri | MO / football mixture |
+| Donald Hinton | Sikeston, Missouri | MO / football mixture |
+| Nathan Moore | East St. Louis, Illinois | IL / football mixture |
+| Hayden Johnston | Carbondale, Illinois | IL / football mixture |
+| James Pratt | Paducah, Kentucky | KY / football mixture |
+| PJ Talbot | Louisville, Kentucky | KY / football mixture |
+| Zane Beavers | Des Moines, Iowa | IA / football mixture |
 | Arjun Simmons | Calgary, Canada | CAN |
-| Connor Ayala | Kansas City, Missouri | IA |
-| Mason Roberts | Chicago, Illinois | IL |
-| Drew Leavitt | Davenport, Iowa | IA |
-| Dawson Pyle | Lake Charles, Louisiana | LA |
-| Riley Smith | Houston, Texas → Missouri junior college | TX |
+| Connor Ayala | Kansas City, Missouri | IA / football mixture |
+| Brock Roberts | Chicago, Illinois | IL / football mixture |
+| Quentin Leavitt | Davenport, Iowa | IA / football mixture |
+| Dawson Pyle | Lake Charles, Louisiana | LA / football mixture |
+| Riley Smith | Houston, Texas → Missouri junior college | TX / football mixture |
 
 ## Reading the sample
 
 HI, NV, CA, TX, MO, IL, IA, LA and KY are U.S. state birth tables. TR combines four U.S. territories. CAN covers Canada. NSW covers popular given names in New South Wales, Australia. The five birth years are 2005–09. Birth tables describe vocabulary in a place and time. They cannot determine a particular family’s naming tradition.
 
-The national and regional statistical extracts supply 6,808 distinct given names and 4,097 surnames. The curated Hawaiian examples draw from six given names and three surnames. The Samoan examples draw from four given names and two surnames. All 48 people have distinct names and none matched the 35 full-name exclusion keys. Accidental matches elsewhere remain possible.
+The birth tables supply 6,808 distinct given names. The national surname pool contains 4,097 entries. Hawaiian exhibits draw from 20 given and 20 family names, Samoan exhibits from 12 given and 14 family names. All 48 people have distinct names, screened against 43 explicit exclusions and 1343 normalized roster names. Accidental matches elsewhere remain possible.
 
 For review: Do the same-tradition and mixed-source examples in the Hawaiʻi class read plausibly? Which combinations or spellings would you change before expanding the pools?
 
@@ -90,4 +90,49 @@ Adapted from Statistics Canada, First names at birth by sex at birth, selected i
 
 ## Can this run for a dynasty?
 
-Cycling these six exhibits with the other 42 fixture rows yielded 9,300, 9,269, 9,274 distinct names per 10,000 draws on three seeds. The draft production bar is 9,500. Māhoe appears twice in this 16-person class. The limited surname pools are sufficient to compare examples and too small to set league-wide frequencies.
+The previous six-slot fixture returned 9,300, 9,269 and 9,274 distinct full names. Cycling the same routes and seeds now yields 9,699, 9,696, 9,650 per 10,000 draws. The draft bar is 9,500 overall. Small same-tradition pools repeat more frequently. A full-name pair can also occur in multiple routes.
+
+| Seed | Fixed exhibit | Distinct / draws | Most appearances of one full name |
+|---|---|---|---|
+| 1 | Hawaiian given + Hawaiian surname | 163/209 | 4 |
+| 1 | Samoan given + FAMILY | 204/209 | 3 |
+| 1 | HI + Hawaiian surname | 206/209 | 2 |
+| 1 | HI + Samoan surname | 200/209 | 2 |
+| 1 | Hawaiian given + FAMILY | 204/209 | 2 |
+| 1 | Samoan given + Samoan surname | 111/209 | 5 |
+| 2 | Hawaiian given + Hawaiian surname | 160/209 | 4 |
+| 2 | Samoan given + FAMILY | 207/209 | 2 |
+| 2 | HI + Hawaiian surname | 203/209 | 2 |
+| 2 | HI + Samoan surname | 199/209 | 2 |
+| 2 | Hawaiian given + FAMILY | 208/209 | 2 |
+| 2 | Samoan given + Samoan surname | 125/209 | 6 |
+| 3 | Hawaiian given + Hawaiian surname | 157/209 | 4 |
+| 3 | Samoan given + FAMILY | 204/209 | 2 |
+| 3 | HI + Hawaiian surname | 202/209 | 3 |
+| 3 | HI + Samoan surname | 201/209 | 3 |
+| 3 | Hawaiian given + FAMILY | 205/209 | 2 |
+| 3 | Samoan given + Samoan surname | 120/209 | 5 |
+
+## What current football rosters add
+
+Across eleven official 2025 rosters we counted 1,345 published first names, with four FBS teams and seven FCS teams including five HBCUs. Eight teams (974 players) supply the experimental draw. Three entire teams (371 players) stay outside training. A mainland U.S. fixture uses an even draw between its original state pool and the football pool. This is an illustrative blend. Each published spelling keeps its observed count, including listed short names, initials and punctuation. Team selection and roster size affect these figures. Names do not establish race or heritage.
+
+| First name | Eight study rosters | Three held-out rosters |
+|---|---|---|
+| Jordan | 13 | 6 |
+| Josh | 9 | 1 |
+| Anthony | 8 | 5 |
+| Tyler | 8 | 8 |
+| Brandon | 7 | 2 |
+| Christian | 7 | 4 |
+| Elijah | 7 | 1 |
+| Eric | 7 | 2 |
+| Ethan | 7 | 3 |
+| Jalen | 7 | 1 |
+| Ryan | 7 | 2 |
+| Cameron | 6 | 1 |
+| David | 6 | 5 |
+| Justin | 6 | 2 |
+| Michael | 6 | 2 |
+
+Overlap with the 371 held-out player listings changed from 37.6% for birth tables alone to 37.3% for the mixture. Overlap sums the smaller of the expected and observed shares for each exact spelling (100% means identical distributions). The mixture newly covers 7 held-out listings absent from every eligible state pool. One season and three comparison schools cannot establish national weights.

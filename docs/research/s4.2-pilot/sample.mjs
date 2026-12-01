@@ -11,6 +11,8 @@ const read = name => readFileSync(file(name), 'utf8').replaceAll('\r\n', '\n');
 const digest = text => createHash('sha256').update(text).digest('hex');
 const key = name => name.normalize('NFKD').toLowerCase().replace(/[\p{M}\p{P}\p{Z}ʻʼ]/gu, '');
 const exclusions = new Set(read('blocklist-real-people.txt').trim().split('\n').map(key));
+const football = JSON.parse(read('football-rosters.json'));
+const rosterHashes = new Set(football.excludedHashes);
 const classes = JSON.parse(read('classes.json'));
 const pools = new Map();
 for (const row of read('vocabulary.csv').trim().split('\n').slice(1)) {
@@ -41,7 +43,7 @@ function person(seed, id, poolId, blocked = exclusions, family = pools.get('FAMI
   for (let attempt = 0; attempt < 64; attempt++) {
     const rng = root.fork(`attempt-${attempt}`);
     const full = choose(given, rng) + ' ' + choose(family, rng);
-    if (!blocked.has(key(full))) return full;
+    if (!blocked.has(key(full)) && !rosterHashes.has(digest(key(full)))) return full;
   }
   throw new Error(`No permitted name drawn in 64 attempts for ${id}`);
 }
@@ -51,6 +53,13 @@ assert.equal(new Set(presets.map(([id]) => id)).size, presets.length);
 const seed = 's42-classes-v1';
 const review = JSON.parse(read('pacific-review.json'));
 const baseGivenCount = new Set([...pools].filter(([id]) => id !== 'FAMILY').flatMap(([,p]) => p.names)).size;
+const footballPool = { names: [], ends: [], total: 0 };
+for (const [name, count] of Object.entries(football.train)) {
+  footballPool.names.push(name);
+  footballPool.total += count;
+  footballPool.ends.push(footballPool.total);
+}
+pools.set('football', footballPool);
 for (const [label, names] of Object.entries(review.components)) {
   assert(!pools.has(label) && new Set(names).size === names.length);
   pools.set(label, { names, ends: names.map((_, i) => i + 1), total: names.length });
@@ -58,13 +67,16 @@ for (const [label, names] of Object.entries(review.components)) {
 for (const id of Object.keys(review.examples)) assert(presets.some(([known]) => known === id));
 function displayName(drawSeed, drawId, preset, blocked = exclusions) {
   const [id,,source] = preset;
-  const [given, surname] = review.examples[id] ?? [source, 'FAMILY'];
+  const useFootball = !['CAN', 'NSW', 'TR', 'HI'].includes(source)
+    && createRandom(drawSeed).fork(drawId).fork('football-source').int(1, 2) === 1;
+  const [given, surname] = review.examples[id] ?? [useFootball ? 'football' : source, 'FAMILY'];
   assert(pools.has(surname));
   return person(drawSeed, drawId, given, blocked, pools.get(surname));
 }
 function sourceLabel(id, source) {
   const labels = review.examples[id];
-  return labels ? labels.map(label => label === 'FAMILY' ? 'U.S. surname' : label).join(' + ') : source;
+  if (labels) return labels.map(label => label === 'FAMILY' ? 'U.S. surname' : label).join(' + ');
+  return ['CAN', 'NSW', 'TR', 'HI'].includes(source) ? source : source + ' / football mixture';
 }
 const sample = [
   '# Football recruiting names · regional pilot',
@@ -94,7 +106,7 @@ assert.equal(new Set(names).size, names.length);
 assert(names.every(full => !exclusions.has(key(full))));
 sample.push('## Reading the sample', '',
   'HI, NV, CA, TX, MO, IL, IA, LA and KY are U.S. state birth tables. TR combines four U.S. territories. CAN covers Canada. NSW covers popular given names in New South Wales, Australia. The five birth years are 2005–09. Birth tables describe vocabulary in a place and time. They cannot determine a particular family’s naming tradition.', '',
-  `The national and regional statistical extracts supply ${baseGivenCount.toLocaleString('en-US')} distinct given names and ${pools.get('FAMILY').names.length.toLocaleString('en-US')} surnames. The curated Hawaiian examples draw from six given names and three surnames. The Samoan examples draw from four given names and two surnames. All 48 people have distinct names and none matched the ${exclusions.size} full-name exclusion keys. Accidental matches elsewhere remain possible.`, '',
+  `The birth tables supply ${baseGivenCount.toLocaleString('en-US')} distinct given names. The national surname pool contains ${pools.get('FAMILY').names.length.toLocaleString('en-US')} entries. Hawaiian exhibits draw from 20 given and 20 family names, Samoan exhibits from 12 given and 14 family names. All 48 people have distinct names, screened against ${exclusions.size} explicit exclusions and ${rosterHashes.size} normalized roster names. Accidental matches elsewhere remain possible.`, '',
   'For review: Do the same-tradition and mixed-source examples in the Hawaiʻi class read plausibly? Which combinations or spellings would you change before expanding the pools?', '',
   'Adapted from Statistics Canada, First names at birth by sex at birth, selected indicators, 2005–2009. This does not constitute an endorsement by Statistics Canada of this product. NSW Registry of Births, Deaths and Marriages popular names data adapted under Creative Commons Attribution. U.S. sources: SSA and U.S. Census Bureau.',
   '');
@@ -112,6 +124,7 @@ const exhausted = new Set(pools.get('HI').names.map(given => key(given + ' Smith
 assert.throws(() => person(seed, 'p01', 'HI', exhausted, only), /No permitted name/);
 console.log('PASS order independence, planted redraw, unrelated entrant stability, Unicode comparison, bounded exhaustion');
 const stressCounts = [];
+const detail = [];
 for (let run = 1; run <= 3; run++) {
   const all = [];
   const local = new Map();
@@ -133,10 +146,43 @@ for (let run = 1; run <= 3; run++) {
   assert.deepEqual(repeated, all.map((_, i) => displayName(`s42-pilot-qa-${run}`, `id-${i}`, presets[i % presets.length])));
   assert(repeated.every(full => !exclusions.has(key(full))));
   stressCounts.push(new Set(repeated).size);
+  for (const preset of presets.filter(([id]) => review.examples[id])) {
+    const subset = repeated.filter((_, i) => presets[i % presets.length] === preset);
+    const freq = new Map();
+    for (const name of subset) freq.set(name, (freq.get(name) ?? 0) + 1);
+    detail.push(`| ${run} | ${review.examples[preset[0]].join(' + ')} | ${freq.size}/${subset.length} | ${Math.max(...freq.values())} |`);
+  }
   console.log(`Repeating exhibition slots at scale, seed ${run}: ${new Set(repeated).size}/10000 distinct; ${digest(repeated.join('\n'))}`);
 }
 sample.push('## Can this run for a dynasty?', '',
-  `Cycling these six exhibits with the other 42 fixture rows yielded ${stressCounts.map(count => count.toLocaleString('en-US')).join(', ')} distinct names per 10,000 draws on three seeds. The draft production bar is 9,500. Māhoe appears twice in this 16-person class. The limited surname pools are sufficient to compare examples and too small to set league-wide frequencies.`, '');
+  `The previous six-slot fixture returned 9,300, 9,269 and 9,274 distinct full names. Cycling the same routes and seeds now yields ${stressCounts.map(count => count.toLocaleString('en-US')).join(', ')} per 10,000 draws. The draft bar is 9,500 overall. Small same-tradition pools repeat more frequently. A full-name pair can also occur in multiple routes.`, '',
+  '| Seed | Fixed exhibit | Distinct / draws | Most appearances of one full name |', '|---|---|---|---|', ...detail, '',
+  '## What current football rosters add', '',
+  'Across eleven official 2025 rosters we counted 1,345 published first names, with four FBS teams and seven FCS teams including five HBCUs. Eight teams (974 players) supply the experimental draw. Three entire teams (371 players) stay outside training. A mainland U.S. fixture uses an even draw between its original state pool and the football pool. This is an illustrative blend. Each published spelling keeps its observed count, including listed short names, initials and punctuation. Team selection and roster size affect these figures. Names do not establish race or heritage.', '',
+  '| First name | Eight study rosters | Three held-out rosters |', '|---|---|---|',
+  ...Object.entries(football.train).sort((a,b) => b[1] - a[1]).slice(0,15).map(([name,count]) => `| ${name} | ${count} | ${football.holdout[name] ?? 0} |`), '');
+assert(stressCounts.every(count => count >= 9500), 'Repeated exhibition fixture below 95%');
+const mainland = presets.filter(([id,,pool]) => !review.examples[id] && !['HI','TR','NSW','CAN'].includes(pool));
+const heldTotal = Object.values(football.holdout).reduce((sum,n) => sum+n, 0);
+const baseline = new Map();
+for (const [,,poolId] of mainland) {
+  const pool = pools.get(poolId);
+  pool.names.forEach((name,i) => {
+    const count = pool.ends[i] - (pool.ends[i-1] ?? 0);
+    baseline.set(name, (baseline.get(name) ?? 0) + count / pool.total / mainland.length);
+  });
+}
+let baselineOverlap = 0;
+let revisedOverlap = 0;
+let newlyCovered = 0;
+for (const [name,count] of Object.entries(football.holdout)) {
+  const before = baseline.get(name) ?? 0;
+  const footballRate = (football.train[name] ?? 0) / footballPool.total;
+  if (!before && footballRate) newlyCovered += count;
+  baselineOverlap += Math.min(before, count / heldTotal);
+  revisedOverlap += Math.min((before + footballRate) / 2, count / heldTotal);
+}
+sample.push(`Overlap with the 371 held-out player listings changed from ${(100*baselineOverlap).toFixed(1)}% for birth tables alone to ${(100*revisedOverlap).toFixed(1)}% for the mixture. Overlap sums the smaller of the expected and observed shares for each exact spelling (100% means identical distributions). The mixture newly covers ${newlyCovered} held-out listings absent from every eligible state pool. One season and three comparison schools cannot establish national weights.`, '');
 const rendered = sample.join('\n');
 if (argv.includes('--write')) writeFileSync(file('sample-classes.md'), rendered);
 else assert.equal(read('sample-classes.md'), rendered, 'The checked-in review sample differs');
