@@ -32,15 +32,42 @@ export function checkNameResolution(root = repositoryRoot): string {
     return symbol?.valueDeclaration === resolver;
   }
 
+  // Collect assignment targets, including destructuring and for-of/in targets.
+  // A mutable alias has resolver provenance only while its initializer is its only write.
+  const reassigned = new Set<ts.Symbol>();
+  function markTarget(target: ts.Node): void {
+    if (ts.isIdentifier(target)) {
+      const symbol = checker.getSymbolAtLocation(target);
+      if (symbol) reassigned.add(symbol);
+    } else if (ts.isShorthandPropertyAssignment(target)) {
+      const symbol = checker.getShorthandAssignmentValueSymbol(target);
+      if (symbol) reassigned.add(symbol);
+    } else {
+      ts.forEachChild(target, markTarget);
+    }
+  }
+  function findWrites(node: ts.Node): void {
+    if (ts.isBinaryExpression(node) && node.operatorToken.kind >= ts.SyntaxKind.FirstAssignment
+      && node.operatorToken.kind <= ts.SyntaxKind.LastAssignment) markTarget(node.left);
+    if (ts.isForOfStatement(node) || ts.isForInStatement(node)) markTarget(node.initializer);
+    ts.forEachChild(node, findWrites);
+  }
+
   function resolvedEntry(node: ts.Expression): boolean {
     if (resolverCall(node)) return true;
     if (!ts.isIdentifier(node)) return false;
-    const declaration = checker.getSymbolAtLocation(node)?.valueDeclaration;
+    const symbol = checker.getSymbolAtLocation(node);
+    if (!symbol || reassigned.has(symbol)) return false;
+    const declaration = symbol.valueDeclaration;
     return !!declaration && ts.isVariableDeclaration(declaration) && !!declaration.initializer
-      && !!(declaration.parent.flags & ts.NodeFlags.Const) && resolverCall(declaration.initializer);
+      && resolverCall(declaration.initializer);
   }
 
   function directNaming(type: ts.Type): boolean {
+    if (type.flags & ts.TypeFlags.TypeParameter) {
+      const constraint = checker.getBaseConstraintOfType(type);
+      return !!constraint && directNaming(constraint);
+    }
     if (type.isUnionOrIntersection()) return type.types.some(directNaming);
     if (!(type.flags & ts.TypeFlags.Object)) return false;
     if (type.symbol?.declarations?.some((node) => declarations.has(node))) return true;
@@ -62,7 +89,10 @@ export function checkNameResolution(root = repositoryRoot): string {
         containsCache.set(type, true);
         return true;
       }
-      if (current.isUnionOrIntersection()) pending.push(...current.types);
+      if (current.flags & ts.TypeFlags.TypeParameter) {
+        const constraint = checker.getBaseConstraintOfType(current);
+        if (constraint) pending.push(constraint);
+      } else if (current.isUnionOrIntersection()) pending.push(...current.types);
       else if (current.flags & ts.TypeFlags.Object) {
         for (const index of checker.getIndexInfosOfType(current)) pending.push(index.type);
         for (const property of current.getProperties()) pending.push(checker.getTypeOfSymbol(property));
@@ -96,7 +126,9 @@ export function checkNameResolution(root = repositoryRoot): string {
         || ts.isSpreadAssignment(node) || ts.isSpreadElement(node)) {
         readsName ||= contains(node.expression);
       } else if (ts.isObjectBindingPattern(node)) {
-        readsName ||= contains(node);
+        const declaration = node.parent;
+        const fromResolver = ts.isVariableDeclaration(declaration) && declaration.initializer && resolverCall(declaration.initializer);
+        readsName ||= !fromResolver && contains(node);
       }
       if (readsName) {
         const { line, character } = source!.getLineAndCharacterOfPosition(node.getStart(source));
@@ -105,6 +137,7 @@ export function checkNameResolution(root = repositoryRoot): string {
       }
       ts.forEachChild(node, visit);
     }
+    findWrites(source);
     visit(source);
   }
   if (failures.length) throw new Error(nameResolutionLabel + ': ' + failures.join('; '));

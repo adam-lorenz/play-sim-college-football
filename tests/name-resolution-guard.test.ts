@@ -19,9 +19,19 @@ test('G6 detects typed pack escapes while allowing unrelated display types and I
       'declare const widget: { display: string, short: string };',
     ].join('\n') + '\n';
     const probe = join(domain, 'probe.ts');
-    writeFileSync(probe, prelude + 'JSON.stringify(widget); JSON.stringify(world.id); nameFor(frozen, world.id).display; const e = nameFor(world.names, world.id); e.display;');
+    const allowed = [
+      'JSON.stringify(widget); JSON.stringify(world.id);',
+      'nameFor(frozen, world.id).display;',
+      'const e = nameFor(world.names, world.id); e.display;',
+      'export const { display, short } = nameFor(frozen, world.id);',
+      'let mutable = nameFor(frozen, world.id); mutable.display;',
+    ];
+    writeFileSync(probe, prelude + allowed.join('\n'));
     expect(checkNameResolution(root)).toBe('1 guard');
     const bad = [
+      'export function f<T extends { names: NamePack }>(w: T): string { return JSON.stringify(w); }',
+      'export function g<T extends NamePack>(value: T): object { return value; }',
+      'declare const raw: ReturnType<typeof nameFor>; let replaced = nameFor(frozen, world.id); replaced = raw; replaced.display;',
       'declare const w: {settings: { names: Frozen<NamePack> }}; JSON.stringify(w);',
       'declare const all: Packs; JSON.stringify(all);',
       'declare const many: { names: NamePack }[]; JSON.stringify(many);',
