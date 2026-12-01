@@ -16,6 +16,11 @@ test('G6 detects typed pack escapes while allowing unrelated display types and I
       "import type { NamePack, Frozen, Packs } from './packs/types.ts';",
       'declare const p: NamePack, frozen: Frozen<NamePack>, world: { names: NamePack, id: string };',
       'declare function consume(x: Record<string, Record<string, { display: string }>>): void;',
+      'type World = { seed: string; names: Frozen<NamePack> };',
+      'declare const worlds: readonly World[], ps: NamePack[], es: Frozen<import("./packs/types.ts").NameEntry>[];',
+      'declare const m: Map<string, NamePack>, pp: Promise<NamePack>;',
+      'declare function canonicalize(value: unknown): string; declare function hashState(value: object): string;',
+      'declare function register(callback: typeof nameFor): void;',
       'declare const widget: { display: string, short: string };',
     ].join('\n') + '\n';
     const probe = join(domain, 'probe.ts');
@@ -24,11 +29,24 @@ test('G6 detects typed pack escapes while allowing unrelated display types and I
       'nameFor(frozen, world.id).display;',
       'const e = nameFor(world.names, world.id); e.display;',
       'export const { display, short } = nameFor(frozen, world.id);',
+      'worlds.map(w => w.seed); worlds.map((w: World) => w.seed);',
+      'register(nameFor); [1, 2].map(String); Promise.resolve("seed").then(JSON.stringify);',
+      'declare const clean: Map<string, Set<number>>; hashState(clean);',
       'let mutable = nameFor(frozen, world.id); mutable.display;',
     ];
     writeFileSync(probe, prelude + allowed.join('\n'));
     expect(checkNameResolution(root)).toBe('1 guard');
     const bad = [
+      'worlds.map(canonicalize);',
+      'worlds.map(w => canonicalize(w));',
+      'ps.map(JSON.stringify);',
+      'es.map(JSON.stringify);',
+      'ps.forEach(hashState);',
+      'Array.from(m.values(), hashState);',
+      'pp.then(JSON.stringify);',
+      'ps.forEach((x: object) => hashState(x));',
+      'declare const indexed: { m: Map<string, NamePack> }; hashState(indexed);',
+      'declare const set: Set<NamePack>; hashState(set);',
       'export function f<T extends { names: NamePack }>(w: T): string { return JSON.stringify(w); }',
       'export function g<T extends NamePack>(value: T): object { return value; }',
       'declare const raw: ReturnType<typeof nameFor>; let replaced = nameFor(frozen, world.id); replaced = raw; replaced.display;',

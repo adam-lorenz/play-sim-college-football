@@ -25,11 +25,15 @@ export function checkNameResolution(root = repositoryRoot): string {
   const resolver = program.getSourceFile(resolve(directory, 'names.ts'))?.statements.find(
     (node): node is ts.FunctionDeclaration => ts.isFunctionDeclaration(node) && node.name?.text === 'resolveName',
   );
-  function resolverCall(node: ts.Node): boolean {
-    if (!ts.isCallExpression(node) || !resolver) return false;
-    let symbol = checker.getSymbolAtLocation(node.expression);
+  function isResolver(node: ts.Node): boolean {
+    if (!resolver) return false;
+    let symbol = checker.getSymbolAtLocation(node);
     if (symbol && symbol.flags & ts.SymbolFlags.Alias) symbol = checker.getAliasedSymbol(symbol);
     return symbol?.valueDeclaration === resolver;
+  }
+
+  function resolverCall(node: ts.Node): boolean {
+    return ts.isCallExpression(node) && isResolver(node.expression);
   }
 
   // Collect assignment targets, including destructuring and for-of/in targets.
@@ -94,12 +98,32 @@ export function checkNameResolution(root = repositoryRoot): string {
         if (constraint) pending.push(constraint);
       } else if (current.isUnionOrIntersection()) pending.push(...current.types);
       else if (current.flags & ts.TypeFlags.Object) {
+        if ((current as ts.ObjectType).objectFlags & ts.ObjectFlags.Reference) {
+          pending.push(...checker.getTypeArguments(current as ts.TypeReference));
+        }
         for (const index of checker.getIndexInfosOfType(current)) pending.push(index.type);
         for (const property of current.getProperties()) pending.push(checker.getTypeOfSymbol(property));
       }
     }
     for (const visited of seen) containsCache.set(visited, false);
     return false;
+  }
+
+  // Check the input supplied by the caller, even if the callback accepts unknown.
+  // Inline callbacks without erasing annotations are inspected by the normal AST walk.
+  function callbackHidesNames(argument: ts.Expression): boolean {
+    if (isResolver(argument)) return false;
+    const context = checker.getContextualType(argument);
+    if (!context) return false;
+    const inline = ts.isArrowFunction(argument) || ts.isFunctionExpression(argument);
+    const alternatives = context.isUnion() ? context.types : [context];
+    return alternatives.some(type => type.getCallSignatures().some(signature =>
+      signature.parameters.some((parameter, index) => {
+        if (!containsNaming(checker.getTypeOfSymbol(parameter))) return false;
+        if (!inline) return true;
+        const annotation = argument.parameters[index]?.type;
+        return !!annotation && !containsNaming(checker.getTypeFromTypeNode(annotation));
+      })));
   }
 
   const failures: string[] = [];
@@ -121,7 +145,7 @@ export function checkNameResolution(root = repositoryRoot): string {
         readsName ||= !resolvedEntry(node.expression) && (directNaming(typeOf(node.expression))
           || (!resolverInput && directNaming(typeOf(node))));
       } else if (ts.isCallExpression(node) || ts.isNewExpression(node)) {
-        readsName ||= !canonical && (directNaming(typeOf(node)) || !!node.arguments?.some(contains));
+        readsName ||= !canonical && (directNaming(typeOf(node)) || !!node.arguments?.some(argument => contains(argument) || callbackHidesNames(argument)));
       } else if (ts.isAsExpression(node) || ts.isTypeAssertionExpression(node)
         || ts.isSpreadAssignment(node) || ts.isSpreadElement(node)) {
         readsName ||= contains(node.expression);
