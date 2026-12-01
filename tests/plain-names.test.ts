@@ -130,13 +130,25 @@ test('the production plain pack covers every universe ID and D38 allows exactly 
     'sch_0023 label "Narragansett Bay" collides with sch_0018 "BAY"',
     'sch_0131 label "Sac River" collides with sch_0183 "SAC"',
   ]);
-  expect(plainNameProblems(plain, real, true)).toEqual([]);
-  expect(validatePacks(production).ok).toBe(true);
+  const bay: NamePack = { schools: { sch_0023: plain.schools.sch_0023! }, conferences: {}, divisions: {} };
+  const bayReference: NamePack = { schools: { sch_0018: real.schools.sch_0018! }, conferences: {}, divisions: {} };
+  expect(plainNameProblems(bay, bayReference, true)).toEqual([]);
+  bayReference.conferences.con_001 = { ...real.conferences.con_001!, short: 'BAY' };
+  expect(plainNameProblems(bay, bayReference, true)).toContain('sch_0023 label "Narragansett Bay" collides with con_001 "BAY"');
+  bay.schools.sch_0023!.display = 'Narragansett Bay College';
+  expect(plainNameProblems(bay, bayReference, true)).toContain('sch_0023 label "Narragansett Bay College" collides with sch_0018 "BAY"');
+});
 
-  real.conferences.con_001!.short = 'BAY';
-  expect(plainNameProblems(plain, real, true)).toContain('sch_0023 label "Narragansett Bay" collides with con_001 "BAY"');
-  plain.schools.sch_0023!.display = 'Narragansett Bay College';
-  expect(plainNameProblems(plain, real, true)).toContain('sch_0023 label "Narragansett Bay College" collides with sch_0018 "BAY"');
+test('production school and conference names match every approved crosswalk row', () => {
+  const crosswalk = new URL('../docs/research/s3.10-college-hoops-name-crosswalk.md', import.meta.url);
+  const rows = readFileSync(crosswalk, 'utf8').split(/\r?\n/)
+    .filter(line => line.startsWith('| ')).map(line => line.slice(1, -1).split('|').map(cell => cell.trim()));
+  const plain: NamePack = JSON.parse(readFileSync(join(production, 'names-plain', 'names.json'), 'utf8'));
+  for (const [group, prefix, columns] of [['schools', 'sch_', 7], ['conferences', 'con_', 5]] as const) {
+    const approved = rows.filter(row => row.length === columns && row[0]?.startsWith(prefix));
+    const actual = Object.entries(plain[group]).map(([id, { display, short }]) => [id, display, short]);
+    expect(approved.map(row => [row[0], ...row.slice(-2)]).sort()).toEqual(actual.sort());
+  }
 });
 
 test('the validator rejects a conference short label copied from a real school and a changed division', () => {

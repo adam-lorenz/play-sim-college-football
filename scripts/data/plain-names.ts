@@ -15,21 +15,34 @@ function tokenForms(value: string): string[][] {
   return [split, joined, initials];
 }
 
-function overlaps(left: string[], right: string[]): boolean {
-  if (left.join(' ') === right.join(' ')) return true;
-  const a = new Set(left);
-  const b = new Set(right);
-  const shared = [...b].filter((word) => a.has(word));
-  if (!shared.some((word) => !generic.has(word))) return false;
-  if (shared.length === b.size) return true;
+type Form = { key: string; words: Set<string> };
+
+function overlaps(left: Form, right: Form): boolean {
+  if (left.key === right.key) return true;
+  let shared = 0;
+  let specific = false;
+  for (const word of right.words) {
+    if (!left.words.has(word)) continue;
+    shared++;
+    if (!generic.has(word)) specific = true;
+  }
+  if (!specific) return false;
+  if (shared === right.words.size) return true;
   // Strict majority of distinct tokens across both labels (Jaccard > 1/2).
-  return 2 * shared.length > a.size + b.size - shared.length;
+  return 2 * shared > left.words.size + right.words.size - shared;
 }
 
 function labels(pack: NamePack) {
   const entries: [string, ConferenceName][] = [...Object.entries(pack.schools), ...Object.entries(pack.conferences)];
   return entries.flatMap(([id, entry]) =>
-    [...new Set([entry.display, entry.short])].map((name) => ({ id, name, forms: tokenForms(name) })));
+    [...new Set([entry.display, entry.short])].map((name) => {
+      const forms = new Map<string, Form>();
+      for (const tokens of tokenForms(name)) {
+        const key = tokens.join(' ');
+        if (!forms.has(key)) forms.set(key, { key, words: new Set(tokens) });
+      }
+      return { id, name, forms: [...forms.values()] };
+    }));
 }
 
 // D38 permits these exact pairs only, against the real school's short label.
@@ -45,8 +58,8 @@ export function plainNameProblems(plain: NamePack, reference: NamePack, allowD38
   const owners = new Map<string, string>();
   const problems: string[] = [];
   for (const { id, name, forms } of labels(plain)) {
-    const keys = new Set(forms.map((words) => words.join(' ')));
-    if (keys.has('')) problems.push(id + ' has an empty normalized label ' + JSON.stringify(name));
+    const keys = forms.map((form) => form.key);
+    if (keys.includes('')) problems.push(id + ' has an empty normalized label ' + JSON.stringify(name));
     for (const key of keys) {
       const owner = owners.get(key);
       if (owner !== undefined && owner !== id) {
