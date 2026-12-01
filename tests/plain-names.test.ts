@@ -115,3 +115,57 @@ test.each([
   expect(result.ok).toBe(false);
   expect(result.packs.find((pack) => pack.pack === 'names-plain')?.problems.join('\n')).toContain(diagnostic);
 });
+
+const production = fileURLToPath(new URL('../data/packs/', import.meta.url));
+
+test('the production plain pack covers every universe ID and D38 allows exactly two school comparisons', () => {
+  const read = (id: string): NamePack => JSON.parse(readFileSync(join(production, id, 'names.json'), 'utf8'));
+  const plain = read('names-plain');
+  const real = read('names-real');
+  for (const group of ['schools', 'conferences', 'divisions'] as const) {
+    expect(Object.keys(plain[group]).sort()).toEqual(Object.keys(real[group]).sort());
+  }
+  expect(plain.divisions).toEqual(real.divisions);
+  expect(plainNameProblems(plain, real)).toEqual([
+    'sch_0023 label "Narragansett Bay" collides with sch_0018 "BAY"',
+    'sch_0131 label "Sac River" collides with sch_0183 "SAC"',
+  ]);
+  const bay: NamePack = { schools: { sch_0023: plain.schools.sch_0023! }, conferences: {}, divisions: {} };
+  const bayReference: NamePack = { schools: { sch_0018: real.schools.sch_0018! }, conferences: {}, divisions: {} };
+  expect(plainNameProblems(bay, bayReference, true)).toEqual([]);
+  bayReference.conferences.con_001 = { ...real.conferences.con_001!, short: 'BAY' };
+  expect(plainNameProblems(bay, bayReference, true)).toContain('sch_0023 label "Narragansett Bay" collides with con_001 "BAY"');
+  bay.schools.sch_0023!.display = 'Narragansett Bay College';
+  expect(plainNameProblems(bay, bayReference, true)).toContain('sch_0023 label "Narragansett Bay College" collides with sch_0018 "BAY"');
+});
+
+test('production school and conference names match every approved crosswalk row', () => {
+  const crosswalk = new URL('../docs/research/s3.10-college-hoops-name-crosswalk.md', import.meta.url);
+  const rows = readFileSync(crosswalk, 'utf8').split(/\r?\n/)
+    .filter(line => line.startsWith('| ')).map(line => line.slice(1, -1).split('|').map(cell => cell.trim()));
+  const plain: NamePack = JSON.parse(readFileSync(join(production, 'names-plain', 'names.json'), 'utf8'));
+  for (const [group, prefix, columns] of [['schools', 'sch_', 7], ['conferences', 'con_', 5]] as const) {
+    const approved = rows.filter(row => row.length === columns && row[0]?.startsWith(prefix));
+    const actual = Object.entries(plain[group]).map(([id, { display, short }]) => [id, display, short]);
+    expect(approved.map(row => [row[0], ...row.slice(-2)]).sort()).toEqual(actual.sort());
+  }
+});
+
+test('the validator rejects a conference short label copied from a real school and a changed division', () => {
+  cpSync(production, scratch, { recursive: true });
+  const file = join(scratch, 'names-plain', 'names.json');
+  const manifestFile = join(scratch, 'names-plain', 'manifest.json');
+  const names: NamePack = JSON.parse(readFileSync(file, 'utf8'));
+  names.conferences.con_006!.short = 'BAY';
+  names.divisions.div_003!.display = 'West';
+  delete names.conferences.con_025;
+  writeFileSync(file, JSON.stringify(names));
+  const manifest: PackManifest = JSON.parse(readFileSync(manifestFile, 'utf8'));
+  manifest.checksum = packChecksum({ 'names.json': names });
+  writeFileSync(manifestFile, JSON.stringify(manifest));
+  const messages = validatePacks(scratch).packs.flatMap(({ problems }) => problems);
+  expect(messages).toHaveLength(3);
+  expect(messages.join('\n')).toContain('con_006 label "BAY" collides');
+  expect(messages.join('\n')).toContain('div_003 must preserve');
+  expect(messages.join('\n')).toContain('missing conference con_025');
+});

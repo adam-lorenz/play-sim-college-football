@@ -1,0 +1,14 @@
+{
+  "id": "names-plain",
+  "kind": "names",
+  "version": 1,
+  "builtOn": "2026-11-30",
+  "sources": [
+    {
+      "label": "College Hoops fictional-v2-hometown school labels at 8d4c87238c1a7d85adcd19f751c3815dfe8f0ebb",
+      "url": "https://github.com/adam-lorenz/College-Hoops-Dynasty/blob/8d4c87238c1a7d85adcd19f751c3815dfe8f0ebb/src/domain/data/fictional_pack.json",
+      "retrieved": "2026-11-30"
+    }
+  ],
+  "checksum": "sha256:e793cd2c4c63bea419eb8e5d0158bee899faa2b967bc95baa4ca2b75348f5e08"
+}

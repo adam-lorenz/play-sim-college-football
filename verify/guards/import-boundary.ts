@@ -9,8 +9,8 @@ export const importBoundaryLabel = 'G1 import boundary';
 
 const sourceExtensions = ['.ts', '.tsx', '.mts', '.cts', '.js', '.jsx', '.mjs', '.cjs'];
 
-function isServerOrUi(path: string): boolean {
-  return /^src\/(?:server|ui)(?:\/|$)/.test(path);
+function isDomainBoundaryPath(path: string): boolean {
+  return /^(?:src\/(?:server|ui)|data)(?:\/|$)/.test(path) || /\.json$/i.test(path);
 }
 
 function moduleSpecifier(node: ts.Node): ts.Node | undefined {
@@ -57,16 +57,16 @@ export function checkImportBoundary(root = fileURLToPath(new URL('../../', impor
     }
 
     const packageName = name.split('/').slice(0, name.startsWith('@') ? 2 : 1).join('/');
-    if (infrastructurePackages.includes(packageName) || isServerOrUi(name)) {
+    if (infrastructurePackages.includes(packageName) || isDomainBoundaryPath(name)) {
       return true;
     }
     if ((name.startsWith('.') || name.startsWith('/'))
-      && isServerOrUi(displayPath(resolve(dirname(source), name)))) {
+      && isDomainBoundaryPath(displayPath(resolve(dirname(source), name)))) {
       return true;
     }
 
     const resolved = ts.resolveModuleName(name, source, options, ts.sys, cache).resolvedModule;
-    return resolved !== undefined && isServerOrUi(displayPath(resolved.resolvedFileName));
+    return resolved !== undefined && isDomainBoundaryPath(displayPath(resolved.resolvedFileName));
   }
 
   const violations: string[] = [];

@@ -4,7 +4,7 @@ import { Ajv2020 } from 'ajv/dist/2020.js';
 import type { ErrorObject, ValidateFunction } from 'ajv/dist/2020.js';
 import { conferenceGroupLevels, independentGroups } from '../../src/domain/packs/types.ts';
 import type { Conference, ConferenceGroup, NamePack, PackKind, PackManifest, School, SourcedValue } from '../../src/domain/packs/types.ts';
-import { plainNameProblems } from './plain-names.ts';
+import { geographicDivisionProblems, plainNameProblems } from './plain-names.ts';
 import { findDuplicateKeys, packChecksum } from './json.ts';
 import { clearedNamesManifestSchema, contentFiles, manifestSchema, unclearedNamesManifestSchema, universeManifestSchema } from './schemas.ts';
 import type { ContentFile } from './schemas.ts';
@@ -456,7 +456,24 @@ export function validatePacks(directory: string, options: ValidateOptions = {}):
     if (!real || (real.data && real.kind !== 'names')) {
       plain.problems.push('names-plain: missing reference names pack');
     } else if (real.data) {
-      const problems = plainNameProblems(plain.data.content['names.json'] as NamePack, real.data.content['names.json'] as NamePack);
+      const candidate = plain.data.content['names.json'] as NamePack;
+      const reference = real.data.content['names.json'] as NamePack;
+      const problems = plainNameProblems(candidate, reference, real.pack === 'names-real');
+      if (real.pack === 'names-real') {
+        const ids = new Set<string>();
+        for (const universe of packs) {
+          if (universe.kind !== 'universe' || !universe.data) continue;
+          const conferences = universe.data.content['conferences.json'] as Conference[];
+          for (const conference of conferences) ids.add(conference.id);
+          problems.push(...geographicDivisionProblems(candidate, reference, conferences));
+        }
+        for (const id of ids) {
+          if (!Object.hasOwn(candidate.conferences, id)) problems.push('missing conference ' + id);
+        }
+        for (const id of Object.keys(candidate.conferences)) {
+          if (!ids.has(id)) problems.push('unknown conference ' + id);
+        }
+      }
       plain.problems.push(...problems.map((problem) => 'names-plain/names.json: ' + problem));
     }
     if (plain.problems.length > 0) delete plain.data;
