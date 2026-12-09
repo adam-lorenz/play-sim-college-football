@@ -53,6 +53,13 @@ Every pull request, with the evidence written into it:
 
 **The rule for "no browser needed":** a diff may skip the browser only if it provably contains **no reachable runtime code**. A new domain function that no server route or screen calls yet qualifies; the slice that wires it in does not. For the first kind, sabotage verification replaces the browser. Both obligations in item 2 and 3 are what found the real defects in Hoops.
 
+### Delivery guardrails (D73)
+
+- **Launch capacity.** When football resumes, bring Adam a capacity proposal with a ★ recommendation that gives the number of worlds, human coaches per world and share of coaches online at peak. Record the approved target in the server-world PRD. Require a load test that passes the target before each launch milestone.
+- **Same-day decisions.** Take any failed gate, NO-GO verdict or failed load test to Adam the day it occurs as a Decision for Adam with options and one ★. In a headless run, put the decision in a draft PR body for Adam to read. Continue technical fixes in the assigned lane. Apply `blocked-on-adam` only for stops 1–4 above.
+- **Multiplayer design.** Before building major changes to the data model, how screens get data, real-time behavior or scaling, check the proposal against “One standard for all three games” and cite the rule followed in the PR. [PlaySim multiplayer standard](https://claude.ai/artifact/KZmTGoYV7xcXf9KPhk394J)
+- **Blockers for Adam.** In the daily plan, Decisions for Adam and PRs Adam needs to read, say what is blocked and why in one plain sentence that briefly defines technical terms. Include which milestone and date are affected, the options and their trade-offs with a ★ recommendation, and who clears the blocker by when.
+
 ## 4. Environments (default; Adam can overrule)
 
 | Environment | What runs there |
@@ -92,6 +99,7 @@ Adapted from Baseball. Each tester is an agent that can use the game only throug
 - Football's queue for Adam holds **at most 3 open items**, on top of Hoops' 5 and Baseball's 3.
 - When two games need the same thing the same day, **Hoops first until Jan 18, then Baseball until Mar 24.**
 - Heavy multi-agent passes run in other games' quiet hours.
+- Adam asked on Dec 6 for a concentrated multiplayer scaling build using an extra Claude usage reset by about Dec 20, 2026, subject to his approval of the estimate. State the number of batches or days and propose a work window in the estimate. The football build lane is parked until Jan 18, 2027, so the reset window would require Adam to explicitly change the pause.
 
 ## 7. Models for each job (same tiers as Hoops and Baseball)
 | Job | Model |

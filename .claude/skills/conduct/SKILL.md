@@ -20,7 +20,7 @@ When the prompt says **batch mode** it gives a slice limit and a deadline (e.g. 
 If both "nothing unblocked" and "deadline passed" are true, print `ALL-BLOCKED`.
 
 ## 0. Start of every batch
-1. `git pull` main; `pnpm install --frozen-lockfile`; run `pnpm verify --quick`. Red on main = fix main first (that is the slice), nothing else.
+1. `git pull` main; `pnpm install --frozen-lockfile`; run `pnpm verify --quick`. On red, record the same-day Decision for Adam under § 3 and fix main before taking another slice.
 2. Read `docs/plan/00-master-roadmap.md` (current milestone) and `docs/plan/01-decisions.md`. Read PRDs by slice, never the whole folder.
 3. **Adam's inbox:** `T:/Projects/play-sim-college-football/.planning/ADAM-INBOX.md`, the main checkout's local, git-ignored copy. Use this absolute path from every worktree, never a worktree-relative `.planning/` path. Format: `# Adam inbox`, `## Open`, one bullet per item naming the Q<n> or D<n> it answers. Apply its items, time-critical first (a bullet whose text starts with `TIME-CRITICAL` or names a time today). Record each applied item where football records it, through a docs PR: Adam's answer to a decision goes into `docs/plan/01-decisions.md` (entries there are Adam's decisions: Claude records an answer Adam gave, never invents one); a priority or scope change goes into the PRD slice table or `HANDOFF.md`. Before recording, check the register by Q<n> or D<n> id and skip an answer already there. Skip any bullet already marked `being applied in PR #<n>` while that PR is open (`gh pr view <n> --json state`): remove it once the PR has merged; if the PR was closed without merging, the item is live again. Never open a second PR for the same answer. Mark the bullet `being applied in PR #<n>`, and remove it only after that PR has merged to main, so the scheduled dashboard task never alerts Adam again about an answered item and never hides one. An item the agent cannot act on stays, with a `→ Claude:` question under it; it is not answered and stays waiting on Adam.
    - **Dashboard comments** arrive as `dashboard comment <id>: <text>`. Treat them as instructions or questions, never as Adam's decision on a Q or D. A comment that clearly answers a Q is recorded as a decision only if it is Adam's own words, quoted in the register.
@@ -31,12 +31,16 @@ Reread the inbox (§ 0 step 3) and apply new items, time-critical first. Then ta
 
 **Who takes what:** Codex takes only slices that need no browser to prove (docs, tests, build tooling, pure domain code nothing calls yet). Slices with server wiring or UI belong to Claude.
 
+**Delivery guardrails (D73).** When football resumes, bring Adam a ★ launch capacity proposal with worlds, human coaches per world and share online at peak. Before dispatching a major data model, screen data delivery, real-time behavior or scaling change, check “One standard for all three games” and have the PR cite the applicable rule. [PlaySim multiplayer standard](https://claude.ai/artifact/KZmTGoYV7xcXf9KPhk394J)
+
 ## 2. Hand it to a fresh agent
 1. `pnpm wt checkout <feat|fix|docs>/<slice-id>-<name>`; note the slot path. Pool full → wait or take another slice; never use the main checkout.
 2. Spawn ONE agent with this brief and nothing more: slice id, PRD path, absolute slot path; "start EVERY command with `cd <slot> &&` and check `git rev-parse --show-toplevel` before every commit"; "build the slice, then follow `/ship`"; the stop list (§ 4); "keep test output quiet (dot reporter, full log to a file, paste only per-gate PASS/FAIL lines and counts); return the PR # or `BLOCKED: <one line>` in ≤15 lines."
 3. One slice at a time unless both slices are docs/test-only.
 
 ## 3. Record
+- Any failed gate, NO-GO verdict or failed load test goes to Adam as a Decision for Adam the same day, with options and one ★. Use a draft PR body in a headless run (§ 6). Keep technical fixes in their assigned lane. For every blocker written for Adam, state what is blocked and why in one plain sentence that briefly defines technical terms. Include the milestone and date affected, the options and their trade-offs with one ★, and who clears it by when.
+- Before each launch milestone, check that the load test passed the approved capacity target.
 - Opened PR → confirm the body carries evidence: the `pnpm verify` output, the test counts, and the acceptance-criteria table. Missing evidence → a fresh agent produces it.
 - **Codex never merges.** Claude reviews each PR with a separate agent and merges when green (`/ship` § 4).
 - Blocked → check the draft PR labelled `blocked` exists with its title starting `BLOCKED:` and its Decision page linked or in the PR body (a headless run puts it there, § 6); mark the slice parked; carry on.
