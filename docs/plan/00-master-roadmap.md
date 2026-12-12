@@ -65,8 +65,8 @@ The ★ for Q1 is: protect the launch date and multiplayer worlds; ship deeper s
 |---|---|---|
 | Jan 18 | Hoops free beta | Hoops goes first for Adam's time and Claude capacity (D16) |
 | Mar 14 | Hoops paid early access | Same |
-| Mar 24 | Baseball launch | Same; football's Adam queue stays at 3 or fewer |
-| Dec 20 – Jan 3 | Holiday freeze on the shared server | Football has no deploys yet, so Codex keeps building |
+| Mar 24 | Baseball launch | Football follows the D16 priorities and regular queue cap, with the D73 same-day exception |
+| Dec 20 – Jan 3 | Holiday freeze on the shared server | The football build lane remains paused through Jan 18, 2027 (D73) |
 
 ## 6. Risks (with what we do about each)
 
