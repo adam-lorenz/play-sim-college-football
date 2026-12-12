@@ -11,7 +11,7 @@ Depth and attrition are one of the three pillars (D2). A roster is large, positi
 
 ## 2. Scope and out of scope
 **In:** the `Player` type and attributes; position groups; overall (OVR) calculation from data; the roster generator; the person-name generator; the depth chart type, auto-builder and validator.
-**Out:** progression and aging (PRD-10), recruiting (PRD-10), injuries and fatigue in play (PRD-05 v1+), scheme fit (PRD-07).
+**Out:** progression and aging (PRD-10), recruiting (PRD-10), injuries and fatigue in play (PRD-05 v1+), scheme fit (PRD-07). All **fields** these need are defined here so they never require a data migration, except the D74 eligibility fields (§3.1).
 
 ## 3. Design
 
@@ -32,7 +32,7 @@ Player {
 ```
 **Attributes (24, all 0–99):** physical: `speed, acceleration, strength, agility, stamina, toughness`; mental: `awareness`; skill: `throwPower, throwAccuracy, catching, routeRunning, carrying, vision, runBlock, passBlock, passRush, runStop, tackling, manCoverage, zoneCoverage, kickPower, kickAccuracy`, plus `jumping`. Every position uses a subset; the rest stay low.
 
-Age-based eligibility follows D74 and the sourced rules under R1. The `Player` fields for eligibility are open.
+Age-based eligibility follows D74 and the sourced rules under R1. The `Player` fields for eligibility are open and must be added here before PRD-04 starts. The `classYear` value for a fifth season is open under D74.
 
 ### 3.2 OVR and composition are data, not code
 - `data/packs/engine/ovr-weights.json`: for each position, attribute weights summing to 1. `ovr = round(Σ weight × attr)`.

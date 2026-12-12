@@ -82,3 +82,4 @@ pnpm wt checkout feat/<slice> | pnpm wt release
 ## Lessons from review
 
 - When recording Adam’s direction, check the register and each implementing workflow against the inbox wording. Preserve the trigger, deadline and reporting route, and list any workflow choices in the PR’s “Choices I made” section (PR #45).
+- When a decision supersedes part of a requirement, preserve the rest and mark any fields or protections that are still open. Disclose consequential editorial choices and discrepancies between inbox dates and primary sources in the PR body (PR #46).
