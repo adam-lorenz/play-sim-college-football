@@ -31,12 +31,17 @@ Reread the inbox (§ 0 step 3) and apply new items, time-critical first. Then ta
 
 **Who takes what:** Codex takes only slices that need no browser to prove (docs, tests, build tooling, pure domain code nothing calls yet). Slices with server wiring or UI belong to Claude.
 
+**Delivery guardrails (D73).** When football resumes, bring Adam a ★ launch capacity proposal with the number of worlds, human coaches per world and share online at peak. Before dispatching a major data model, screen data delivery, real-time behavior or scaling change, check “One standard for all three games.” For each change, cite the rule it follows in the PR. [PlaySim multiplayer standard](https://claude.ai/artifact/KZmTGoYV7xcXf9KPhk394J)
+
 ## 2. Hand it to a fresh agent
 1. `pnpm wt checkout <feat|fix|docs>/<slice-id>-<name>`; note the slot path. Pool full → wait or take another slice; never use the main checkout.
 2. Spawn ONE agent with this brief and nothing more: slice id, PRD path, absolute slot path; "start EVERY command with `cd <slot> &&` and check `git rev-parse --show-toplevel` before every commit"; "build the slice, then follow `/ship`"; the stop list (§ 4); "keep test output quiet (dot reporter, full log to a file, paste only per-gate PASS/FAIL lines and counts); return the PR # or `BLOCKED: <one line>` in ≤15 lines."
 3. One slice at a time unless both slices are docs/test-only.
 
 ## 3. Record
+- Bring a failed milestone go/no-go gate (roadmap D8, such as Gate 1 on Mar 5), NO-GO verdict or failed load test to Adam as a Decision page the same day, with options and one ★. Adam’s instruction is “never parked for a later milestone or buried in a HANDOFF entry.” Record the Decision page in a draft PR body in a headless run (§ 6) and label it `blocked` so it appears on the Launch Dashboard (§ 7). A `HANDOFF.md` entry or a parked slice alone does not notify Adam. Routine verifier failures (V1–V6) stay with the builder and go to Adam only when the fix requires a game or balance trade-off (Adam, 2026-12-09 17:22 PT).
+- Write blockers for Adam in a technical program manager tone. State what is blocked and explain why in one plain sentence that defines each technical term in a few words. Include the milestone and date affected, the options and their trade-offs with one ★, and who clears it by when. Adam must be able to understand it without opening code.
+- Before each launch milestone, check that the load test passed the approved capacity target.
 - Opened PR → confirm the body carries evidence: the `pnpm verify` output, the test counts, and the acceptance-criteria table. Missing evidence → a fresh agent produces it.
 - **Codex never merges.** Claude reviews each PR with a separate agent and merges when green (`/ship` § 4).
 - Blocked → check the draft PR labelled `blocked` exists with its title starting `BLOCKED:` and its Decision page linked or in the PR body (a headless run puts it there, § 6); mark the slice parked; carry on.

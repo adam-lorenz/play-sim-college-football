@@ -78,3 +78,7 @@ pnpm sim:game --seed <text> [--home <schoolId> --away <schoolId>]   # one replay
 pnpm data:validate [--release]   # validates every data pack (PRD-03); --release also fails any unsourced (null) rules value
 pnpm wt checkout feat/<slice> | pnpm wt release
 ```
+
+## Lessons from review
+
+- When recording Adam’s direction, check the register and each implementing workflow against the inbox wording. Preserve the trigger, deadline and reporting route, and list any workflow choices in the PR’s “Choices I made” section (PR #45).
