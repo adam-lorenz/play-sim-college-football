@@ -43,7 +43,7 @@ Anything Claude or Codex owns is **done, not offered**: no "want me to…?" endi
 ### Delivery guardrails (D73)
 
 - **Launch capacity.** When football resumes, bring Adam a capacity proposal with a ★ recommendation that gives the number of worlds, human coaches per world and share of coaches online at peak. Record the approved target in PRD-13 (server world, not yet written). Require a load test that passes the target before each launch milestone.
-- **Same-day decisions.** Bring a failed milestone go/no-go gate (roadmap D8, such as Gate 1 on Mar 5), NO-GO verdict or failed load test to Adam the same day as a Decision page with options and one ★. Adam’s instruction is “never parked for a later milestone or buried in a HANDOFF entry.” A `HANDOFF.md` entry or a parked slice alone does not notify Adam. In a headless run, put the Decision page in a draft PR body and label it `blocked` so it appears on the Launch Dashboard (/conduct § 7). Routine verifier failures (V1–V6) stay with the builder and go to Adam only when the fix requires a game or balance trade-off (Adam, 2026-12-09 17:22 PT).
+- **Same-day decisions.** Bring a failed milestone go/no-go gate (roadmap D8, such as Gate 1 on Mar 5), NO-GO verdict or failed load test to Adam the same day as a Decision page with options and one ★. Adam’s instruction is “never parked for a later milestone or buried in a HANDOFF entry.” These Decisions are exempt from the D16 cap and go to Adam even when his regular queue is full (Adam, 2026-12-11 18:31 PT). A `HANDOFF.md` entry or a parked slice alone does not notify Adam. In a headless run, put the Decision page in a draft PR body and label it `blocked` so it appears on the Launch Dashboard (/conduct § 7). Routine verifier failures (V1–V6) stay with the builder and go to Adam only when the fix requires a game or balance trade-off (Adam, 2026-12-09 17:22 PT).
 - **Multiplayer design.** Before building major changes to the data model, how screens get data, real-time behavior or scaling, check each change against “One standard for all three games.” For each change, cite the rule it follows in the PR. [PlaySim multiplayer standard](https://claude.ai/artifact/KZmTGoYV7xcXf9KPhk394J)
 - **Blockers for Adam.** Write blockers in the daily brief, Decision pages and PRs Adam needs to read in a technical program manager tone. State what is blocked and explain why in one plain sentence that defines each technical term in a few words. Include the milestone and date affected, options and their trade-offs with one ★, and who clears it by when. Adam must be able to understand it without opening code.
 
@@ -96,10 +96,10 @@ Adapted from Baseball. Each tester is an agent that can use the game only throug
 **Rule kept from Hoops and Baseball:** an exploit found before launch blocks the paid launch until it is fixed. AI testers find bugs, confusion, wrong numbers and exploits; they cannot say whether the game is fun. A small human alpha (M6) is still needed.
 
 ## 6. Adam's time and capacity (D16)
-- Football's queue for Adam holds **at most 3 open items**, on top of Hoops' 5 and Baseball's 3.
+- Football's regular queue for Adam holds **at most 3 open items**, on top of Hoops' 5 and Baseball's 3. The same-day milestone Decisions in D73 are exempt from that cap.
 - When two games need the same thing the same day, **Hoops first until Jan 18, then Baseball until Mar 24.**
 - Heavy multi-agent passes run in other games' quiet hours.
-- Adam wants to spend an extra Claude usage reset by about Dec 20, 2026, on a concentrated multiplayer scaling build once he approves the estimate. Include the number of batches or days and the proposed work window in the estimate. Adam separately paused the football build lane until Jan 18, 2027 (inbox, Dec 5 22:40 PT and Dec 6 10:10 PT). The pause stays in effect while Adam clarifies whether the December reset request applies to football.
+- The football build lane remains paused through Jan 18, 2027. The request to use an extra Claude reset by about Dec 20, 2026 excludes football (D73, Adam, 2026-12-11 18:31 PT).
 
 ## 7. Models for each job (same tiers as Hoops and Baseball)
 | Job | Model |
