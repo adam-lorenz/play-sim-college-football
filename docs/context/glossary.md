@@ -44,7 +44,7 @@ One name per thing. If a doc uses a different word for any term below, the doc i
 | **Recruiting** | Persuading high-school players to join your program. |
 | **Transfer portal** | The window when players already in college can move to another school. |
 | **NIL** | Name, image and likeness money. Schools and their supporters pay players; in the game this is a budget the coach spends. |
-| **Redshirt** | Sitting a player out for a year to save a year of eligibility. |
+| **Redshirt** | Under the former eligibility model, sitting a player out to preserve a season of competition. Football uses age-based eligibility (D74). |
 | **Class year** | Freshman, sophomore, junior or senior. |
 | **FBS / FCS** | The two subdivisions of Division I college football, stored as a school's `level`. FBS has the biggest schools and the playoff; FCS is the tier below with its own playoff. |
 | **Conference group** | How a conference counts for the playoff (D24, D30): Power 4, Group of 6, FBS independent, FCS, or FCS independent. |

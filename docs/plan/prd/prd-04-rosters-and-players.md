@@ -1,6 +1,6 @@
 # PRD-04: Players, rosters and depth charts
 
-**Status:** draft 1, 2026-11-28. **Phase:** P1 (starts Dec 21). **Decisions:** D1, D2, D6, D18, D21, D23. **Needs:** PRD-02 (random), PRD-03 (packs, rules). **Milestone:** feeds M1.
+**Status:** draft 1, 2026-11-28. **Phase:** P1 (starts Dec 21). **Decisions:** D1, D2, D6, D18, D21, D23, D74. **Needs:** PRD-02 (random), PRD-03 (packs, rules). **Milestone:** feeds M1.
 
 > **Design not locked (register D22).** The ratings, formulas, playbook and game-plan rules in this PRD are Claude's drafts, not Adam's decisions. They go to Adam as Decision Pack 2 before PRD-04 starts. Until each one is approved in the register, any slice that needs it is parked (labels `blocked` + `design`); builders must not implement the draft values.
 
@@ -11,7 +11,7 @@ Depth and attrition are one of the three pillars (D2). A roster is large, positi
 
 ## 2. Scope and out of scope
 **In:** the `Player` type and attributes; position groups; overall (OVR) calculation from data; the roster generator; the person-name generator; the depth chart type, auto-builder and validator.
-**Out:** progression and aging (PRD-10), recruiting (PRD-10), injuries and fatigue in play (PRD-05 v1+), scheme fit (PRD-07). All **fields** these need are defined here so they never require a data migration.
+**Out:** progression and aging (PRD-10), recruiting (PRD-10), injuries and fatigue in play (PRD-05 v1+), scheme fit (PRD-07).
 
 ## 3. Design
 
@@ -21,7 +21,7 @@ Player {
   id: "ply_000001"            // stable, never reused
   name: { first, last }       // generated; see 3.4
   position: Position          // QB RB WR TE OT OG C DE DT LB CB S K P
-  classYear: "FR"|"SO"|"JR"|"SR", redshirt: boolean, eligibilityLeft: 1..5
+  classYear: "FR"|"SO"|"JR"|"SR"
   heightIn: number, weightLb: number
   attrs: Record<Attr, number>   // each an integer 0..99
   potential: number            // hidden 0..99, drives progression later
@@ -31,6 +31,8 @@ Player {
 }
 ```
 **Attributes (24, all 0–99):** physical: `speed, acceleration, strength, agility, stamina, toughness`; mental: `awareness`; skill: `throwPower, throwAccuracy, catching, routeRunning, carrying, vision, runBlock, passBlock, passRush, runStop, tackling, manCoverage, zoneCoverage, kickPower, kickAccuracy`, plus `jumping`. Every position uses a subset; the rest stay low.
+
+Age-based eligibility follows D74 and the sourced rules under R1. The `Player` fields for eligibility are open.
 
 ### 3.2 OVR and composition are data, not code
 - `data/packs/engine/ovr-weights.json`: for each position, attribute weights summing to 1. `ovr = round(Σ weight × attr)`.

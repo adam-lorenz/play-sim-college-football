@@ -39,7 +39,7 @@ Codex-eligible means the slice needs no browser to prove it (docs, tests, toolin
 | **P0 Foundations** | Dec 1 – Dec 18 | Repo, verifier, deterministic core, data packs | 01, 02, 03 | Codex; Claude copies skills, writes the real-schools data pack |
 | **P1 Game engine** | Dec 21 – Feb 26 | Rosters, then a play-by-play game, schemes, game plan hooks, calibration | 04, 05, then 06 calibration, 07 schemes and game plan | Codex |
 | **P2 Season and world loop** | Feb 15 – Mar 31 | Schedules, standings, rankings, conference titles, playoff, bowls, FCS postseason | 08 season, 09 playoff and bowls | Codex |
-| **P3 Dynasty systems** | Mar 15 – May 14 | Progression, recruiting, portal, NIL, staff, AD expectations, injuries and redshirts, offseason calendar | 10 progression and recruiting, 11 portal and NIL, 12 staff and expectations | Codex, with Claude on balance and exploit audits |
+| **P3 Dynasty systems** | Mar 15 – May 14 | Progression, recruiting, portal, NIL, staff, AD expectations, injuries, age-based eligibility (D74), offseason calendar | 10 progression and recruiting, 11 portal and NIL, 12 staff and expectations | Codex, with Claude on balance and exploit audits |
 | **P4 Server world** | Mar 29 – May 28 | World model, claim a school, ticks, human intents, AI coaches, admin panel, auth via shim | 13 server world | Claude for wiring; Codex for pure services |
 | **P5 Phone-first UI** | Apr 26 – Jun 25 | Every screen a coach needs, designed phone-first, plus the explainers | 14 UI | Claude (browser-validated) |
 | **P6 Alpha and AI playtest** | Jun 28 – Jul 23 | Curated worlds; the AI tester cast; exploit audit | 15 quality campaign | Claude |
